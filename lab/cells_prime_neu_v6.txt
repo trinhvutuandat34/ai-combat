@@ -1,0 +1,11 @@
+# prime neutral vs every v6 replica variant
+lab/reds/red_prime_like_v6a.yaml neutral 2615256022
+lab/reds/red_prime_like_v6a.yaml neutral 529771570
+lab/reds/red_prime_like_v6b.yaml neutral 2615256022
+lab/reds/red_prime_like_v6b.yaml neutral 529771570
+lab/reds/red_prime_like_v6c.yaml neutral 2615256022
+lab/reds/red_prime_like_v6c.yaml neutral 529771570
+lab/reds/red_prime_like_v6d.yaml neutral 2615256022
+lab/reds/red_prime_like_v6d.yaml neutral 529771570
+lab/reds/red_prime_like_v6e.yaml neutral 2615256022
+lab/reds/red_prime_like_v6e.yaml neutral 529771570

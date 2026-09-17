@@ -1,0 +1,14 @@
+# s1030 v6-family + prime neutral v6b + all non-prime perch_defense cells (pd branch safety)
+lab/reds/red_prime_like_v6b.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v6a.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v6e.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v6b.yaml neutral 2615256022
+lab/reds/red_prime_like_v6b.yaml neutral 529771570
+lab/reds/red_adaptive_like.yaml perch_defense 1157505535
+lab/reds/red_adaptive_like.yaml perch_defense 206916440
+lab/reds/red_extender_like.yaml perch_defense 1718316603
+lab/reds/red_extender_like.yaml perch_defense 1638452800
+lab/reds/red_phangman_like.yaml perch_defense 780422984
+lab/reds/red_phangman_like.yaml perch_defense 2038186716
+lab/reds/red_reactive_like.yaml perch_defense 2340418518
+lab/reds/red_reactive_like.yaml perch_defense 3668061323

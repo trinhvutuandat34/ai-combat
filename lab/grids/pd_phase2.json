@@ -1,0 +1,113 @@
+{
+ "gates": {
+  "p2_h70_r3500": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 3500
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 70
+   }
+  ],
+  "p2_h70_r4500": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 4500
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 70
+   }
+  ],
+  "p2_h80_r3500": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 3500
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 80
+   }
+  ],
+  "p2_h80_r4500": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 4500
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 80
+   }
+  ],
+  "p2_h90_r3500": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 3500
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 90
+   }
+  ],
+  "p2_h90_r4500": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 4500
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 90
+   }
+  ]
+ },
+ "actions": {
+  "pursuit": [
+   "lag",
+   "lead"
+  ],
+  "lag_dist_ft": [
+   8000
+  ],
+  "lead_time_s": [
+   3.0
+  ],
+  "g_burst": [
+   0.0,
+   0.3
+  ],
+  "aim_above_ft": [
+   -3000,
+   -1500,
+   0
+  ],
+  "g_full_ata_deg": [
+   30,
+   90
+  ]
+ }
+}

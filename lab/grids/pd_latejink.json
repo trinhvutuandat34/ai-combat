@@ -1,0 +1,80 @@
+{
+ "gates": {
+  "late_r2200": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 2200
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 150
+   }
+  ],
+  "late_r2400": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 2400
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 150
+   }
+  ],
+  "late_r2600": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 2600
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 150
+   }
+  ]
+ },
+ "actions": {
+  "pursuit": [
+   "lag",
+   "pure"
+  ],
+  "lag_dist_ft": [
+   3000
+  ],
+  "g_burst": [
+   1.0
+  ],
+  "g_full_ata_deg": [
+   20
+  ],
+  "alt_aim_ft": [
+   1000,
+   2000,
+   3000
+  ]
+ },
+ "commits": [
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.75,
+   0.75
+  ],
+  [
+   1.0,
+   1.0
+  ]
+ ]
+}

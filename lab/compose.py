@@ -884,6 +884,35 @@ def _pd_lag3k_custom(t, nose=45, head_on=None, either=None):
 OPS.update(_register_pd_lag3k_gates())
 
 
+def _pd_branch(t, asp, rng, aim, lag, burst, wait_s=None, extra=(), name="pd_break6"):
+    gate = [cond("is_defensive", aspect_deg=asp), cond("merged", range_ft=rng), cond("nose_far", ata_deg=45)]
+    gate.extend(extra)
+    node = {"sequence": gate + [act(pursuit="lag", lag_dist_ft=lag, aim_above_ft=aim, g_burst=burst,
+                                    g_full_ata_deg=20, name=name)]}
+    if wait_s:
+        node = {"cooldown": {"name": f"{name}_once", "wait_s": wait_s, "child": node}}
+    insert_above(t, "pd_lag_break", node, guard=name)
+
+
+def _register_pd_break6():
+    """Prime pd breaks found vs red_prime_like_v6b (the replica matching all 8 real V8 prime rows):
+    pdb3 = pdsafe #3 (defensive 140, 5,000 ft, lag 500, aim +1,500, burst 1.0) wins s1030 vs v6b AND v6a
+    (+33) but turns phangman pd s2038186716 into no_contact; pdb10 = #10 (aim -1,500, lag 1,500) wins s1030
+    vs v6b only (+20) and keeps every other pd cell. _cdN = cooldown wrapper (fires ~once), _clo = + closing 50."""
+    ops = {}
+    ops["pdb3"] = lambda t: _pd_branch(t, 140, 5000, 1500, 500, 1.0)
+    ops["pdb10"] = lambda t: _pd_branch(t, 140, 5000, -1500, 1500, 1.0)
+    for w in (20, 60, 300):
+        ops[f"pdb3_cd{w}"] = lambda t, w=w: _pd_branch(t, 140, 5000, 1500, 500, 1.0, wait_s=w)
+    ops["pdb3_clo"] = lambda t: _pd_branch(t, 140, 5000, 1500, 500, 1.0, extra=[cond("closing", min_fps=50)])
+    ops["pdb3_pdb10"] = lambda t: (_pd_branch(t, 140, 5000, 1500, 500, 1.0, wait_s=300),
+                                   _pd_branch(t, 140, 5000, -1500, 1500, 1.0, name="pd_break6b"))
+    return ops
+
+
+OPS.update(_register_pd_break6())
+
+
 def apply_param(tree, spec):
     lhs, _, raw = spec.partition("=")
     value = yaml.safe_load(raw)

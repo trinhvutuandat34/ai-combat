@@ -1,0 +1,3 @@
+# both prime pd cells vs the faithful replica v6b
+lab/reds/red_prime_like_v6b.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v6b.yaml perch_defense 1030833428

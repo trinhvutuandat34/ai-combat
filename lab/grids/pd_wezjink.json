@@ -1,0 +1,71 @@
+{
+ "gates": {
+  "wez_r3000": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 3000
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 155
+   }
+  ],
+  "wez_r3500": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 3500
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 155
+   }
+  ]
+ },
+ "actions": {
+  "pursuit": [
+   "lag",
+   "pure"
+  ],
+  "lag_dist_ft": [
+   500,
+   1500
+  ],
+  "g_burst": [
+   1.0
+  ],
+  "g_full_ata_deg": [
+   20
+  ],
+  "alt_aim_ft": [
+   2000,
+   3500,
+   5000
+  ]
+ },
+ "commits": [
+  [
+   0.75,
+   0.75
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   1.5,
+   1.5
+  ],
+  [
+   2.0,
+   2.0
+  ]
+ ]
+}
