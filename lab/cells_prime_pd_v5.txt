@@ -1,0 +1,7 @@
+# prime pd vs energy_regain-threshold variants
+lab/reds/red_prime_like_v5a.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v5a.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v5b.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v5b.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v5c.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v5c.yaml perch_defense 1030833428

@@ -1,0 +1,17 @@
+# prime perch_defense on every prime stand-in (v3.3.0)
+lab/reds/red_prime_like.yaml perch_defense 2553519620
+lab/reds/red_prime_like.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v3d.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v3d.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v3e.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v3e.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v4a.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v4a.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v4b.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v4b.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v4c.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v4c.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v4d.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v4d.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v2.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v2.yaml perch_defense 1030833428

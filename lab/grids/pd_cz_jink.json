@@ -1,0 +1,17 @@
+{
+  "gates": {
+    "def150_r5k": [{"name": "is_defensive", "aspect_deg": 150},
+                   {"name": "merged", "range_ft": 5000},
+                   {"name": "nose_far", "ata_deg": 45}]
+  },
+  "actions": {
+    "mode": ["control_zone"],
+    "pursuit": ["pure", "lag"],
+    "cz_range_ft": [500, 3000],
+    "g_burst": [1.0],
+    "g_full_ata_deg": [20],
+    "lag_dist_ft": [1500],
+    "alt_aim_ft": [2000, 3500]
+  },
+  "commits": [[1.5, 1.5], [2.0, 2.0], [3.0, 3.0]]
+}

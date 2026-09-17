@@ -1,0 +1,26 @@
+{
+  "gates": {
+    "def150_r4k": [{"name": "is_defensive", "aspect_deg": 150},
+                   {"name": "merged", "range_ft": 4000},
+                   {"name": "nose_far", "ata_deg": 45}],
+    "def150_r5k": [{"name": "is_defensive", "aspect_deg": 150},
+                   {"name": "merged", "range_ft": 5000},
+                   {"name": "nose_far", "ata_deg": 45}],
+    "def150_r6k": [{"name": "is_defensive", "aspect_deg": 150},
+                   {"name": "merged", "range_ft": 6000},
+                   {"name": "nose_far", "ata_deg": 45}],
+    "def150_r7k": [{"name": "is_defensive", "aspect_deg": 150},
+                   {"name": "merged", "range_ft": 7000},
+                   {"name": "nose_far", "ata_deg": 45}],
+    "def140_r5k": [{"name": "is_defensive", "aspect_deg": 140},
+                   {"name": "merged", "range_ft": 5000},
+                   {"name": "nose_far", "ata_deg": 45}]
+  },
+  "actions": {
+    "pursuit": ["lag"],
+    "g_burst": [0.8, 1.0],
+    "g_full_ata_deg": [20],
+    "aim_above_ft": [-2500, -1500, -500, 500, 1500, 2500],
+    "lag_dist_ft": [500, 1500, 3000]
+  }
+}

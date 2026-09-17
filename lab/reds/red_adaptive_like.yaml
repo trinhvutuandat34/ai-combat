@@ -1,0 +1,55 @@
+# SPARRING PARTNER - stand-in for the battery antagonist `red_adaptive`.
+# Hand-authored from branch occupancy, not fitted to trajectories (rulebook 11).
+#
+# Measured character (2 replays, 527 s):
+#   high_yoyo   30%  lead, burst 0.80, range 6,367, ATA 78, closure  27  <- vertical answer
+#   break       26%  lag,  burst 0.80, range 10,456, AA 152, closure 696    to a stalemate
+#   pursue      21%  pure, burst 0.00, ATA 79
+#   lead         9%  lead, range 3,457       lag  8%  lag, range 7,326
+#   one_circle   5%  lead, burst 0.80, range 1,543
+#   gun_track    1%  pure, burst 0.00, range 2,006, mean ATA 5  <- rare but very precise
+#
+# The full-repertoire archetype: a real vertical game plus a gun branch that actually
+# converts to single-digit ATA. Went 2W-6L up against the previous agent.
+agent_name: AdaptiveLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 3.0}
+      - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000, name: recover_altitude}
+  # Rare, tight, and precise - this is the branch that reaches ATA 5.
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 20}
+      - action: {pursuit: pure, g_burst: 0.0, g_full_ata_deg: 25, track_rng_ft: 2500,
+                 track_ata_deg: 20, name: gun_track}
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 140}
+      - condition: {name: closing, min_fps: 400}
+      - action: {pursuit: lag, g_burst: 0.8, lag_dist_ft: 2500, name: break}
+  - sequence:
+      - condition: {name: merged, range_ft: 2000}
+      - condition: one_circle
+      - action: {pursuit: lead, g_burst: 0.8, g_full_ata_deg: 25, name: one_circle}
+  # High yo-yo against the angle-deficient, zero-closure stalemate.
+  - commit:
+      name: high_yoyo
+      duration_s: 4.0
+      cooldown_s: 3.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - condition: {name: nose_far, ata_deg: 55}
+          - inverter: {condition: {name: closing, min_fps: 120}}
+          - selector:
+              - sequence:
+                  - condition: {name: foe_below, min_ft: 700}
+                  - action: {pursuit: lead, g_burst: 0.8, aim_above_ft: -400,
+                             lead_time_s: 1.3, name: yoyo_down}
+              - action: {pursuit: lead, g_burst: 0.8, aim_above_ft: 900,
+                         lag_dist_ft: 1800, name: high_yoyo}
+  - sequence:
+      - condition: {name: nose_far, ata_deg: 100}
+      - action: {pursuit: lag, g_burst: 0.0, lag_dist_ft: 2000, name: lag}
+  - sequence:
+      - condition: {name: merged, range_ft: 4000}
+      - action: {pursuit: lead, g_burst: 0.0, lead_time_s: 1.4, name: lead}
+  - action: {pursuit: pure, g_burst: 0.0, g_full_ata_deg: 40, name: pursue}

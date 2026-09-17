@@ -1,0 +1,30 @@
+# SPARRING PARTNER - stand-in for the battery antagonist `red_reactive`.
+# Hand-authored from branch occupancy, not fitted to trajectories (rulebook 11).
+#
+# Measured character (2 replays, 334 s) - only two branches:
+#   pursue  78%  pure, burst 0.00, range 5,944, ATA 81, closure -108
+#   break   22%  lag,  burst 0.80, range 11,844, AA 151, closure 697
+#
+# The simplest archetype in the battery, and the one the previous agent handled best
+# (5W-1L-2D). Useful as the low rung of the ladder - a tree that cannot beat this one
+# has a problem that no amount of tuning against the harder reds will diagnose.
+# RECALIBRATED against 40 real training-centre replays (2026-09-05).
+# Real shares: pursue 53%% (modelled 78), break 47%% (22). Breaks twice as often.
+# RECALIBRATED 2026-09-16 against the fresh real battery (D:\새 폴더\acmi5, ApexV4c run). The real
+# reactive HAS a precision gun branch the stand-in lacked entirely: measured pursue 95.3%, break 4.4%,
+# gun_track 0.4% at mean range 1,065 ft / ATA 16 - and that branch is what killed us in
+# perch_defense s2340418518 (100-0), a cell the old stand-in handed us as a win.
+agent_name: ReactiveLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 3.0}
+      - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000, name: climb}
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 1800, ata_deg: 20}
+      - action: {pursuit: pure, g_burst: 0.0, g_full_ata_deg: 25, track_rng_ft: 1800,
+                 track_ata_deg: 20, name: gun_track}
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 122}
+      - condition: {name: closing, min_fps: 220}
+      - action: {pursuit: lag, g_burst: 0.8, lag_dist_ft: 2500, name: break}
+  - action: {pursuit: pure, g_burst: 0.0, g_full_ata_deg: 45, name: pursue}

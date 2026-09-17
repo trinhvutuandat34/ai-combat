@@ -1,0 +1,82 @@
+{
+ "gates": {
+  "def120_hca90": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 120
+   },
+   {
+    "name": "merged",
+    "range_ft": 6000
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 90
+   }
+  ],
+  "def140_hca90": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 6000
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 90
+   }
+  ],
+  "def120_hca120": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 120
+   },
+   {
+    "name": "merged",
+    "range_ft": 6000
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 120
+   }
+  ],
+  "def140_hca120": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 6000
+   },
+   {
+    "name": "is_head_on",
+    "hca_deg": 120
+   }
+  ]
+ },
+ "actions": {
+  "pursuit": [
+   "pure",
+   "lead"
+  ],
+  "lead_time_s": [
+   0.5
+  ],
+  "g_burst": [
+   1.0
+  ],
+  "g_full_ata_deg": [
+   20
+  ],
+  "mode": [
+   "stable",
+   "control_zone"
+  ],
+  "cz_range_ft": [
+   500
+  ]
+ }
+}

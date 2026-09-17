@@ -1,0 +1,14 @@
+# v3.3.0 head-on screen #2 (2026-09-17): the 4 target head-on losses (both phangman stand-ins) + every cell
+# a gated ho_stable candidate lost that ApexV6 wins (v33cal3 / v33bat40).
+lab/reds/red_adaptive_like.yaml headon 3630558635
+lab/reds/red_adaptive_like.yaml headon 284030679
+lab/reds/red_reactive_like.yaml headon 4267580182
+lab/reds/red_phangman_like_v3a.yaml headon 2543126421
+lab/reds/red_phangman_like.yaml headon 2543126421
+lab/reds/red_phangman_like_v3a.yaml headon 16866510
+lab/reds/red_phangman_like.yaml headon 16866510
+lab/reds/red_extender_like.yaml perch_defense 1638452800
+lab/reds/red_prime_like.yaml neutral 2615256022
+lab/reds/red_prime_like.yaml neutral 529771570
+lab/reds/red_prime_like_v3d.yaml neutral 2615256022
+lab/reds/red_prime_like_v3d.yaml neutral 529771570

@@ -1,0 +1,116 @@
+{
+ "gates": {
+  "def140_r6k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 6000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ],
+  "def150_r5k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ]
+ },
+ "actions": {
+  "g_burst": [
+   1.0
+  ],
+  "g_full_ata_deg": [
+   20
+  ],
+  "alt_pair": [
+   [
+    {
+     "pursuit": "lead",
+     "lead_time_s": 3.0
+    },
+    {
+     "pursuit": "lag",
+     "lag_dist_ft": 8000
+    }
+   ],
+   [
+    {
+     "pursuit": "lead",
+     "lead_time_s": 2.0
+    },
+    {
+     "pursuit": "lag",
+     "lag_dist_ft": 4000
+    }
+   ],
+   [
+    {
+     "pursuit": "lead",
+     "lead_time_s": 3.0,
+     "aim_above_ft": 1500
+    },
+    {
+     "pursuit": "lag",
+     "lag_dist_ft": 8000,
+     "aim_above_ft": -1500
+    }
+   ],
+   [
+    {
+     "pursuit": "lead",
+     "lead_time_s": 3.0,
+     "aim_above_ft": -1500
+    },
+    {
+     "pursuit": "lag",
+     "lag_dist_ft": 8000,
+     "aim_above_ft": 1500
+    }
+   ],
+   [
+    {
+     "pursuit": "lag",
+     "lag_dist_ft": 3000,
+     "aim_above_ft": 1500
+    },
+    {
+     "pursuit": "lead",
+     "lead_time_s": 3.0,
+     "aim_above_ft": 1500
+    }
+   ]
+  ]
+ },
+ "commits": [
+  [
+   1.0,
+   1.0
+  ],
+  [
+   1.5,
+   1.5
+  ],
+  [
+   2.0,
+   2.0
+  ],
+  [
+   3.0,
+   3.0
+  ]
+ ]
+}

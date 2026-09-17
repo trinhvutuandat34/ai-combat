@@ -1,0 +1,5 @@
+# ApexV6 head-on losses on SDK v3.3.0 (v33cal3 battery, 2026-09-17)
+lab/reds/red_adaptive_like.yaml headon 3630558635
+lab/reds/red_adaptive_like.yaml headon 284030679
+lab/reds/red_phangman_like_v3a.yaml headon 2543126421
+lab/reds/red_reactive_like.yaml headon 4267580182

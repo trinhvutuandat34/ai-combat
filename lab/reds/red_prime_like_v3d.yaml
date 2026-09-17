@@ -1,0 +1,28 @@
+# EXPERIMENT (2026-09-16): prime stand-in with the per-branch parameters read from the real replays'
+# L1/L2 lines (acmi5 + acmi6, 16 prime replays): extreme_pursuit lead / burst 0.70 / lead 1.0,
+# energy_regain lead / burst 0.00 / lead 0.5, headon_deathmatch pure / burst 1.00 / mode stable / aim 400,
+# guns_lethal pure / burst 1.00. Real prime enters track_lock at 2,983 ft -> track window 3,000 ft.
+# Gates and g_full_ata_deg are not visible in replays - they are the calibration knobs.
+agent_name: PrimeLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 3.0}
+      - action: {pursuit: pure, g_burst: 1.0, aim_above_ft: 4000, name: crash_recovery}
+  - cooldown:
+      name: regain
+      wait_s: 5.0
+      child:
+        sequence:
+          - condition: {name: below_fighting_speed, kcas: 305}
+          - action: {pursuit: lead, g_burst: 0.0, lead_time_s: 0.5, name: energy_regain}
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 1600, ata_deg: 12}
+      - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20,
+                 track_rng_ft: 1600, track_ata_deg: 12, name: guns_lethal}
+  - sequence:
+      - condition: {name: is_head_on, hca_deg: 150}
+      - condition: {name: merged, range_ft: 3000}
+      - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20, mode: stable, aim_above_ft: 400,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: headon_deathmatch}
+  - action: {pursuit: lead, g_burst: 0.7, g_full_ata_deg: 35, lead_time_s: 1.0, track_rng_ft: 3000, track_ata_deg: 30,
+             name: extreme_pursuit}

@@ -1,0 +1,27 @@
+# PRIME stand-in v6 (2026-09-17) - branch logic read from 57 real energy_regain entries (acmi5/6/7):
+#   energy_regain is entered from extreme_pursuit at exactly 279-280 KCAS (only 1 extreme_pursuit tick ever
+#   below 280), re-entered as soon as 0.4 s after leaving (no cooldown), and headon_deathmatch keeps
+#   running below 280 KCAS (670 ticks) -> it sits ABOVE energy_regain. guns_lethal also runs below 300.
+# Per-branch parameters from the replays' L1/L2 lines: extreme_pursuit lead 0.7 lead 1.0; energy_regain
+# lead 0.0 lead 0.5; headon_deathmatch pure 1.0 mode stable aim 400; guns_lethal pure 1.0.
+# guns_lethal fires at 2,191-2,937 ft ATA 14-15 (acmi7 pd), headon_deathmatch HCA 151-173 out to 3,833 ft.
+# Not visible in replays: g_full_ata_deg and track windows (v3d fit: extreme_pursuit g_full 35, track 3000/30).
+agent_name: PrimeLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 3.0}
+      - action: {pursuit: pure, g_burst: 1.0, aim_above_ft: 4000, name: crash_recovery}
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 15}
+      - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20,
+                 track_rng_ft: 3000, track_ata_deg: 15, name: guns_lethal}
+  - sequence:
+      - condition: {name: is_head_on, hca_deg: 150}
+      - condition: {name: merged, range_ft: 4000}
+      - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20, mode: stable, aim_above_ft: 400,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: headon_deathmatch}
+  - sequence:
+      - condition: {name: below_fighting_speed, kcas: 280}
+      - action: {pursuit: lead, g_burst: 0.0, lead_time_s: 0.5, name: energy_regain}
+  - action: {pursuit: lead, g_burst: 0.7, g_full_ata_deg: 35, lead_time_s: 1.0,
+             name: extreme_pursuit}

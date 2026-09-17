@@ -1,0 +1,19 @@
+# v3.3.0 marginal cells for ho_stable gate tuning (2026-09-17): every head-on cell on both battery variants,
+# plus the non-prime-pd cells ApexV7 loses (extender pd s1638452800, prime neutral s2615256022).
+lab/reds/red_adaptive_like.yaml headon 3630558635
+lab/reds/red_adaptive_like.yaml headon 284030679
+lab/reds/red_reactive_like.yaml headon 4267580182
+lab/reds/red_reactive_like.yaml headon 3660278567
+lab/reds/red_extender_like.yaml headon 2408893568
+lab/reds/red_extender_like.yaml headon 976791263
+lab/reds/red_phangman_like.yaml headon 16866510
+lab/reds/red_phangman_like.yaml headon 2543126421
+lab/reds/red_phangman_like_v3a.yaml headon 16866510
+lab/reds/red_phangman_like_v3a.yaml headon 2543126421
+lab/reds/red_prime_like.yaml headon 828138183
+lab/reds/red_prime_like.yaml headon 3078836841
+lab/reds/red_prime_like_v3d.yaml headon 828138183
+lab/reds/red_prime_like_v3d.yaml headon 3078836841
+lab/reds/red_extender_like.yaml perch_defense 1638452800
+lab/reds/red_prime_like.yaml neutral 2615256022
+lab/reds/red_prime_like_v3d.yaml neutral 2615256022

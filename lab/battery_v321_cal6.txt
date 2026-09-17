@@ -1,0 +1,52 @@
+# battery_v321 with prime -> red_prime_like_v6b (8/8 real V8 prime rows, |dHP| 0.1); others = current stand-ins (39/40 vs real V8)
+# The real training-centre battery (SDK v3.2.1), recovered from the 39 BlackMamba replays
+# in D:\acmi_4. Rulebook 7.1: the battery's seeds are fixed per (antagonist, scenario) and
+# identical for every team, and the local engine reproduces their initial conditions
+# exactly (checked: neutral s2207206001 -> 14,594 ft / hdg 152.03 / 342.4 KCAS, same as
+# the replay's first frame). Opponents are the hand-built stand-ins in lab/reds, so this
+# predicts the training centre only as well as those stand-ins fight like the originals.
+# reactive/neutral has one cell - its second replay was never supplied.
+#
+# Usage: python lab/arena.py --agent X.yaml --cells lab/battery_v321.txt --tag bat_X
+#
+# opponent                          scenario        seed
+lab/reds/red_adaptive_like.yaml     headon          3630558635
+lab/reds/red_adaptive_like.yaml     headon          284030679
+lab/reds/red_adaptive_like.yaml     neutral         1243547596
+lab/reds/red_adaptive_like.yaml     neutral         454465523
+lab/reds/red_adaptive_like.yaml     perch_defense   1157505535
+lab/reds/red_adaptive_like.yaml     perch_defense   206916440
+lab/reds/red_adaptive_like.yaml     perch_offense   1372649031
+lab/reds/red_adaptive_like.yaml     perch_offense   3439951172
+lab/reds/red_extender_like.yaml     headon          2408893568
+lab/reds/red_extender_like.yaml     headon          976791263
+lab/reds/red_extender_like.yaml     neutral         1688045018
+lab/reds/red_extender_like.yaml     neutral         2207206001
+lab/reds/red_extender_like.yaml     perch_defense   1718316603
+lab/reds/red_extender_like.yaml     perch_defense   1638452800
+lab/reds/red_extender_like.yaml     perch_offense   1720975151
+lab/reds/red_extender_like.yaml     perch_offense   1691532694
+lab/reds/red_phangman_like.yaml     headon          16866510
+lab/reds/red_phangman_like.yaml     headon          2543126421
+lab/reds/red_phangman_like.yaml     neutral         1317434038
+lab/reds/red_phangman_like.yaml     neutral         250174046
+lab/reds/red_phangman_like.yaml     perch_defense   780422984
+lab/reds/red_phangman_like.yaml     perch_defense   2038186716
+lab/reds/red_phangman_like.yaml     perch_offense   734177097
+lab/reds/red_phangman_like.yaml     perch_offense   177774697
+lab/reds/red_prime_like_v6b.yaml        headon          828138183
+lab/reds/red_prime_like_v6b.yaml        headon          3078836841
+lab/reds/red_prime_like_v6b.yaml        neutral         2615256022
+lab/reds/red_prime_like_v6b.yaml        neutral         529771570
+lab/reds/red_prime_like_v6b.yaml        perch_defense   2553519620
+lab/reds/red_prime_like_v6b.yaml        perch_defense   1030833428
+lab/reds/red_prime_like_v6b.yaml        perch_offense   813833985
+lab/reds/red_prime_like_v6b.yaml        perch_offense   2781230248
+lab/reds/red_reactive_like.yaml     headon          4267580182
+lab/reds/red_reactive_like.yaml     headon          3660278567
+lab/reds/red_reactive_like.yaml     neutral         3968218190
+lab/reds/red_reactive_like.yaml     neutral         2774969930
+lab/reds/red_reactive_like.yaml     perch_defense   2340418518
+lab/reds/red_reactive_like.yaml     perch_defense   3668061323
+lab/reds/red_reactive_like.yaml     perch_offense   3340078312
+lab/reds/red_reactive_like.yaml     perch_offense   556040823

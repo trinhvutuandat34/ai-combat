@@ -1,0 +1,19 @@
+{
+  "gates": {
+    "def150_r6k": [{"name": "is_defensive", "aspect_deg": 150},
+                   {"name": "merged", "range_ft": 6000},
+                   {"name": "nose_far", "ata_deg": 45}],
+    "def150_r6k_faster": [{"name": "is_defensive", "aspect_deg": 150},
+                          {"name": "merged", "range_ft": 6000},
+                          {"name": "nose_far", "ata_deg": 45},
+                          {"name": "foe_faster", "min_kt": 25}]
+  },
+  "actions": {
+    "pursuit": ["lag", "pure", "lead"],
+    "g_burst": [0.0, 0.5, 1.0],
+    "g_full_ata_deg": [20],
+    "lag_dist_ft": [1500],
+    "lead_time_s": [1.0],
+    "aim_alt_ft": [6000, 10000, 13000, 16000, 20000]
+  }
+}

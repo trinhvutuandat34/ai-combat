@@ -1,0 +1,48 @@
+# SPARRING PARTNER - stand-in for the battery antagonist `red_prime`.
+#
+# Hand-authored from the branch-occupancy profile in the training replays, NOT fitted
+# to trajectory data (rulebook 11 bans replay data as model training/distillation
+# input; reading a histogram to write a tree by hand is study and preparation).
+#
+# Measured character (2 replays, 139 s):
+#   extreme_pursuit   81%  lead, burst 0.70, mean ATA 63, fires at ALL ranges (mean 8,234 ft)
+#   headon_deathmatch  8%  pure, burst 1.00, mean range 2,003 ft, HCA 169 (nose-to-nose)
+#   energy_regain      7%  lead, burst 0.00, mean KCAS 267 - only backs off when truly slow
+#   crash_recovery     3%  pure, burst 1.00, mean alt 5,318 ft
+#
+# Why this one matters most: it went 1W-7L against the previous agent, it is the purest
+# aggression archetype in the battery, and there was no local analogue for it.
+# RECALIBRATED against 40 real training-centre replays (2026-09-05).
+# Real shares: extreme_pursuit 66%% (modelled 81), energy_regain 25%% (7) - it backs
+# off far more. Adds guns_lethal, a precision branch the stand-in lacked entirely.
+agent_name: PrimeLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 3.0}
+      - action: {pursuit: pure, g_burst: 1.0, aim_above_ft: 4000, name: crash_recovery}
+  # Backs off only at genuinely low speed - 267 KCAS mean, far below the fighting band.
+  - cooldown:
+      name: regain
+      wait_s: 5.0
+      child:
+        sequence:
+          - condition: {name: below_fighting_speed, kcas: 305}
+          - action: {pursuit: lead, g_burst: 0.0, lead_time_s: 1.5,
+                     aim_above_ft: -300, name: energy_regain}
+  # guns_lethal - the real prime HAS a precision tracking branch firing at a mean
+  # ATA of 12 deg. My stand-in had none, which is why it never held a tracking
+  # shot. This is the branch the leaderboard's top agent is built around.
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 2500, ata_deg: 15}
+      - action: {pursuit: pure, g_burst: 0.9, g_full_ata_deg: 20,
+                 track_rng_ft: 2500, track_ata_deg: 15, name: guns_lethal}
+
+  # Willing to take the mutual head-on trade at maximum burst.
+  - sequence:
+      - condition: {name: is_head_on, hca_deg: 150}
+      - condition: {name: merged, range_ft: 3000}
+      - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20, track_rng_ft: 3000,
+                 track_ata_deg: 30, name: headon_deathmatch}
+  # The defining branch: relentless lead pursuit at every range, no gates at all.
+  - action: {pursuit: lead, g_burst: 0.7, g_full_ata_deg: 20, lead_time_s: 1.2,
+             track_rng_ft: 3000, track_ata_deg: 30, name: extreme_pursuit}

@@ -1,0 +1,591 @@
+{
+ "gates": {
+  "h150r5000c300t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h150r5000c300t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h150r5000c450t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h150r5000c450t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h150r6500c300t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h150r6500c300t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h150r6500c450t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h150r6500c450t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h155r5000c300t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 155
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h155r5000c300t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 155
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h155r5000c450t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 155
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h155r5000c450t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 155
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h155r6500c300t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 155
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h155r6500c300t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 155
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h155r6500c450t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 155
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h155r6500c450t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 155
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h160r5000c300t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 160
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h160r5000c300t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 160
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h160r5000c450t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 160
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h160r5000c450t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 160
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h160r6500c300t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 160
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h160r6500c300t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 160
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 300
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h160r6500c450t160": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 160
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 160
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ],
+  "h160r6500c450t165": [
+   {
+    "name": "is_head_on",
+    "hca_deg": 160
+   },
+   {
+    "name": "merged",
+    "range_ft": 6500
+   },
+   {
+    "name": "closing",
+    "min_fps": 450
+   },
+   {
+    "name": "foe_threat",
+    "aspect_deg": 165
+   },
+   {
+    "not": {
+     "name": "nose_far",
+     "ata_deg": 30
+    }
+   }
+  ]
+ },
+ "actions": {
+  "pursuit": [
+   "lead"
+  ],
+  "lead_time_s": [
+   0.3
+  ],
+  "mode": [
+   "stable"
+  ]
+ }
+}

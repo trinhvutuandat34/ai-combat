@@ -1,0 +1,6 @@
+# prime perch_defense cells against the two calibrated prime stand-ins (lab/calib_red.py 2026-09-16):
+# v3d = 23/24 real outcomes, v3e = 20/24 but reproduces the real 11-12 s death on s2553519620.
+lab/reds/red_prime_like_v3d.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v3e.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v3d.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v3e.yaml perch_defense 1030833428

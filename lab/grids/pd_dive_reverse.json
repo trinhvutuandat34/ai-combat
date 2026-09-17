@@ -1,0 +1,14 @@
+{
+  "gates": {
+    "def150_r9k": [{"name": "is_defensive", "aspect_deg": 150},
+                   {"name": "merged", "range_ft": 9000}]
+  },
+  "actions": {
+    "pursuit": ["lead", "lag", "pure"],
+    "lead_time_s": [3.0],
+    "lag_dist_ft": [8000],
+    "aim_above_ft": [-5000, -3000, 3000, 5000],
+    "g_burst": [0.2, 0.6, 1.0]
+  },
+  "commits": [[2, 60], [3, 60], [4, 60], [6, 60]]
+}

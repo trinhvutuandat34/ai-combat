@@ -1,0 +1,17 @@
+{
+  "gates": {
+    "def150_r9k": [{"name": "is_defensive", "aspect_deg": 150},
+                   {"name": "merged", "range_ft": 9000},
+                   {"name": "nose_far", "ata_deg": 45}],
+    "def120_r9k": [{"name": "is_defensive", "aspect_deg": 120},
+                   {"name": "merged", "range_ft": 9000},
+                   {"name": "nose_far", "ata_deg": 30}]
+  },
+  "actions": {
+    "pursuit": ["lag", "pure", "lead"],
+    "g_burst": [0.6, 1.0],
+    "g_full_ata_deg": [20],
+    "aim_above_ft": [-5000, -3500, 3500, 5000],
+    "lag_dist_ft": [800, 2500]
+  }
+}

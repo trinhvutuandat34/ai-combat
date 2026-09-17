@@ -1,0 +1,134 @@
+{
+ "gates": {
+  "def150_r4k_f25": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 4000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   },
+   {
+    "name": "foe_faster",
+    "min_kt": 25
+   }
+  ],
+  "def150_r5k_f25": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   },
+   {
+    "name": "foe_faster",
+    "min_kt": 25
+   }
+  ],
+  "def150_r6k_f25": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 6000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   },
+   {
+    "name": "foe_faster",
+    "min_kt": 25
+   }
+  ],
+  "def150_r7k_f25": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 150
+   },
+   {
+    "name": "merged",
+    "range_ft": 7000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   },
+   {
+    "name": "foe_faster",
+    "min_kt": 25
+   }
+  ],
+  "def140_r5k_f25": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   },
+   {
+    "name": "foe_faster",
+    "min_kt": 25
+   }
+  ],
+  "def120_r7k_f25": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 120
+   },
+   {
+    "name": "merged",
+    "range_ft": 7000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 30
+   },
+   {
+    "name": "foe_faster",
+    "min_kt": 25
+   }
+  ]
+ },
+ "actions": {
+  "pursuit": [
+   "lag"
+  ],
+  "g_burst": [
+   0.8,
+   1.0
+  ],
+  "g_full_ata_deg": [
+   20
+  ],
+  "aim_above_ft": [
+   500,
+   1500,
+   2500
+  ],
+  "lag_dist_ft": [
+   1000,
+   1500,
+   3000
+  ]
+ }
+}

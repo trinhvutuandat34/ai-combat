@@ -1,0 +1,21 @@
+# v3.3.0 real-validated battery: all head-on + neutral cells (current stand-ins) - re-merge stable screen
+lab/reds/red_adaptive_like.yaml headon 3630558635
+lab/reds/red_adaptive_like.yaml headon 284030679
+lab/reds/red_adaptive_like.yaml neutral 1243547596
+lab/reds/red_adaptive_like.yaml neutral 454465523
+lab/reds/red_extender_like.yaml headon 2408893568
+lab/reds/red_extender_like.yaml headon 976791263
+lab/reds/red_extender_like.yaml neutral 1688045018
+lab/reds/red_extender_like.yaml neutral 2207206001
+lab/reds/red_phangman_like.yaml headon 16866510
+lab/reds/red_phangman_like.yaml headon 2543126421
+lab/reds/red_phangman_like.yaml neutral 1317434038
+lab/reds/red_phangman_like.yaml neutral 250174046
+lab/reds/red_prime_like.yaml headon 828138183
+lab/reds/red_prime_like.yaml headon 3078836841
+lab/reds/red_prime_like.yaml neutral 2615256022
+lab/reds/red_prime_like.yaml neutral 529771570
+lab/reds/red_reactive_like.yaml headon 4267580182
+lab/reds/red_reactive_like.yaml headon 3660278567
+lab/reds/red_reactive_like.yaml neutral 3968218190
+lab/reds/red_reactive_like.yaml neutral 2774969930

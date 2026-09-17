@@ -1,0 +1,12 @@
+# v3.3.0 head-on screen: 4 ApexV6 head-on losses + 7 cells ho_stable_top broke (v33cal3, 2026-09-17)
+lab/reds/red_adaptive_like.yaml headon 3630558635
+lab/reds/red_adaptive_like.yaml headon 284030679
+lab/reds/red_phangman_like_v3a.yaml headon 2543126421
+lab/reds/red_reactive_like.yaml headon 4267580182
+lab/reds/red_phangman_like_v3a.yaml neutral 250174046
+lab/reds/red_prime_like_v3d.yaml neutral 529771570
+lab/reds/red_phangman_like_v3a.yaml perch_defense 780422984
+lab/reds/red_phangman_like_v3a.yaml neutral 1317434038
+lab/reds/red_extender_like.yaml headon 2408893568
+lab/reds/red_phangman_like_v3a.yaml headon 16866510
+lab/reds/red_prime_like_v3d.yaml neutral 2615256022

@@ -1,0 +1,5 @@
+# prime pd vs the two stand-ins that reproduce real ApexV8 pd death times (v3d 9.6/17.8 s, v4c 9.6/16.4 s)
+lab/reds/red_prime_like_v3d.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v3d.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v4c.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v4c.yaml perch_defense 1030833428

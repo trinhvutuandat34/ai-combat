@@ -1,0 +1,63 @@
+# SPARRING PARTNER - stand-in for the battery antagonist `red_phangman`.
+# Hand-authored from branch occupancy, not fitted to trajectories (rulebook 11).
+#
+# Measured character (2 replays, 506 s):
+#   cz_hold          28%  lag,  burst 0.00, range 5,658, AA 53   <- control-zone specialist
+#   cz_regain_nose   27%  lead, burst 0.80, range 7,134, ATA 89
+#   pure_default     25%  pure, burst 0.00, ATA 41
+#   recover_altitude 16%  pure, burst 0.80, mean alt 3,401       <- fights unusually low
+#   as_gun_snap       3%  lead, burst 0.80, range 2,045, ATA 33, AA 139 (high-aspect snap)
+#   break_defense     1%  lag,  burst 0.80
+#
+# The positional archetype, and the most even matchup in the battery (4W-3L-1D).
+# RECALIBRATED against 40 real training-centre replays (2026-09-05).
+# Real shares: cz_regain_nose 52%% (modelled 27), cz_hold 13%% (28). Adds the two
+# branches the stand-in was missing: cs_precision_shot (ATA 7) and last_ditch_recover.
+agent_name: PhangmanLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4000, lookahead_s: 3.0}
+      - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000, name: recover_altitude}
+  # cs_precision_shot - the real phangman tracks to a mean ATA of 7 deg. This is the
+  # sustained tracking shot our own tree cannot produce (0.0 s at ATA<2 all session).
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 2200, ata_deg: 15}
+      - action: {pursuit: pure, g_burst: 0.0, g_full_ata_deg: 22,
+                 track_rng_ft: 2200, track_ata_deg: 15, name: cs_precision_shot}
+
+  # too_close_reset - RECALIBRATED 2026-09-16 from the fresh real battery (D:\새 폴더\acmi5): the real
+  # phangman has a very-close reset branch (measured mean range 608 ft, ATA 113) that the stand-in lacked.
+  - sequence:
+      - condition: {name: merged, range_ft: 800}
+      - action: {pursuit: lag, g_burst: 0.8, lag_dist_ft: 2500, aim_above_ft: -600,
+                 name: too_close_reset}
+
+  # last_ditch_recover - fires near stall (real mean 126 KCAS).
+  - sequence:
+      - condition: {name: below_fighting_speed, kcas: 200}
+      - action: {pursuit: lag, g_burst: 0.0, lag_dist_ft: 2000,
+                 aim_above_ft: -800, name: last_ditch_recover}
+
+  # High-aspect snapshot - takes the fleeting shot rather than waiting for a tracking one.
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 35}
+      - action: {pursuit: lead, g_burst: 0.8, g_full_ata_deg: 20, lead_time_s: 0.9,
+                 track_rng_ft: 2500, track_ata_deg: 30, name: as_gun_snap}
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 150}
+      - condition: {name: merged, range_ft: 4000}
+      - action: {pursuit: lag, g_burst: 0.8, lag_dist_ft: 2500, name: break_defense}
+  # Verification showed this branch NEVER fired with the default in_control_zone gate
+  # (2,000-3,000 ft, aspect<30, HCA<30) even though it is the original's LARGEST branch
+  # at 28%. The real one held its zone far wider than the default: mean range 5,658 ft
+  # at AA 53. Widened to match the measured envelope.
+  - sequence:
+      - condition: {name: in_control_zone, range_lo_ft: 1500, range_hi_ft: 5000,
+                    aspect_deg: 60, hca_deg: 60}
+      - action: {pursuit: lag, mode: control_zone, cz_range_ft: 2500, g_burst: 0.0,
+                 name: cz_hold}
+  - sequence:
+      - condition: {name: nose_far, ata_deg: 60}
+      - action: {pursuit: lead, g_burst: 0.8, g_full_ata_deg: 25, lead_time_s: 1.3,
+                 name: cz_regain_nose}
+  - action: {pursuit: pure, g_burst: 0.0, g_full_ata_deg: 40, name: pure_default}

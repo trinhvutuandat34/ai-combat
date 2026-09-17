@@ -1,0 +1,154 @@
+{
+ "gates": {
+  "def135_r4k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 135
+   },
+   {
+    "name": "merged",
+    "range_ft": 4000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ],
+  "def135_r5k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 135
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ],
+  "def135_r6k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 135
+   },
+   {
+    "name": "merged",
+    "range_ft": 6000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ],
+  "def140_r4k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 4000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ],
+  "def140_r5k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ],
+  "def140_r6k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 140
+   },
+   {
+    "name": "merged",
+    "range_ft": 6000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ],
+  "def145_r4k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 145
+   },
+   {
+    "name": "merged",
+    "range_ft": 4000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ],
+  "def145_r5k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 145
+   },
+   {
+    "name": "merged",
+    "range_ft": 5000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ],
+  "def145_r6k": [
+   {
+    "name": "is_defensive",
+    "aspect_deg": 145
+   },
+   {
+    "name": "merged",
+    "range_ft": 6000
+   },
+   {
+    "name": "nose_far",
+    "ata_deg": 45
+   }
+  ]
+ },
+ "actions": {
+  "pursuit": [
+   "lag"
+  ],
+  "g_burst": [
+   0.9,
+   1.0
+  ],
+  "g_full_ata_deg": [
+   20,
+   30
+  ],
+  "aim_above_ft": [
+   1000,
+   1500,
+   2000
+  ],
+  "lag_dist_ft": [
+   2000,
+   3000,
+   4000,
+   5000
+  ]
+ }
+}

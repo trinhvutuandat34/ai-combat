@@ -1,0 +1,3 @@
+# the two prime perch_defense cells vs red_prime_like_v3d (reproduces real ApexV8 deaths 9.6 s / 17.7 s on v3.3.0)
+lab/reds/red_prime_like_v3d.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v3d.yaml perch_defense 1030833428

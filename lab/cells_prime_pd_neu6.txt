@@ -1,0 +1,7 @@
+# prime pd (v3d + v4c) + prime neutral (current) - defensive screens
+lab/reds/red_prime_like_v3d.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v3d.yaml perch_defense 1030833428
+lab/reds/red_prime_like_v4c.yaml perch_defense 2553519620
+lab/reds/red_prime_like_v4c.yaml perch_defense 1030833428
+lab/reds/red_prime_like.yaml neutral 2615256022
+lab/reds/red_prime_like.yaml neutral 529771570

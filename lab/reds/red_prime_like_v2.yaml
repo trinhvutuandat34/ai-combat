@@ -1,0 +1,32 @@
+# EXPERIMENT (2026-09-16): red_prime_like with extreme_pursuit split by geometry.
+# The recalibrated prime (burst 0.5 everywhere) matches the real perch_defense deaths (21 s / 11 s vs real
+# 27 s / 12 s) but loses both prime neutral cells that ApexV5 wins for real. This copy keeps burst 0.5 only
+# while prime sits behind us (behind_foe 60 - the perch geometry) and restores 0.7 elsewhere.
+agent_name: PrimeLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 3.0}
+      - action: {pursuit: pure, g_burst: 1.0, aim_above_ft: 4000, name: crash_recovery}
+  - cooldown:
+      name: regain
+      wait_s: 5.0
+      child:
+        sequence:
+          - condition: {name: below_fighting_speed, kcas: 305}
+          - action: {pursuit: lead, g_burst: 0.0, lead_time_s: 1.5,
+                     aim_above_ft: -300, name: energy_regain}
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 1600, ata_deg: 12}
+      - action: {pursuit: pure, g_burst: 0.9, g_full_ata_deg: 20,
+                 track_rng_ft: 1600, track_ata_deg: 12, name: guns_lethal}
+  - sequence:
+      - condition: {name: is_head_on, hca_deg: 150}
+      - condition: {name: merged, range_ft: 3000}
+      - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20, track_rng_ft: 3000,
+                 track_ata_deg: 30, name: headon_deathmatch}
+  - sequence:
+      - condition: {name: behind_foe, aspect_deg: 60}
+      - action: {pursuit: lead, g_burst: 0.5, g_full_ata_deg: 20, lead_time_s: 1.2,
+                 name: extreme_pursuit}
+  - action: {pursuit: lead, g_burst: 0.7, g_full_ata_deg: 20, lead_time_s: 1.2,
+             track_rng_ft: 3000, track_ata_deg: 30, name: extreme_pursuit}
