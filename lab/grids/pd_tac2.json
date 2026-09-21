@@ -1,0 +1,7 @@
+{
+ "gates": {
+  "d150_r7k_n120": [{"name": "is_defensive", "aspect_deg": 150}, {"name": "merged", "range_ft": 7000}, {"name": "nose_far", "ata_deg": 120}]
+ },
+ "actions": {"pursuit": ["lag", "pure"], "g_burst": [0.0, 0.3, 1.0], "g_full_ata_deg": [20], "aim_above_ft": [-5000, -3500, -2000], "lag_dist_ft": [1500, 4000]},
+ "commits": [[8.0, 300.0], [12.0, 300.0]]
+}

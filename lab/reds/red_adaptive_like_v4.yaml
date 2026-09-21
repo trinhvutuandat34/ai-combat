@@ -1,0 +1,43 @@
+# ADAPTIVE stand-in v4 (2026-09-22) - refit from 16 real replays (acmi8 V9 + acmi7 V8) with lab/red_params.py and
+# lab/replay_diff.py. Hard edges in the tick data:
+#   break       lag, burst 0.8                 aspect >= 130 (entries at 130), no range / closure limit
+#   high_yoyo   lead, burst 0.8, aim +2000     aspect 120-130 band (pursue hands over at 120, break takes 130),
+#                                              and below 11,000 ft (pursue never flies below 10,988 ft)
+#   pursue      pure, burst 0, aim 0           default (aspect 60-120, range > 2,000)
+#   one_circle  lead, burst 0.8, aim 0         inside 2,000 ft - any flow (real fires it in two-circle turns too);
+#                                              ranks below the aspect-band high_yoyo, above the altitude one
+#   lead        lead, burst 0, aim 0           foe ahead (aspect < 60) inside 5,000 ft, nose > ~108 off
+#   lag         lag, burst 0, aim 0            foe ahead (aspect < 60) beyond 5,000 ft (entries at 5,000-5,079 ft)
+#   recover     never seen in 16 replays although it dips to 4,168 ft -> floor kept low (3,500 ft, a guess)
+#   gun_track   pure, burst 0, aim +750        head-on, entered at 3,423-3,496 ft with ATA <= 9 -> 3,500 ft window
+agent_name: AdaptiveLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 3500, lookahead_s: 0.0}
+      - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000, name: recover_altitude}
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3500, ata_deg: 12}
+      - condition: {name: is_head_on, hca_deg: 155}
+      - action: {pursuit: pure, g_burst: 0.0, aim_above_ft: 750, name: gun_track}
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 130}
+      - action: {pursuit: lag, g_burst: 0.8, name: break}
+  - sequence:
+      - condition: {name: is_offensive, aspect_deg: 60}
+      - condition: {name: merged, range_ft: 5000}
+      - condition: {name: nose_far, ata_deg: 105}
+      - action: {pursuit: lead, g_burst: 0.0, aim_above_ft: 0, name: lead}
+  - sequence:
+      - condition: {name: is_offensive, aspect_deg: 60}
+      - inverter: {condition: {name: merged, range_ft: 5000}}
+      - action: {pursuit: lag, g_burst: 0.0, aim_above_ft: 0, name: lag}
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 120}
+      - action: {pursuit: lead, g_burst: 0.8, aim_above_ft: 2000, name: high_yoyo}
+  - sequence:
+      - condition: {name: merged, range_ft: 2000}
+      - action: {pursuit: lead, g_burst: 0.8, aim_above_ft: 0, name: one_circle}
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 11000, lookahead_s: 0.0}
+      - action: {pursuit: lead, g_burst: 0.8, aim_above_ft: 2000, name: high_yoyo}
+  - action: {pursuit: pure, g_burst: 0.0, aim_above_ft: 0, name: pursue}

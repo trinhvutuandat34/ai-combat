@@ -1,0 +1,9 @@
+{
+ "gates": {
+  "d140_r6k_n90": [{"name": "is_defensive", "aspect_deg": 140}, {"name": "merged", "range_ft": 6000}, {"name": "nose_far", "ata_deg": 90}],
+  "d140_r6k_n90_ff50": [{"name": "is_defensive", "aspect_deg": 140}, {"name": "merged", "range_ft": 6000}, {"name": "nose_far", "ata_deg": 90}, {"name": "foe_faster", "min_kt": 50}],
+  "d150_r7k_n120": [{"name": "is_defensive", "aspect_deg": 150}, {"name": "merged", "range_ft": 7000}, {"name": "nose_far", "ata_deg": 120}]
+ },
+ "actions": {"pursuit": ["lead", "pure", "lag"], "g_burst": [1.0], "g_full_ata_deg": [20], "aim_above_ft": [-2000, 0, 2000]},
+ "commits": [[4.0, 300.0], [8.0, 300.0]]
+}

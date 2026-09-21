@@ -1,0 +1,149 @@
+# TACTICIAN stand-in v5 (2026-09-22) - WORK IN PROGRESS, fitted to the 8 real v3.4.0 battery replays (acmi8,
+# V9 = BlackMamba) with lab/red_params.py + lab/replay_diff.py (first-divergence fitting).
+# Engine facts used: commit re-ticks its child every tick, holds the last command if the child fails, keeps its
+# timer running under preemption, cooldown counts from expiry. ACMI ClosureRate is in KNOTS (237 kt = 400 fps).
+# Evidence so far:
+#   mutual_forward_oc 8.0 s on / 4.0 s off in head-ons -> commit(8, cd 4); fresh entries only beyond 3,000 ft and
+#     with the nose inside 60 deg (neutral s1971534996 enters exactly at ATA 60); track_lock from 2,984 ft -> 3000
+#   nose_on_beam_oc: same 8/4 rhythm in perch_defense; Gtarget exactly 2x default -> g_full_ata_deg 25; track 3000
+#   merge_one_circle entered at 1,400-1,500 ft and held 8.0 s -> commit(8) on merged 1500, above mutual
+#   overshoot_high_yoyo: head-on instance (4,062 ft) is displaced by mutual's re-entry; offset instance (1,663 ft,
+#     HCA 106) outranks merge for its whole 2.7 s -> two branches with the same action
+#   zoom_defense: aspect >= 120, closure < 400 fps, inside 6,000 ft, HCA >= 15 (po s3033519802 leaves zoom exactly as HCA falls through 15; every other zoom runs at HCA 51-85, incl. a one-circle head-on one)
+#   opening_descend outranks zoom (po s3033519802 keeps descending while zoom's gate is true)
+#   perch_survival: aspect >= 150 inside 6,000 ft with an energy deficit
+#   break_defense: aspect >= 150, nose > 90 off, beyond 6,000 ft (perch_offense starts)
+#   low_e_near_oc outranks extend_break and yields to mutual; extend_dive outlives extend_break's window
+#   gun_track flickers on ATA rising through ~9.3 deg and ends below 2,700 ft -> keep-lead-turn branch above it
+#   cross_lead_turn (threatened + closing but outside mutual's gate) and extend_chase_lead_turn (opening, beyond
+#     4,000 ft) command the same action as default_lead_turn; kept because a name change restarts the 0.3 s dwell
+#   aim 0 on 100% of ticks for every non-yo-yo branch -> explicit aim_above_ft 0 (doctrine would add 750)
+agent_name: TacticianLike
+selector:
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 150}
+      - condition: {name: nose_far, ata_deg: 90}
+      - inverter: {condition: {name: merged, range_ft: 6000}}
+      - action: {pursuit: lag, g_burst: 0.8, lag_dist_ft: 1000, aim_above_ft: 0, name: break_defense}
+  - commit:
+      name: opening
+      duration_s: 12.0
+      cooldown_s: 300.0
+      child:
+        sequence:
+          - condition: {name: foe_threat, aspect_deg: 160}
+          - condition: {name: merged, range_ft: 6000}
+          - condition: one_circle
+          - inverter: {condition: {name: energy_advantage, min_ft: 0}}
+          - action: {pursuit: lead, g_burst: 0.0, lead_time_s: 0.5, aim_above_ft: -5000, name: opening_descend}
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 120}
+      - condition: {name: merged, range_ft: 6000}
+      - inverter: {condition: {name: closing, min_fps: 400}}
+      - condition: {name: is_head_on, hca_deg: 16}
+      - action: {pursuit: lead, g_burst: 0.0, lead_time_s: 0.5, aim_above_ft: 750, name: zoom_defense}
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 150}
+      - condition: {name: merged, range_ft: 6000}
+      - inverter: {condition: {name: energy_advantage, min_ft: 0}}
+      - action: {pursuit: lead, g_burst: 0.7, lead_time_s: 1.0, aim_above_ft: 750, name: perch_survival}
+  - commit:
+      name: overshoot_offset
+      duration_s: 2.7
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: overshoot_risk, closure_fps: 800, range_ft: 2000}
+          - inverter: {condition: {name: merged, range_ft: 1500}}
+          - inverter: {condition: {name: is_head_on, hca_deg: 150}}
+          - action: {pursuit: lag, g_burst: 0.8, aim_above_ft: 4000, name: overshoot_high_yoyo}
+  - commit:
+      name: merge
+      duration_s: 8.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 1500}
+          - action: {pursuit: lead, g_burst: 0.8, aim_above_ft: 0, name: merge_one_circle}
+  - commit:
+      name: mutual
+      duration_s: 8.0
+      cooldown_s: 4.0
+      child:
+        sequence:
+          - condition: {name: foe_threat, aspect_deg: 120}
+          - condition: {name: closing, min_fps: 400}
+          - inverter: {condition: {name: nose_far, ata_deg: 60}}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - action: {pursuit: lead, g_burst: 0.8, track_rng_ft: 3000, aim_above_ft: 0, name: mutual_forward_oc}
+  - commit:
+      name: low_e_near
+      duration_s: 8.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: foe_extending, closure_fps: 0, range_ft: 7100}
+          - inverter: {condition: {name: energy_advantage, min_ft: 0}}
+          - action: {pursuit: lead, g_burst: 0.8, aim_above_ft: 0, name: low_e_near_oc}
+  - commit:
+      name: extend_dive
+      duration_s: 8.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: foe_extending, closure_fps: 0, range_ft: 6200}
+          - condition: {name: energy_advantage, min_ft: 150}
+          - action: {pursuit: pure, g_burst: 0.0, aim_above_ft: -5000, name: extend_dive}
+  - commit:
+      name: extend_break
+      duration_s: 8.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: foe_extending, closure_fps: 0, range_ft: 6000}
+          - action: {pursuit: lag, g_burst: 0.8, lag_dist_ft: 1000, aim_above_ft: 0, name: extend_break}
+  - commit:
+      name: nose_on_beam
+      duration_s: 8.0
+      cooldown_s: 4.0
+      child:
+        sequence:
+          - condition: {name: energy_advantage, min_ft: 0}
+          - condition: {name: is_offensive, aspect_deg: 90}
+          - inverter: {condition: {name: nose_far, ata_deg: 45}}
+          - action: {pursuit: lead, g_burst: 0.8, g_full_ata_deg: 25, track_rng_ft: 3000, aim_above_ft: 0,
+                     name: nose_on_beam_oc}
+  - commit:
+      name: rate_fight
+      duration_s: 8.0
+      cooldown_s: 4.0
+      child:
+        sequence:
+          - condition: {name: nose_far, ata_deg: 45}
+          - inverter: {condition: {name: closing, min_fps: 400}}
+          - action: {pursuit: lead, g_burst: 0.8, aim_above_ft: 0, name: rate_fight_oc}
+  - commit:
+      name: overshoot_headon
+      duration_s: 2.7
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: overshoot_risk, closure_fps: 800, range_ft: 4100}
+          - inverter: {condition: {name: merged, range_ft: 1500}}
+          - action: {pursuit: lag, g_burst: 0.8, aim_above_ft: 4000, name: overshoot_high_yoyo}
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 110}
+      - condition: {name: closing, min_fps: 400}
+      - condition: {name: nose_far, ata_deg: 30}
+      - action: {pursuit: lead, g_burst: 0.0, aim_above_ft: 0, name: cross_lead_turn}
+  - sequence:
+      - condition: {name: foe_extending, closure_fps: 110, range_ft: 4000}
+      - action: {pursuit: lead, g_burst: 0.0, aim_above_ft: 0, name: extend_chase_lead_turn}
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 4000, ata_deg: 9.3}
+      - action: {pursuit: lead, g_burst: 0.0, aim_above_ft: 0, name: default_lead_turn}
+  - sequence:
+      - inverter: {condition: {name: nose_far, ata_deg: 12}}
+      - inverter: {condition: {name: merged, range_ft: 2700}}
+      - action: {pursuit: lead, g_burst: 0.0, lead_time_s: 0.5, mode: stable, aim_above_ft: 0, name: gun_track}
+  - action: {pursuit: lead, g_burst: 0.0, aim_above_ft: 0, name: default_lead_turn}

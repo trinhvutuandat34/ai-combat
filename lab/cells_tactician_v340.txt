@@ -1,0 +1,8 @@
+lab/reds/red_tactician_like.yaml  headon          1202988482
+lab/reds/red_tactician_like.yaml  headon          1478672563
+lab/reds/red_tactician_like.yaml  neutral         1971534996
+lab/reds/red_tactician_like.yaml  neutral         2559725065
+lab/reds/red_tactician_like.yaml  perch_defense   127047882
+lab/reds/red_tactician_like.yaml  perch_defense   2198939071
+lab/reds/red_tactician_like.yaml  perch_offense   2698187530
+lab/reds/red_tactician_like.yaml  perch_offense   3033519802

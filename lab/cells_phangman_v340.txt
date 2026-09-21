@@ -1,0 +1,8 @@
+lab/reds/red_phangman_like_v4.yaml     headon          16866510
+lab/reds/red_phangman_like_v4.yaml     headon          2543126421
+lab/reds/red_phangman_like_v4.yaml     neutral         1317434038
+lab/reds/red_phangman_like_v4.yaml     neutral         250174046
+lab/reds/red_phangman_like_v4.yaml     perch_defense   780422984
+lab/reds/red_phangman_like_v4.yaml     perch_defense   2038186716
+lab/reds/red_phangman_like_v4.yaml     perch_offense   734177097
+lab/reds/red_phangman_like_v4.yaml     perch_offense   177774697

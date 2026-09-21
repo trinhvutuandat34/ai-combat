@@ -1,0 +1,35 @@
+# TRACKER stand-in v3 (2026-09-21) - read from the 8 real v3.4.0 battery replays (acmi8, V9 = BlackMamba)
+# with lab/red_params.py. Branch shares (480 s): lead_chase 60%, energy_regain 26%, weak_lead_track 8%,
+# recover_altitude 6%, pure_cone_track 1%.
+# Per-branch actions from the L1/L2 lines:
+#   lead_chase        lead, burst 0.80, lead 1.5 (default), track_lock only inside 2,500 ft / 30 deg (default window)
+#   energy_regain     lead, burst 0.00, lead 0.5
+#   weak_lead_track   lead, burst 0.80, lead 0.2
+#   recover_altitude  pure, burst 0.80, aim +4000
+#   pure_cone_track   pure, burst 0.80
+# Gates (hard edges in the tick data):
+#   pure_cone_track   99% of ticks with range <= 3,000 AND ATA <= 12 -> in_gun_envelope 3000/12, above energy_regain
+#                     (20% of its ticks are below 280 KCAS)
+#   energy_regain     KCAS < 280 AND HP < 95 (v2, replay-diff): 3,792 / 3,803 of those ticks; slow but undamaged ticks (2,003) stay
+#                     in lead_chase; entered 0.3 s after the first hit (default dwell). Exits at 280-281 KCAS.
+#   weak_lead_track   ATA <= 12 beyond gun range at any range (seen 3,000-29,600 ft) - always undamaged in the data;
+#                     below energy_regain (65 slow+damaged ticks at ATA < 12 are energy_regain)
+#   recover_altitude  low_altitude 4,500 ft / 3.5 s lookahead (v3: all 5 real entries at 3.6-3.7 s to the floor; replay-diff identical)
+#   lead_chase        default; never seen at ATA < 12
+# Not visible: g_full_ata_deg (left default), exact low_altitude parameters.
+agent_name: TrackerLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 3.5}
+      - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000, name: recover_altitude}
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 12}
+      - action: {pursuit: pure, g_burst: 0.8, name: pure_cone_track}
+  - sequence:
+      - condition: {name: below_fighting_speed, kcas: 280}
+      - condition: {name: low_health, hp: 95}
+      - action: {pursuit: lead, g_burst: 0.0, lead_time_s: 0.5, name: energy_regain}
+  - sequence:
+      - inverter: {condition: {name: nose_far, ata_deg: 12}}
+      - action: {pursuit: lead, g_burst: 0.8, lead_time_s: 0.2, name: weak_lead_track}
+  - action: {pursuit: lead, g_burst: 0.8, name: lead_chase}

@@ -1,0 +1,45 @@
+# PHANGMAN stand-in v4 (2026-09-22) - refit from 16 real replays (acmi8 V9 + acmi7 V8, same engine behaviour)
+# with lab/red_params.py; replaces the occupancy-only v1-v3 fits. Hard edges in the tick data:
+#   cz_regain_nose   lead, burst 0.8, lead 1.5 (default)      nose >= 60 deg (min ATA 60, exits at 59-60)
+#   pure_default     pure, burst 0                             default (ATA < 60)
+#   cz_hold          lag 2500, control_zone, burst 0, aim 0    aspect <= 70 (entries and exits at exactly 70)
+#   break_defense    lag 1500, burst 0.8, aim +750             aspect >= 150 inside 4,000 ft (max range 4,000)
+#   recover_altitude pure, burst 0.8, aim +4000                altitude < 4,500 ft, no lookahead (entries 4,480-4,493)
+#   as_gun_snap      lead 0.3, burst 0.8                       commit 1.5 s on entering 3,000 ft, ATA <= 35, HCA >= 150 (segments 1.5-1.6 s; after-pass pieces are resumptions)
+#   cs_precision_shot pure, burst 0, mode stable, aim 0        head-on (HCA >= 167) inside 3,000 ft, ATA <= 12
+#   too_close_reset  lag 2500, control_zone, burst 0, aim 0    inside 900 ft (every exit at 902-974 ft), aspect < 90
+# Priority: cs_precision_shot > as_gun_snap (head-on shot inside 3,000 ft) > break_defense (replay diff: real picks
+# as_gun_snap while break_defense's gate is true) ; as_gun_snap runs at aspect < 70 so it sits above cz_hold.
+agent_name: PhangmanLike
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 0.0}
+      - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000, name: recover_altitude}
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 12}
+      - condition: {name: is_head_on, hca_deg: 165}
+      - action: {pursuit: pure, g_burst: 0.0, mode: stable, aim_above_ft: 0, name: cs_precision_shot}
+  - sequence:
+      - condition: {name: merged, range_ft: 900}
+      - condition: {name: is_offensive, aspect_deg: 90}
+      - action: {pursuit: lag, g_burst: 0.0, lag_dist_ft: 2500, mode: control_zone, aim_above_ft: 0, name: too_close_reset}
+  - commit:
+      name: as_gun_snap
+      duration_s: 1.5
+      cooldown_s: 2.0
+      child:
+        sequence:
+          - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 35}
+          - condition: {name: is_head_on, hca_deg: 150}
+          - action: {pursuit: lead, g_burst: 0.8, lead_time_s: 0.3, name: as_gun_snap}
+  - sequence:
+      - condition: {name: foe_threat, aspect_deg: 150}
+      - condition: {name: merged, range_ft: 4000}
+      - action: {pursuit: lag, g_burst: 0.8, aim_above_ft: 750, name: break_defense}
+  - sequence:
+      - condition: {name: is_offensive, aspect_deg: 70}
+      - action: {pursuit: lag, g_burst: 0.0, lag_dist_ft: 2500, mode: control_zone, aim_above_ft: 0, name: cz_hold}
+  - sequence:
+      - condition: {name: nose_far, ata_deg: 60}
+      - action: {pursuit: lead, g_burst: 0.8, name: cz_regain_nose}
+  - action: {pursuit: pure, g_burst: 0.0, name: pure_default}

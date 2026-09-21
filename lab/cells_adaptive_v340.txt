@@ -1,0 +1,8 @@
+lab/reds/red_adaptive_like_v4.yaml     headon          3630558635
+lab/reds/red_adaptive_like_v4.yaml     headon          284030679
+lab/reds/red_adaptive_like_v4.yaml     neutral         1243547596
+lab/reds/red_adaptive_like_v4.yaml     neutral         454465523
+lab/reds/red_adaptive_like_v4.yaml     perch_defense   1157505535
+lab/reds/red_adaptive_like_v4.yaml     perch_defense   206916440
+lab/reds/red_adaptive_like_v4.yaml     perch_offense   1372649031
+lab/reds/red_adaptive_like_v4.yaml     perch_offense   3439951172

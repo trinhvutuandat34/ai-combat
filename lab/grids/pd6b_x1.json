@@ -1,0 +1,12 @@
+{
+ "gates": {
+  "d140_r5k_n45": [{"name": "is_defensive", "aspect_deg": 140}, {"name": "merged", "range_ft": 5000}, {"name": "nose_far", "ata_deg": 45}],
+  "d145_r5k_n45": [{"name": "is_defensive", "aspect_deg": 145}, {"name": "merged", "range_ft": 5000}, {"name": "nose_far", "ata_deg": 45}],
+  "d150_r5k_n45": [{"name": "is_defensive", "aspect_deg": 150}, {"name": "merged", "range_ft": 5000}, {"name": "nose_far", "ata_deg": 45}],
+  "d140_r4k_n45": [{"name": "is_defensive", "aspect_deg": 140}, {"name": "merged", "range_ft": 4000}, {"name": "nose_far", "ata_deg": 45}],
+  "d140_r5k_n45_clo": [{"name": "is_defensive", "aspect_deg": 140}, {"name": "merged", "range_ft": 5000}, {"name": "nose_far", "ata_deg": 45}, {"name": "closing", "min_fps": 50}],
+  "d140_r5k_n45_hp50": [{"name": "is_defensive", "aspect_deg": 140}, {"name": "merged", "range_ft": 5000}, {"name": "nose_far", "ata_deg": 45}, {"not": {"name": "low_health", "hp": 50}}]
+ },
+ "actions": {"pursuit": ["lag"], "lag_dist_ft": [1500], "aim_above_ft": [-1500, 0], "g_burst": [1.0, 0.6], "g_full_ata_deg": [20]},
+ "commits": [null]
+}

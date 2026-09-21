@@ -1,0 +1,12 @@
+{
+ "gates": {
+  "h165_t170_c600": [{"name": "is_head_on", "hca_deg": 165}, {"name": "merged", "range_ft": 8000}, {"name": "closing", "min_fps": 600}, {"name": "foe_threat", "aspect_deg": 170}, {"not": {"name": "nose_far", "ata_deg": 30}}],
+  "h165_t165_c600": [{"name": "is_head_on", "hca_deg": 165}, {"name": "merged", "range_ft": 8000}, {"name": "closing", "min_fps": 600}, {"name": "foe_threat", "aspect_deg": 165}, {"not": {"name": "nose_far", "ata_deg": 30}}],
+  "h160_t170_c600": [{"name": "is_head_on", "hca_deg": 160}, {"name": "merged", "range_ft": 8000}, {"name": "closing", "min_fps": 600}, {"name": "foe_threat", "aspect_deg": 170}, {"not": {"name": "nose_far", "ata_deg": 30}}],
+  "h170_t170_c600": [{"name": "is_head_on", "hca_deg": 170}, {"name": "merged", "range_ft": 8000}, {"name": "closing", "min_fps": 600}, {"name": "foe_threat", "aspect_deg": 170}, {"not": {"name": "nose_far", "ata_deg": 30}}],
+  "h165_t175_c600": [{"name": "is_head_on", "hca_deg": 165}, {"name": "merged", "range_ft": 8000}, {"name": "closing", "min_fps": 600}, {"name": "foe_threat", "aspect_deg": 175}, {"not": {"name": "nose_far", "ata_deg": 30}}],
+  "h165_t170_c900": [{"name": "is_head_on", "hca_deg": 165}, {"name": "merged", "range_ft": 8000}, {"name": "closing", "min_fps": 900}, {"name": "foe_threat", "aspect_deg": 170}, {"not": {"name": "nose_far", "ata_deg": 30}}]
+ },
+ "actions": {"pursuit": ["lead"], "lead_time_s": [0.2, 0.3, 0.45], "mode": ["stable"]},
+ "commits": [null, [1.5, 0.0], [2.5, 0.0], [3.5, 0.0]]
+}
