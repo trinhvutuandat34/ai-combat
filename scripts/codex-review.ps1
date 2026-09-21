@@ -69,7 +69,9 @@ try {
         Stop-Gate "Codex review failed to run (exit code $LASTEXITCODE)."
     }
 
-    $rawResult = Get-Content -LiteralPath $resultPath -Raw
+    # Codex writes UTF-8. Windows PowerShell 5.1 would otherwise decode it with the ANSI code page, which turns
+    # non-ASCII characters (e.g. Korean text or typographic quotes) into bytes that break the JSON parse.
+    $rawResult = Get-Content -LiteralPath $resultPath -Raw -Encoding UTF8
     try {
         $review = $rawResult | ConvertFrom-Json -ErrorAction Stop
     }
