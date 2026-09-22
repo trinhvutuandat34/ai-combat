@@ -18,7 +18,8 @@
 #   extend_break needs an energy advantage; extend_dive needs >= 325 KCAS; extend_chase closure < 95 fps
 #   rate_fight closing gate 500 fps (entries seen at 442/447 fps); zoom_defense not inside 1,000 ft;
 #   opening_descend only with the nose > 90 deg off (it is the perch-offense opening move)
-# Not identifiable from this data: which of 450-700 fps is the rate_fight closing edge, perch_survival g_full <= 35.agent_name: TacticianLike
+# Not identifiable from this data: which of 450-700 fps is the rate_fight closing edge, perch_survival g_full <= 35.
+agent_name: TacticianLike
 selector:
   - sequence:
       - condition: {name: low_altitude, floor_ft: 4000, lookahead_s: 2.5}

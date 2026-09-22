@@ -4,7 +4,7 @@
 # 24 old cells (adaptive/phangman/prime) copied from battery_v321_cal6 (seeds verified identical to acmi8),
 # 16 new cells from the acmi8 replay folder (V9 = BlackMamba real 32-0-8). prime = red_prime_like_v6b.
 # tracker = red_tracker_like (v1: 8/8 real V9 cells, |dHP| 1.2); tactician = red_tactician_like (WIP).
-# Usage: python lab/arena.py --agent X.yaml --cells lab/battery_v340.txt --tag b340_X
+# Usage: python lab/arena.py --agent X.yaml --cells lab/battery_v340b.txt --tag b340b_X
 #
 # opponent                          scenario        seed
 lab/reds/red_adaptive_like_v4.yaml     headon          3630558635
