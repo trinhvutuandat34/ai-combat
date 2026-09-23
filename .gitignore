@@ -7,3 +7,4 @@ lab/results/
 my_agents/*
 !my_agents/.gitkeep
 tmp/
+.claude/memory/
