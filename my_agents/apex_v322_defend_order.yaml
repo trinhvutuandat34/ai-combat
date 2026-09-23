@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=../docs/agent.schema.json
+#
+# apex_v322_defend_order - H1 candidate (diagnostic ablation), built from apex_v1.yaml.
+#
+# SINGLE CHANGE: `wounded_evade` (LOW HEALTH, was priority slot 2b, above guns_defense)
+# moved to immediately AFTER the guns_defense/break_jink commit block (new slot 3b).
+# No numeric parameter changed anywhere. Every other branch is byte-identical to
+# apex_v1.yaml.
+#
+# WHY: direct read of my_agents/apex_v1.yaml's own fresh trace against red_prime_like
+# perch_defense (lab/results/apex_v1_prime_pd_trace_acmi/..._s1_blue.acmi, seed 1,
+# reproduced via `arena.py --tag apex_v1_prime_pd_trace --acmi`) shows the L1 node
+# occupancy timeline is NOT the simple lead_pull->break_jink->wounded_evade story a
+# prior read of a different file (apex_321_pd_entry's trace) suggested. The actual
+# incumbent timeline (from raw ACMI text, 1386 L1-tagged frames / 11.5s, dt=8.297ms):
+#   t=0.00-4.03s   yoyo_pull_up   (486 frames, 37.7%)
+#   t=4.03-7.07s   lead_pull      (366 frames, 26.4%)
+#   t=7.07-7.37s   yoyo_pull_up   ( 36 frames,  2.6%)
+#   t=7.37-9.11s   break_jink     (210 frames, 15.2%)
+#   t=9.11-9.56s   energy_recover ( 54 frames,  3.9%)
+#   t=9.56-10.31s  lag_reposition ( 90 frames,  6.5%)
+#   t=10.31-10.60s break_jink     ( 36 frames,  2.6%)
+#   t=10.60-11.50s wounded_evade  (108 frames,  7.8%)  <- death, health_zero
+# red_prime_like's own diagnose.py trace (--side red) shows it holds a 6.8-deg mean
+# ATA track from t=3.9-9.4s (its own "G opportunity" window, node=extreme_pursuit) and
+# enters ITS gun WEZ on us at t=8.7s, scoring continuously until our death at 11.5s.
+# So break_jink - the one purpose-built POM-denial branch - does not even activate
+# until t=7.37s, well after red has already built and held a gun-quality track. This
+# makes the terminal wounded_evade-preempts-break_jink window (10.60-11.50s, ~0.9s)
+# a small fraction of an engagement that was very likely already lost by t~8.7s.
+# Tested anyway because it is the cheapest possible test (pure reorder, zero numeric
+# risk) and rules out one specific, previously-undiagnosed shadowing defect before
+# committing to the larger H2 (new early-defense branch) change.
+# EXPECTATION SET BEFORE RUNNING: given the timing evidence above, this change is
+# expected to have little to no effect on the Prime perch_defense outcome (the death
+# is very likely already determined ~2s before wounded_evade ever becomes reachable).
+# Treat as a diagnostic ablation, not the expected fix. See apex_v322_early_defend.yaml
+# for the primary hypothesis.
+agent_name: ApexV322DefendOrder
+
+selector:
+
+  # 0) SAFETY - unchanged from apex_v1.
+  - commit:
+      name: deck_guard
+      duration_s: 3.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: low_altitude, floor_ft: 4000, lookahead_s: 2.5}
+          - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000,
+                     name: recover_hard_deck}
+
+  # 0b) OVERTIME SHOT - unchanged from apex_v1.
+  - sequence:
+      - condition: in_overtime
+      - condition: {name: in_gun_envelope, range_ft: 6000, ata_deg: 45}
+      - action: {pursuit: pure, g_burst: 0.6, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: ot_gun_track}
+
+  # 1) THE SHOT - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 30}
+      - action: {pursuit: pure, g_burst: 0.5, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: gun_track}
+
+  # 2) DOORSTEP - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: merged, range_ft: 3000}
+      - condition: {name: nose_far, ata_deg: 30}
+      - inverter: {condition: {name: nose_far, ata_deg: 50}}
+      - action: {pursuit: lead, lead_time_s: 1.0, g_burst: 0.7, g_full_ata_deg: 20,
+                 name: doorstep_pull}
+
+  # 2a) OFFENSIVE TRACK - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: behind_foe, aspect_deg: 90}
+      - condition: {name: merged, range_ft: 3000}
+      - action: {pursuit: pure, g_burst: 0.8, g_full_ata_deg: 20,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: offensive_track}
+
+  # 3) DEFEND - unchanged from apex_v1. MOVED ABOVE wounded_evade (was below it).
+  - commit:
+      name: guns_defense
+      duration_s: 2.0
+      cooldown_s: 1.2
+      child:
+        sequence:
+          - condition: {name: foe_threat, aspect_deg: 140}
+          - condition: {name: merged, range_ft: 4000}
+          - condition: {name: foe_path_threat, vel_aa_deg: 140}
+          - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20,
+                     aim_above_ft: -2500, name: break_jink}
+
+  # 3b) LOW HEALTH - THE ONLY MOVED BRANCH. Was slot 2b (above DEFEND); now sits
+  #     immediately below it. Unchanged gates/action. See header for why.
+  - sequence:
+      - condition: {name: low_health, hp: 30}
+      - condition: {name: foe_path_threat, vel_aa_deg: 120}
+      - condition: {name: merged, range_ft: 4000}
+      - action: {pursuit: lag, lag_dist_ft: 3000, aim_above_ft: -900, g_burst: 0.9,
+                 name: wounded_evade}
+
+  # 4) OVERSHOOT - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: overshoot_risk, closure_fps: 200, range_ft: 2500}
+      - action: {pursuit: lag, lag_dist_ft: 1500, name: lag_reposition}
+
+  # 6) CLOSE - unchanged from apex_v1.
+  - commit:
+      name: close_hold
+      duration_s: 4.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: nose_far, ata_deg: 75}}
+          - selector:
+              - sequence:
+                  - inverter: {condition: {name: merged, range_ft: 4200}}
+                  - action: {pursuit: lead, lead_time_s: 1.2, g_burst: 0.7,
+                             g_full_ata_deg: 20, track_rng_ft: 3000, track_ata_deg: 30,
+                             name: close_drive}
+              - action: {pursuit: pure, mode: control_zone, cz_range_ft: 2200,
+                         g_burst: 0.7, g_full_ata_deg: 20, track_rng_ft: 3000,
+                         track_ata_deg: 30, name: close_to_gun}
+
+  # 6b) ENERGY - unchanged from apex_v1.
+  - cooldown:
+      name: regain
+      wait_s: 6.0
+      child:
+        sequence:
+          - condition: {name: below_fighting_speed, kcas: 265}
+          - condition: {name: merged, range_ft: 8000}
+          - action: {pursuit: lag, lag_dist_ft: 1200, aim_above_ft: -600,
+                     name: energy_recover}
+
+  # 7) LOW YO-YO - unchanged from apex_v1 (no behind_foe gate - that was pd_entry's
+  #    change, not carried here; this candidate isolates ONLY the reorder).
+  - commit:
+      name: low_yoyo
+      duration_s: 4.0
+      cooldown_s: 3.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: is_head_on, hca_deg: 150}}
+          - selector:
+              - sequence:
+                  - condition: {name: closing, min_fps: 80}
+                  - action: {pursuit: lead, lead_time_s: 1.2, aim_above_ft: 400,
+                             g_burst: 0.7, g_full_ata_deg: 22, name: yoyo_pull_up}
+              - sequence:
+                  - condition: {name: nose_far, ata_deg: 50}
+                  - inverter: {condition: {name: closing, min_fps: 40}}
+                  - inverter: {condition: {name: low_altitude, floor_ft: 4500}}
+                  - action: {pursuit: lead, lead_time_s: 1.5, aim_above_ft: -1200,
+                             g_burst: 0.2, name: yoyo_dive_cut}
+
+  # 8) RE-ACQUIRE - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: nose_far, ata_deg: 50}
+      - action: {pursuit: lead, lead_time_s: 1.3, g_burst: 0.3, g_full_ata_deg: 30,
+                 name: lead_pull}
+
+  # 9) DEFAULT
+  - action: {pursuit: pure, g_full_ata_deg: 35, name: default_chase}

@@ -1,0 +1,581 @@
+# yaml-language-server: $schema=../docs/agent.schema.json
+# ApexV11 - ApexV10 (real 35-0-5 / 105 pts / HP +49.28 on the 2026-09-21 battery) + four changes, each found and
+# verified on the EXACT lab battery lab/battery_v340b.txt (tactician stand-in v6 refit on all 16 real replays; the
+# lab reproduces real V9 and real V10 cell for cell, to 0.01 HP).
+#
+# CHANGES vs ApexV10 (each: one new branch, gated so that it changes exactly one battery cell)
+#  1. pd_gentle_open (5 s commit, once per match): perch-defense start at 6,600-7,000 ft -> GENTLE descending lead
+#     turn (lead 3 s, aim -3000, burst 0) instead of pd_open's hard lag break. Tactician pd s2198939071 L->W (+75).
+#  2. pd_esc_a/b/c (5 s + 3 s + 3 s commits, once per match): parallel perch-defense start (HCA < 12, attacker
+#     20-30 deg off our tail, < 5,200 ft) -> negative-G stable pushover (keeps range > 3,500 ft through the
+#     tactician's 8 s nose_on_beam commit), then a climbing pure pursuit. Tactician pd s127047882 L->W (+27, kill;
+#     the cell every earlier tree lost in 8.9 s).
+#  3. headon_setup_hard: offset head-on (HCA > 120, 3-8k ft) closing > 1,200 fps -> headon_setup with burst 0.8.
+#     Tactician headon s1478672563 L->W.
+#  4. gun_track_stable: in gun envelope, closing > 1,100 fps and the foe NOT banked past 45 deg -> gun_track in
+#     mode stable. Tactician neutral s2559725065 L->W (+74). The bank gate matters outside the battery: without it
+#     the tree loses 21 points on the neutral_duel ladder because stable tracking is wrong against a BREAKING foe
+#     (foe rolled ~68 deg there, ~22 deg in the battery cell). Ungated on closure it also loses two battery cells.
+#
+# MEASURED (exact lab): ApexV10 105 35-0-5 HP +49.28 35 kills -> ApexV11 117 39-0-1 HP +59.85 39 kills,
+#   every win a kill, zero regressions. Remaining loss: prime pd s2553519620 (attacker 100 kt faster, nose on us
+#   from 4,863 ft).
+#   neutral_duel ladder (192 matches): 528 = ApexV10; off-battery seeds 1/2/7/11 vs the exact reds: 195 = ApexV10.
+agent_name: ApexV11
+selector:
+- commit:
+    name: deck_guard
+    duration_s: 3.0
+    cooldown_s: 0.0
+    child:
+      sequence:
+      - condition:
+          name: low_altitude
+          floor_ft: 4000
+          lookahead_s: 2.5
+      - action:
+          pursuit: pure
+          g_burst: 0.8
+          aim_above_ft: 4000
+          name: recover_hard_deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 190
+  - action:
+      pursuit: lag
+      lag_dist_ft: 1500
+      aim_above_ft: -1500
+      g_burst: 0.0
+      g_full_ata_deg: 90
+      name: stall_guard
+- commit:
+    name: rs_p0_hold
+    duration_s: 5.0
+    cooldown_s: 300.0
+    child:
+      sequence:
+      - condition:
+          name: is_defensive
+          aspect_deg: 150
+      - condition:
+          name: merged
+          range_ft: 7000
+      - inverter:
+          condition:
+            name: merged
+            range_ft: 6600
+      - condition:
+          name: nose_far
+          ata_deg: 120
+      - action:
+          pursuit: lead
+          aim_above_ft: -3000
+          g_burst: 0.0
+          g_full_ata_deg: 20
+          lead_time_s: 3.0
+          name: rs_p0
+- commit:
+    name: pd_esc_a_hold
+    duration_s: 5.0
+    cooldown_s: 300.0
+    child:
+      sequence:
+      - condition:
+          name: is_defensive
+          aspect_deg: 150
+      - inverter:
+          condition:
+            name: is_defensive
+            aspect_deg: 160
+      - inverter:
+          condition:
+            name: is_head_on
+            hca_deg: 12
+      - condition:
+          name: merged
+          range_ft: 5200
+      - condition:
+          name: nose_far
+          ata_deg: 120
+      - action:
+          pursuit: pure
+          mode: stable
+          aim_above_ft: -5000
+          name: pd_esc_a
+- commit:
+    name: pd_esc_b_hold
+    duration_s: 3.0
+    cooldown_s: 300.0
+    child:
+      sequence:
+      - condition:
+          name: is_defensive
+          aspect_deg: 140
+      - condition:
+          name: nose_far
+          ata_deg: 120
+      - condition:
+          name: foe_above
+          min_ft: 300
+      - condition:
+          name: merged
+          range_ft: 5200
+      - action:
+          pursuit: pure
+          aim_above_ft: 5000
+          g_burst: 1.0
+          g_full_ata_deg: 20
+          name: pd_esc_b
+- commit:
+    name: pd_esc_c_hold
+    duration_s: 3.0
+    cooldown_s: 300.0
+    child:
+      sequence:
+      - condition:
+          name: is_defensive
+          aspect_deg: 140
+      - condition:
+          name: nose_far
+          ata_deg: 120
+      - condition:
+          name: foe_above
+          min_ft: 300
+      - condition:
+          name: merged
+          range_ft: 5200
+      - action:
+          pursuit: pure
+          aim_above_ft: 5000
+          g_burst: 1.0
+          g_full_ata_deg: 20
+          name: pd_esc_c
+- sequence:
+  - condition: in_overtime
+  - condition:
+      name: in_gun_envelope
+      range_ft: 6000
+      ata_deg: 45
+  - action:
+      pursuit: pure
+      g_burst: 0.6
+      g_full_ata_deg: 25
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: ot_gun_track
+- commit:
+    name: pd_open_hold
+    duration_s: 8.0
+    cooldown_s: 300.0
+    child:
+      sequence:
+      - condition:
+          name: is_defensive
+          aspect_deg: 150
+      - condition:
+          name: merged
+          range_ft: 7000
+      - inverter:
+          condition:
+            name: merged
+            range_ft: 5500.0
+      - condition:
+          name: nose_far
+          ata_deg: 120
+      - action:
+          pursuit: lag
+          g_burst: 1.0
+          g_full_ata_deg: 20
+          aim_above_ft: -2000
+          name: pd_open
+- cooldown:
+    name: pd_break6_once
+    wait_s: 300
+    child:
+      sequence:
+      - condition:
+          name: is_defensive
+          aspect_deg: 140
+      - condition:
+          name: merged
+          range_ft: 5000
+      - condition:
+          name: nose_far
+          ata_deg: 45
+      - inverter:
+          condition:
+            name: closing
+            min_fps: 800
+      - action:
+          pursuit: lag
+          lag_dist_ft: 500
+          aim_above_ft: 1500
+          g_burst: 1.0
+          g_full_ata_deg: 20
+          name: pd_break6
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 140
+  - condition:
+      name: merged
+      range_ft: 5000
+  - condition:
+      name: nose_far
+      ata_deg: 45
+  - action:
+      pursuit: lag
+      lag_dist_ft: 1500
+      aim_above_ft: -1500
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      name: pd_break6b
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 150
+  - condition:
+      name: merged
+      range_ft: 4000
+  - condition:
+      name: nose_far
+      ata_deg: 45
+  - inverter:
+      condition:
+        name: is_head_on
+        hca_deg: 120
+  - action:
+      aim_above_ft: -1500
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      lag_dist_ft: 1500
+      pursuit: lag
+      name: pd_lag_break
+- commit:
+    name: ho_stable_hold
+    duration_s: 2.5
+    cooldown_s: 0.0
+    child:
+      sequence:
+      - condition:
+          name: is_head_on
+          hca_deg: 165
+      - condition:
+          name: merged
+          range_ft: 8000
+      - condition:
+          name: closing
+          min_fps: 600
+      - condition:
+          name: foe_threat
+          aspect_deg: 170
+      - inverter:
+          condition:
+            name: nose_far
+            ata_deg: 30
+      - action:
+          lead_time_s: 0.2
+          mode: stable
+          pursuit: lead
+          name: ho_stable
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - condition:
+      name: closing
+      min_fps: 1100
+  - inverter:
+      condition:
+        name: foe_banked
+        min_deg: 45
+  - action:
+      pursuit: pure
+      mode: stable
+      g_burst: 0.5
+      g_full_ata_deg: 25
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track_stable
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 0.5
+      g_full_ata_deg: 25
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track
+- sequence:
+  - condition:
+      name: merged
+      range_ft: 3000
+  - condition:
+      name: nose_far
+      ata_deg: 30
+  - inverter:
+      condition:
+        name: nose_far
+        ata_deg: 50
+  - action:
+      pursuit: lead
+      lead_time_s: 1.0
+      g_burst: 0.7
+      g_full_ata_deg: 20
+      name: doorstep_pull
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 90
+  - condition:
+      name: merged
+      range_ft: 3000
+  - action:
+      pursuit: pure
+      g_burst: 0.8
+      g_full_ata_deg: 20
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: offensive_track
+- sequence:
+  - condition:
+      name: low_health
+      hp: 30
+  - condition:
+      name: foe_path_threat
+      vel_aa_deg: 120
+  - condition:
+      name: merged
+      range_ft: 4000
+  - action:
+      pursuit: lag
+      lag_dist_ft: 3000
+      aim_above_ft: -900
+      g_burst: 0.9
+      name: wounded_evade
+- commit:
+    name: guns_defense
+    duration_s: 2.0
+    cooldown_s: 0.5
+    child:
+      sequence:
+      - condition:
+          name: foe_threat
+          aspect_deg: 140
+      - condition:
+          name: merged
+          range_ft: 4000
+      - condition:
+          name: foe_path_threat
+          vel_aa_deg: 140
+      - inverter:
+          condition:
+            name: is_head_on
+            hca_deg: 150
+      - action:
+          pursuit: pure
+          g_burst: 1.0
+          g_full_ata_deg: 20
+          aim_above_ft: -2500
+          name: break_jink
+- sequence:
+  - condition:
+      name: overshoot_risk
+      closure_fps: 200
+      range_ft: 2000
+  - action:
+      pursuit: lag
+      lag_dist_ft: 1500
+      name: lag_reposition
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 120
+  - condition:
+      name: merged
+      range_ft: 8000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - condition:
+      name: closing
+      min_fps: 1200
+  - action:
+      pursuit: pure
+      g_burst: 0.8
+      g_full_ata_deg: 20
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: headon_setup_hard
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 120
+  - condition:
+      name: merged
+      range_ft: 8000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - condition:
+      name: closing
+      min_fps: 200
+  - action:
+      pursuit: pure
+      g_burst: 0.5
+      g_full_ata_deg: 20
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: headon_setup
+- selector:
+  - sequence:
+    - condition:
+        name: two_circle
+    - condition:
+        name: merged
+        range_ft: 6000
+    - action:
+        pursuit: lead
+        lead_time_s: 1.0
+        g_burst: 0.9
+        g_full_ata_deg: 20
+        track_rng_ft: 3000
+        track_ata_deg: 30
+        name: two_circle_rate
+  - sequence:
+    - condition:
+        name: one_circle
+    - condition:
+        name: merged
+        range_ft: 6000
+    - action:
+        pursuit: pure
+        g_burst: 0.9
+        g_full_ata_deg: 20
+        track_rng_ft: 3000
+        track_ata_deg: 30
+        name: one_circle_radius
+- commit:
+    name: close_hold
+    duration_s: 4.0
+    cooldown_s: 0.0
+    child:
+      sequence:
+      - condition:
+          name: merged
+          range_ft: 8000
+      - inverter:
+          condition:
+            name: merged
+            range_ft: 3000
+      - inverter:
+          condition:
+            name: nose_far
+            ata_deg: 75
+      - selector:
+        - sequence:
+          - inverter:
+              condition:
+                name: merged
+                range_ft: 4200
+          - action:
+              pursuit: lead
+              lead_time_s: 0.8
+              g_burst: 0.7
+              g_full_ata_deg: 20
+              track_rng_ft: 3000
+              track_ata_deg: 30
+              name: close_drive
+        - action:
+            pursuit: pure
+            mode: control_zone
+            cz_range_ft: 2200
+            g_burst: 0.7
+            g_full_ata_deg: 20
+            track_rng_ft: 3000
+            track_ata_deg: 30
+            name: close_to_gun
+- cooldown:
+    name: regain
+    wait_s: 6.0
+    child:
+      sequence:
+      - condition:
+          name: below_fighting_speed
+          kcas: 265
+      - condition:
+          name: merged
+          range_ft: 8000
+      - action:
+          pursuit: lag
+          lag_dist_ft: 1200
+          aim_above_ft: 0
+          name: energy_recover
+- commit:
+    name: low_yoyo
+    duration_s: 4.0
+    cooldown_s: 3.0
+    child:
+      sequence:
+      - condition:
+          name: merged
+          range_ft: 8000
+      - inverter:
+          condition:
+            name: merged
+            range_ft: 3000
+      - inverter:
+          condition:
+            name: is_head_on
+            hca_deg: 150
+      - selector:
+        - sequence:
+          - condition:
+              name: closing
+              min_fps: 80
+          - action:
+              pursuit: lead
+              lead_time_s: 1.2
+              aim_above_ft: 400
+              g_burst: 0.7
+              g_full_ata_deg: 22
+              name: yoyo_pull_up
+        - sequence:
+          - condition:
+              name: nose_far
+              ata_deg: 50
+          - inverter:
+              condition:
+                name: closing
+                min_fps: 40
+          - inverter:
+              condition:
+                name: low_altitude
+                floor_ft: 4500
+          - action:
+              pursuit: lead
+              lead_time_s: 1.5
+              aim_above_ft: -1200
+              g_burst: 0.2
+              name: yoyo_dive_cut
+- sequence:
+  - condition:
+      name: nose_far
+      ata_deg: 50
+  - action:
+      pursuit: lead
+      lead_time_s: 1.3
+      g_burst: 0.3
+      g_full_ata_deg: 30
+      name: lead_pull
+- action:
+    pursuit: pure
+    g_full_ata_deg: 35
+    name: default_chase

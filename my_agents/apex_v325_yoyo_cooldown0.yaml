@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=../docs/agent.schema.json
+#
+# apex_v325_yoyo_cooldown0 - built from apex_v1.yaml. SINGLE CHANGE: low_yoyo's
+# cooldown_s 3.0 -> 0.0. Nothing else touched.
+#
+# WHY (direct branch-timeline trace of apex_v1 vs red_adaptive_like, neutral, seed 2 -
+# lab/results/apex_v1_adaptive_neutral_s2_trace_acmi/..._s2_blue.acmi - a no_contact
+# double loss under the CURRENT incumbent, both sides finishing at 100 HP after the
+# full 300s): after one brief ~6s excursion into close_drive/close_to_gun/break_jink
+# at t=13.8-20.85s, the ENTIRE REMAINDER of the match (t=20.85s to t=286.65s, 265+s)
+# is spent alternating ONLY between low_yoyo's two phases (yoyo_dive_cut/yoyo_pull_up)
+# and lead_pull, in a near-perfectly regular ~4s-yoyo / ~3s-lead_pull repeating
+# pattern - close_hold (priority above low_yoyo) never re-engages even once, meaning
+# `nose_far: 75` stays true for the entire 265+ seconds: the aircraft never once gets
+# its nose within 75 degrees of the target despite 250+ seconds of continuous
+# yoyo/re-acquire cycling. This is exactly the "300s abeam orbit... ATA never inside
+# 30 deg" failure apex_v1's own header cites as the reason low_yoyo was added - it is
+# recurring here even with low_yoyo active, just spread across many short cycles
+# instead of one long orbit.
+# Each low_yoyo commit runs its full 4.0s, then MUST hand control to lead_pull for a
+# full 3.0s cooldown before low_yoyo is eligible again, every single cycle, for the
+# entire match. lead_pull's job during that 3.0s window (re-acquire the nose) is
+# largely redundant with what the very next yoyo cycle will need to do again anyway -
+# it is dead time in a stalemate that specifically needs more consecutive angle-
+# building attempts, not a mandatory pause between them.
+# `duration_s` (4.0, unchanged) is what protects each INDIVIDUAL yoyo maneuver from
+# internal phase-chatter (per REFERENCE.md: "commit holds duration_s after entering,
+# even if the child's condition releases mid-maneuver") - that protection is
+# untouched. `cooldown_s` only gates RE-ENTRY into the commit as a whole after it
+# exits; removing it (matching close_hold's own precedent - also cooldown_s: 0.0, "so
+# a momentary spike cannot unlatch it and re-entry is immediate") lets low_yoyo
+# re-latch on the very next tick once eligible, instead of guaranteeing a 3.0s lapse
+# into a branch that is not, in this specific stalemate, doing anything the next
+# cycle would not also have to redo.
+# CAUTION: this session's own H4 test (apex_v322_early_defend_nocd.yaml, a different
+# branch's cooldown 1.2->0.0) showed no clear benefit and a similarly-sized
+# regression risk elsewhere - cooldown-only changes have not been fruitful so far
+# this session. Tested anyway because it targets a DIFFERENT branch, DIFFERENT
+# opponent/scenario (adaptive/neutral, not Prime/perch_defense), and is motivated by
+# a freshly-read trace of the specific failure it targets, not an assumption carried
+# over from the earlier result.
+agent_name: ApexV325YoyoCooldown0
+
+selector:
+
+  # 0) SAFETY - unchanged from apex_v1.
+  - commit:
+      name: deck_guard
+      duration_s: 3.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: low_altitude, floor_ft: 4000, lookahead_s: 2.5}
+          - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000,
+                     name: recover_hard_deck}
+
+  # 0b) OVERTIME SHOT - unchanged from apex_v1.
+  - sequence:
+      - condition: in_overtime
+      - condition: {name: in_gun_envelope, range_ft: 6000, ata_deg: 45}
+      - action: {pursuit: pure, g_burst: 0.6, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: ot_gun_track}
+
+  # 1) THE SHOT - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 30}
+      - action: {pursuit: pure, g_burst: 0.5, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: gun_track}
+
+  # 2) DOORSTEP - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: merged, range_ft: 3000}
+      - condition: {name: nose_far, ata_deg: 30}
+      - inverter: {condition: {name: nose_far, ata_deg: 50}}
+      - action: {pursuit: lead, lead_time_s: 1.0, g_burst: 0.7, g_full_ata_deg: 20,
+                 name: doorstep_pull}
+
+  # 2a) OFFENSIVE TRACK - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: behind_foe, aspect_deg: 90}
+      - condition: {name: merged, range_ft: 3000}
+      - action: {pursuit: pure, g_burst: 0.8, g_full_ata_deg: 20,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: offensive_track}
+
+  # 2b) LOW HEALTH - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: low_health, hp: 30}
+      - condition: {name: foe_path_threat, vel_aa_deg: 120}
+      - condition: {name: merged, range_ft: 4000}
+      - action: {pursuit: lag, lag_dist_ft: 3000, aim_above_ft: -900, g_burst: 0.9,
+                 name: wounded_evade}
+
+  # 3) DEFEND - unchanged from apex_v1, byte-identical.
+  - commit:
+      name: guns_defense
+      duration_s: 2.0
+      cooldown_s: 1.2
+      child:
+        sequence:
+          - condition: {name: foe_threat, aspect_deg: 140}
+          - condition: {name: merged, range_ft: 4000}
+          - condition: {name: foe_path_threat, vel_aa_deg: 140}
+          - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20,
+                     aim_above_ft: -2500, name: break_jink}
+
+  # 4) OVERSHOOT - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: overshoot_risk, closure_fps: 200, range_ft: 2500}
+      - action: {pursuit: lag, lag_dist_ft: 1500, name: lag_reposition}
+
+  # 6) CLOSE - unchanged from apex_v1.
+  - commit:
+      name: close_hold
+      duration_s: 4.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: nose_far, ata_deg: 75}}
+          - selector:
+              - sequence:
+                  - inverter: {condition: {name: merged, range_ft: 4200}}
+                  - action: {pursuit: lead, lead_time_s: 1.2, g_burst: 0.7,
+                             g_full_ata_deg: 20, track_rng_ft: 3000, track_ata_deg: 30,
+                             name: close_drive}
+              - action: {pursuit: pure, mode: control_zone, cz_range_ft: 2200,
+                         g_burst: 0.7, g_full_ata_deg: 20, track_rng_ft: 3000,
+                         track_ata_deg: 30, name: close_to_gun}
+
+  # 6b) ENERGY - unchanged from apex_v1.
+  - cooldown:
+      name: regain
+      wait_s: 6.0
+      child:
+        sequence:
+          - condition: {name: below_fighting_speed, kcas: 265}
+          - condition: {name: merged, range_ft: 8000}
+          - action: {pursuit: lag, lag_dist_ft: 1200, aim_above_ft: -600,
+                     name: energy_recover}
+
+  # 7) LOW YO-YO - same as apex_v1 EXCEPT cooldown_s: 3.0 -> 0.0. See header for why.
+  - commit:
+      name: low_yoyo
+      duration_s: 4.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: is_head_on, hca_deg: 150}}
+          - selector:
+              - sequence:
+                  - condition: {name: closing, min_fps: 80}
+                  - action: {pursuit: lead, lead_time_s: 1.2, aim_above_ft: 400,
+                             g_burst: 0.7, g_full_ata_deg: 22, name: yoyo_pull_up}
+              - sequence:
+                  - condition: {name: nose_far, ata_deg: 50}
+                  - inverter: {condition: {name: closing, min_fps: 40}}
+                  - inverter: {condition: {name: low_altitude, floor_ft: 4500}}
+                  - action: {pursuit: lead, lead_time_s: 1.5, aim_above_ft: -1200,
+                             g_burst: 0.2, name: yoyo_dive_cut}
+
+  # 8) RE-ACQUIRE - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: nose_far, ata_deg: 50}
+      - action: {pursuit: lead, lead_time_s: 1.3, g_burst: 0.3, g_full_ata_deg: 30,
+                 name: lead_pull}
+
+  # 9) DEFAULT
+  - action: {pursuit: pure, g_full_ata_deg: 35, name: default_chase}

@@ -4,7 +4,6 @@ __pycache__/
 .venv/
 replays/
 lab/results/
-my_agents/*
-!my_agents/.gitkeep
+my_agents/_sweep/
 tmp/
 .claude/memory/

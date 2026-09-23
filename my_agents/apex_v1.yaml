@@ -1,0 +1,413 @@
+# yaml-language-server: $schema=../docs/agent.schema.json
+#
+# apex_v1 - fixes items 0-2 from the replay diagnosis of the 40-match battery.
+#
+# Measured defects this tree targets (BlackMamba, 40 replays, lab/diagnose.py):
+#   item 0  inside the gun cone, 83.7% of commanded pursuit was `lag` - aiming behind
+#           the target while standing in the only place that scores. Fixed by branch 1.
+#   item 1  `defensive_break_nose` owned 81.9% of all in-cone time. The break sat above
+#           the gun branch in the selector, so every firing opportunity was spent
+#           running away from it. Fixed by ordering: the shot is now above the break.
+#   item 2  92.9 s at the doorstep (in range, ATA 30-45) with 3.98 G left unused - the
+#           largest idle-G margin of any band. Fixed by branch 2.
+#
+# Not addressed here (deliberately, to keep the A/B legible): winning aspect. Only 1.5%
+# of in-range time was at AA<30, and zero shots were ever taken from there. That is the
+# next and much larger piece of work.
+# Doctrine setpoints: TESTED AND REVERTED. examples/doctrine_regulator.yaml cites an
+# organiser sweep (1,368 matches, 2026-08-17) measuring lv_above_ft 500 at +6, g_min 1.5
+# at +3 and energy_margin_lo 75 at +3. Applied together they cost 9 points on this
+# ladder: 72 -> 63, 24W -> 21W, 8L -> 10L.
+# The shape of the loss is worth keeping: aim time ROSE 100.9 -> 113.4 s, kills 14 -> 15
+# and HP differential +20.09 -> +21.68, while wins fell. The values made this tree more
+# lethal and more fragile at the same time, and rulebook 8 ranks on points first.
+# The sweep was one-factor-at-a-time against the organisers' own tree, not this one -
+# a tree that already sets g_full_ata_deg explicitly in most branches leaves g_min far
+# less room to act. Sweep results do not transfer across trees.
+# Doctrine: CLOSED for this tree, two attempts, both negative.
+#   step 1, the organiser sweep's measured bests (lv_above_ft 500 / g_min 1.5 /
+#           energy_margin_lo 75, cited at +6/+3/+3):  72 -> 63 points.
+#   step 2, values inferred from the same file's degradation notes and aimed at our own
+#           diagnosed failures (cz_close_t_s 2.0 / closure_saddle_ft 600 /
+#           energy_backoff_floor 0.8):               72 -> 69 points.
+# Both made the tree more lethal per engagement and less reliable across the ladder.
+# This tree sets g_full_ata_deg, g_burst and track_* explicitly in nearly every branch,
+# so the global L2 setpoints have far less room to help and more room to interfere.
+# ENGINE UPGRADE 2026-09-06 (SDK v3.1.1 -> v3.2.1, see docs/RULEBOOK.md 10.3):
+# a genuine engine defect was fixed - JSBSim's built-in FLCS had been running as a
+# second closed loop in series with the competition engine's own controller, capping
+# achieved G at 4.5-7.2G regardless of command (g_burst's effective range in the
+# fighting band was 0.00-0.08). Every g_burst value below was tuned against that
+# broken knob. Fresh full-ladder measurement on the corrected engine, ZERO tree
+# changes: 87 -> 78 points. The loss is precisely localised - headon (21) and
+# perch_offense (24) are BYTE-IDENTICAL (scenarios where we drive the engagement);
+# the entire drop is perch_defense (21->15) and neutral (21->18), where the OPPONENT
+# now also gets real G. red_prime_like's perch_defense losses (starts with an
+# essentially perfect firing solution, ATA~0, at t=0) were tested against 10 distinct
+# geometric variants of the defensive jink (offset magnitude to the DSL's -5000/+5000
+# ceiling, pursuit type pure/lead/lag, immediate triggering, continuous zero-cooldown
+# commit) - ALL TEN produced an identical death. Treated as structurally very hard
+# under this starting geometry rather than a fixable parameter, not pursued further.
+# red_phangman_like/neutral surfaced a DIFFERENT, more tractable failure: long
+# 257-300s attrition matches with mean CAS ~270 (below the 325-375 fighting band) and
+# energy_recover active 27% of the match - branches that used to bleed almost no
+# energy under the broken G cap now genuinely cost it. lead_pull's burst (dominant at
+# 29-37% of these matches) was reduced 0.6->0.3 below and measured net +3 on the full
+# ladder (78->81, HP +19.68->+21.77) - but NOT uniformly: it flipped a WON prime/
+# neutral match into an -84.7 loss (prime needs the burst to keep pace with an
+# aggressive pursuer) while helping adaptive/extender (passive-ish opponents where the
+# saved energy pays for itself). Kept net-positive; a single global value cannot be
+# right for both cases, so this branch is a strong candidate for a threat-conditioned
+# split (e.g. gate high burst behind foe_path_threat/closing) in the next pass.
+# BROADER IMPLICATION NOT YET ACTED ON: every g_burst value in this tree was tuned
+# under the broken cap. Values that used to cluster near a narrow effective band now
+# span their full real range, so a systematic re-tune pass (not just this one branch)
+# is warranted - this is the highest-value remaining work.
+agent_name: ApexV321
+
+selector:
+
+  # 0) SAFETY - hard deck violation is an instant loss, so nothing outranks it.
+  #    `commit` because BlackMamba re-entered this branch 7.2x per match and burned
+  #    14.7% of every match in it; an on/off branch chatters hardest at its threshold.
+  #    `lookahead_s` scales the trigger with sink rate - a 730 fps dive has only 6 s of
+  #    margin at 4,500 ft, and a 60 deg recovery eats 4,500 ft.
+  #    `aim_above_ft` + `g_burst` together: the offset is what creates the aim error
+  #    that makes the regulator pull, the burst is what raises the ceiling to allow it.
+  #    Tuned down from floor 4500 / lookahead 3.5 / commit 5.0: at those values this
+  #    branch fired for 15-17% of a match at a mean altitude of 7,800 ft, because a
+  #    3.5 s lookahead projects ~2,500 ft ahead in a dive and the 5 s commit turned
+  #    every spurious trigger into a 5 s disengagement. 4,000 ft still leaves 3,000 ft
+  #    of margin over the deck.
+  - commit:
+      name: deck_guard
+      duration_s: 3.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          # Deck guard: SETTLED AT THE ORIGINAL VALUES after three attempts.
+          # Recording the two hard_deck losses showed this branch ACTIVE for the whole
+          # final 12 s with the sink rate never falling (595->655->645->587 fps from
+          # 3,505 ft into the ground) - firing on time but unable to arrest the descent.
+          # Three fixes tested on the full 120-match gate (primary/examples/unseen):
+          #   trigger + strength (floor 4500, lookahead 4.0, burst 1.0, aim 5000)
+          #        63/75/66 = 204 total, 0 hard_deck  -> cure costs 12, disease costs 6
+          #   strength only (burst 1.0, aim 5000)
+          #        69/78/60 = 207 total, 2 hard_deck  -> dominated, fixes nothing
+          #   these values (floor 4000, lookahead 2.5, burst 0.8, aim 4000)
+          #        75/72/69 = 216 total, 2 hard_deck  -> best measured, crashes included
+          # Widening the trigger is what actually prevents the crashes, but it pulls the
+          # jet out of fights it was winning (neutral 24->18, perch_defense 18->9).
+          # Note aim_above_ft is measured from the ADVERSARY, not the horizon - when he
+          # is far below, even a large positive offset can still command a descent.
+          - condition: {name: low_altitude, floor_ft: 4000, lookahead_s: 2.5}
+          - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000,
+                     name: recover_hard_deck}
+
+  # 0b) OVERTIME SHOT - rulebook 5: in the 120 s overtime of a live single-elimination
+  #    match the Gun WEZ relaxes to 6,000 ft and a 45 deg cone. The tree cannot see the
+  #    clock; `in_overtime` is the only path to knowing. Placed ABOVE the normal shot so
+  #    it claims the wider envelope instead of being shadowed by the 3,000 ft / 30 deg
+  #    gate. `track_*` cap at 3,000 ft / 30 deg, so this widens the TRIGGER, not the
+  #    tracking window. Always false in the training centre and qualifying rounds, so it
+  #    cannot affect any measured result - it is pure downside protection for a final.
+  - sequence:
+      - condition: in_overtime
+      - condition: {name: in_gun_envelope, range_ft: 6000, ata_deg: 45}
+      - action: {pursuit: pure, g_burst: 0.6, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: ot_gun_track}
+
+  # 1) THE SHOT - items 0 and 1. Sits above the defensive break on purpose.
+  #    Damage is pure geometry (there is no trigger action), so the only thing that
+  #    matters here is that the commanded aim point is the target itself: `pure`.
+  #    The track window is opened to its maximum legal extent (3,000 ft / 30 deg) so
+  #    that anywhere inside the WEZ the regulator may spend instantaneous-envelope G
+  #    chasing target LOS rate - this is the one mechanism that pulls hard while
+  #    already aimed, since commanded G scales with error to the aim point.
+  #    `g_full_ata_deg: 25` saturates commanded G well inside the cone.
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 30}
+      - action: {pursuit: pure, g_burst: 0.5, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: gun_track}
+
+  # 2) DOORSTEP - item 2. In gun range with the nose 30-50 deg off.
+  #    BEM 4.4.12.1: "blend in G to keep the nose tracking within 30 to 40 degrees of
+  #    the adversary to keep the pressure on." `lead` rather than `pure` because a
+  #    turning target walks away from a pure aim point, and closing the last 15 deg is
+  #    exactly the gap lead pursuit exists to close. g_full_ata_deg at its floor (20)
+  #    is the most aggressive legal G schedule - this is where the idle 4 G lives.
+  - sequence:
+      - condition: {name: merged, range_ft: 3000}
+      # Tried widening this to 65 deg to cover perch_offense's measured mean ATA of 58.
+      # It was a no-op: 9 points both ways, identical 3W/2L/5XX, HP diff +3.73 -> +3.39
+      # and aim time 12.7 -> 12.1 s. Reverted - a change with no measured benefit should
+      # not keep a blast radius across all four scenarios.
+      - condition: {name: nose_far, ata_deg: 30}
+      - inverter: {condition: {name: nose_far, ata_deg: 50}}
+      - action: {pursuit: lead, lead_time_s: 1.0, g_burst: 0.7, g_full_ata_deg: 20,
+                 name: doorstep_pull}
+
+  # 2a) OFFENSIVE TRACK - the single largest defect found on the REAL battery.
+  #    Measured over 40 real training-centre matches: we spend 396 s inside gun range
+  #    in the adversary's rear hemisphere (22.3 s at AA<30, 175.5 s at 30-60, 198.3 s at
+  #    60-90) and fire from there for ZERO seconds. 100% of our 139.1 s of gun time is
+  #    at AA>=90 - head-on snapshots at 657 fps closure, worth a second or two each.
+  #    The cause is close_to_gun below: `pursuit: lag` with mode control_zone aims
+  #    BEHIND the target to hold station, so sitting in the best geometry in the game
+  #    the nose is commanded away and in_gun_envelope's 30 deg gate never opens.
+  #    The leaderboard confirms the cost: rank 1 converts 120.4 s of engagement into 36
+  #    kills (avg coefficient ~0.63); we convert 179.4 s into 21 (0.41). They hold
+  #    tracking shots from behind, we snapshot at the merge.
+  #    So: once inside gun range and in his rear hemisphere, SHOOT - do not hold the
+  #    zone. pure puts the aim point on him, and the track window is opened to its legal
+  #    maximum so the regulator spends instantaneous-envelope G closing the last degrees.
+  - sequence:
+      - condition: {name: behind_foe, aspect_deg: 90}
+      - condition: {name: merged, range_ft: 3000}
+      - action: {pursuit: pure, g_burst: 0.8, g_full_ata_deg: 20,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: offensive_track}
+
+  # 2b) LOW HEALTH - sits above DEFEND on purpose. `break_into` deliberately seeks the
+  #    head-on trade, and a head-on exchange is even by construction, so taking one
+  #    while lower on HP loses by arithmetic. Enemy HP is not observable (rulebook 6),
+  #    so this keys on my own HP alone and on his flight path actually threatening me.
+  #    Gated tight (below 30 HP, inside 4,000 ft) because lag-away defence is what lost
+  #    100-0 in 25 s to red_prime_like - this must stay rare, and comes back out if it
+  #    does not measure better.
+  - sequence:
+      - condition: {name: low_health, hp: 30}
+      - condition: {name: foe_path_threat, vel_aa_deg: 120}
+      - condition: {name: merged, range_ft: 4000}
+      - action: {pursuit: lag, lag_dist_ft: 3000, aim_above_ft: -900, g_burst: 0.9,
+                 name: wounded_evade}
+
+  # 3) DEFEND - a POM-denial JINK, not a turn. Rewritten from measurement.
+  #    red_prime_like kills us in 27-31 s in perch_defense: first shot at t=12 s, then
+  #    3.9-4.7 s of tracking at ATA 19-20 deg = coefficient 0.50 = 100 HP exactly.
+  #    Through all of it `break_into` (pursuit pure, burst 1.0) owned 38-59% of the
+  #    match and my ATA never came below 123 deg - pure pursuit cannot rotate 128 deg
+  #    against a pursuer who is re-solving the geometry as fast as I turn. It is a rate
+  #    fight from a losing position, and it had NO vertical component at all.
+  #    BEM 4.5.32.2: the high-aspect guns defence does not try to point. It denies the
+  #    plane of motion - "roll your LV off the adversary by 45 to 60 degrees and pull",
+  #    "generally this roll and pull should be down", and crucially "only 1 or 2 seconds
+  #    of downward pull is required to displace a POM adequately". A SHORT jink, then
+  #    reverse - not a sustained turn.
+  #    So: strong nose-low aim offset (this is the only lateral-equivalent displacement
+  #    the DSL exposes) at maximum burst, wrapped in a 2 s commit with a 1.2 s cooldown
+  #    so it fires as a repeating jink cycle rather than one long losing turn.
+  #    Range gate 5,000 -> 4,000 ft: BEM says begin "by 3,000 to 4,000 feet slant
+  #    range", and warns too early is as fatal as too late because the attacker gets
+  #    time to re-solve POM before minimum range.
+  - commit:
+      name: guns_defense
+      duration_s: 2.0
+      cooldown_s: 1.2
+      child:
+        sequence:
+          - condition: {name: foe_threat, aspect_deg: 140}
+          - condition: {name: merged, range_ft: 4000}
+          # Committed-pursuer gate. Without it the jink was a clean wash: prime +3,
+          # phangman -3, everything else identical. Jinking is right against someone
+          # driving at us and wrong against a positional opponent holding the control
+          # zone in lag - it surrenders position we should be contesting (it turned two
+          # phangman wins into a loss and a no_contact).
+          # foe_threat keys on his NOSE; foe_path_threat keys on his FLIGHT PATH. A
+          # committed pursuer has both aligned on me; a zone-holder in lag has his nose
+          # on but his path offset. Requiring both fires only against the real chase.
+          - condition: {name: foe_path_threat, vel_aa_deg: 140}
+          # Tried making the jink direction altitude-aware here (down above 7,000 ft,
+          # up below, per BEM 4.5.32.2's "unless already at minimum altitude"), on the
+          # theory that the -2,500 ft nose-low pull was causing the hard_deck losses.
+          # It was WRONG: hard_decks persisted on s7/s11 AND a third appeared on the
+          # examples ladder, robustness fell 69 -> 66, HP dropped on all three legs.
+          # The dive is not the cause. Reverted; cause diagnosed separately.
+          - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20,
+                     aim_above_ft: -2500, name: break_jink}
+
+  # 4) OVERSHOOT - measured in-cone closure was 738 fps, which crosses the whole
+  #    2,500 ft scoring band in about three seconds. Trading a little range for time
+  #    in the cone is the whole point (there is no range coefficient).
+  - sequence:
+      - condition: {name: overshoot_risk, closure_fps: 200, range_ft: 2500}
+      - action: {pursuit: lag, lag_dist_ft: 1500, name: lag_reposition}
+
+  # 6) CLOSE - the stalemate breaker, and the fix for no_contact double losses.
+  #    Measured failure without it: range locked at 4,000-5,500 ft for a full 300 s
+  #    with both jets pinned at the doctrine speed cap (375 KCAS) and ATA parked at
+  #    ~50 deg. Every scoring branch above gates on 3,000 ft, so all of them were dead
+  #    while the agent chased angle it could never win against an identical jet.
+  #    `mode: control_zone` + `cz_range_ft` is the engine's own range regulator - it
+  #    drives to a target slant range and suppresses overshoot with power. `lag` cuts
+  #    inside his turn circle; `lead` drags you around the outside of it, which is what
+  #    the 300 s orbit above actually was.
+  #    MADE STICKY after perch_offense scored no_contact in 9 of 10 full-ladder matches.
+  #    Root cause, from two recordings of the same matchup and seed - one won 100-0 in
+  #    145 s, one ran 300 s without contact:
+  #      won : close_to_gun 79% of the match, mean ATA 41, mean 412 KCAS, 6.0 s with
+  #            ATA<30 inside 3,000 ft, range 6,834 -> 4,283 in the first 90 s
+  #      lost: close_to_gun 31%, lead_pull 46%, mean ATA 63, mean 356 KCAS, 0.0 s of
+  #            ATA<30 inside 3,000 ft, range 6,834 -> 6,313 in the first 90 s
+  #    The old `ATA <= 60` gate is a latch that falls open and never re-closes: one
+  #    perturbation past 60 deg drops CLOSE, lead_pull takes over and drags the jet
+  #    around the OUTSIDE of the turn circle bleeding ~56 kt, and the resulting higher
+  #    ATA keeps CLOSE locked out for the rest of the match. Three fixes:
+  #      * gate widened to 75 deg. Deliberately not 90 - perch_defense runs at 79-86 deg
+  #        mean ATA, and CLOSE must not swallow the yo-yo that fixed that scenario.
+  #        `mode: control_zone` is a RANGE regulator anyway; it never needed the nose on.
+  #      * band widened to 8,000 ft so it grabs the perch from the opening geometry
+  #        (perch_offense starts at 6,834 ft, outside the old 6,000 ft gate).
+  #      * `commit` with zero cooldown, so a momentary ATA spike cannot unlatch it and
+  #        re-entry is immediate.
+  - commit:
+      name: close_hold
+      duration_s: 4.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: nose_far, ata_deg: 75}}
+          # SPLIT IN TWO after close_to_gun ran 99% of a 300 s match without closing:
+          # range stalled at 3,556-3,863 ft against a 2,200 ft target. Gating was
+          # perfect, the ACTION was wrong - `lag` with a 1,200 ft trail aims behind a
+          # jet that is running, so it holds station. BEM 4.4.4: get to the turn circle
+          # first (~6,000 ft), then solve the angles inside it.
+          - selector:
+              # far - outside the turn circle: drive at him and actually close.
+              - sequence:
+                  - inverter: {condition: {name: merged, range_ft: 4200}}
+                  # Burst stays HIGH here. Detuning this to 0.15 (on BEM 4.4.4.2's
+                  # "keep your energy advantage", and Table 4.10's warning that speed
+                  # gains evaporate with drastic power modulation at the entry) looked
+                  # like +3 points on perch_offense in isolation and measured -9 on the
+                  # full ladder: 24W->21W, 8XX->11XX, HP +19.96->+7.19, kills 14->9,
+                  # aim time 100.6s->72.1s. The manual is written for a pilot working a
+                  # throttle; this regulator spends G against aim-point error, so the
+                  # advice does not transfer. Measurement wins.
+                  # pure -> lead. On the REAL battery all 5 no_contact losses had this
+                  # shape: close_drive + close_to_gun owned up to 100% of a 300 s match,
+                  # his ATA 104-120 (pointed AWAY - we were already behind him), ours
+                  # 40-55, and time inside 3,000 ft was 0-10 s. `pure` chases his CURRENT
+                  # position, which against a jet pinned at the same 375 KCAS cap is a
+                  # stern chase that never closes. Lead pursuit aims at where he will be
+                  # - the cutoff, and the shortest path to intercept.
+                  - action: {pursuit: lead, lead_time_s: 1.2, g_burst: 0.7,
+                             g_full_ata_deg: 20, track_rng_ft: 3000, track_ata_deg: 30,
+                             name: close_drive}
+              # near - inside it: hand over to the zone regulator, suppress overshoot.
+              # lag -> pure for the TERMINAL phase. Measured: offensive_track fires for
+              # 364.7 s of the 407 s spent in gun range in his rear hemisphere (90%) and
+              # the mean ATA through all of it is 103 deg at 2,144 ft - we arrive inside
+              # his turn circle crossing his tail, with far too much angle-off to point.
+              # Pulling harder cannot fix that; the ENTRY has to deliver us with the nose
+              # already near him. This branch owned 3,000-4,200 ft and commanded `lag`,
+              # which aims BEHIND the target and holds the angle-off open all the way in.
+              # Same defect this tree started with, one phase later.
+              # lead_time on close_drive also cut 2.0 -> 1.2: a 2 s lead is 1,180 ft
+              # ahead of him, a cutoff that closes fast (it killed no_contact) but throws
+              # us across his tail on arrival.
+              - action: {pursuit: pure, mode: control_zone, cz_range_ft: 2200,
+                         g_burst: 0.7, g_full_ata_deg: 20, track_rng_ft: 3000,
+                         track_ata_deg: 30, name: close_to_gun}
+
+  # 6b) ENERGY - MOVED BELOW CLOSE, and detuned. Measured cause of the surviving
+  #    perch_offense no_contacts: gated at 300 KCAS and sitting ABOVE the closing
+  #    branch, it owned 8-44% of those matches and commanded a 3,000 ft trail, so the
+  #    range OPENED (6,834 -> 7,963 ft vs textbook_headon) while CLOSE was locked out.
+  #    Against a high-altitude opponent (mean 20,161 ft) CAS reads low almost
+  #    constantly, so the gate was effectively always true.
+  #    300 KCAS is a PERFORMANCE floor, not a safety one - the stall loss is 100 kts
+  #    and this jet never went below 281. Dropped to 265 so it fires only when genuinely
+  #    slow, and the trail is cut to 1,200 ft so recovery descends for speed instead of
+  #    disengaging. Closing now outranks it.
+  - cooldown:
+      name: regain
+      wait_s: 6.0
+      child:
+        sequence:
+          - condition: {name: below_fighting_speed, kcas: 265}
+          - condition: {name: merged, range_ft: 8000}
+          - action: {pursuit: lag, lag_dist_ft: 1200, aim_above_ft: -600,
+                     name: energy_recover}
+
+  # 7) LOW YO-YO - the fix for no_contact in perch_defense and neutral.
+  #    Measured failure without it: a 300 s abeam orbit at mean ATA 70-86 deg and mean
+  #    AA 91-108 deg, in which the agent reached 3,000 ft for 10-32 s and still scored
+  #    zero, because ATA was never inside 30 deg while it was there. `ATA<=60` was true
+  #    only 11-38% of the match while the range gates were true 58-97% - angle was the
+  #    binding constraint, not range. Against an identical jet at identical speed a
+  #    horizontal rate fight cannot be won, and every branch above this one is
+  #    horizontal. BEM 4.4.6.2.3: when angle-deficient with no closure, drop below the
+  #    adversary's turn circle and buy turn rate with gravity, then pull back up into
+  #    his plane of motion to cash it in as angle.
+  #    `commit` is what makes this a maneuver rather than a twitch - without the latch
+  #    the two phases invert every tick at the closure threshold and neither completes.
+  - commit:
+      name: low_yoyo
+      duration_s: 4.0
+      cooldown_s: 3.0
+      #    Gates tightened after the first measurement. Untightened, this branch fired
+      #    in head-on merges and out at 8,000 ft, turning three kill wins into two
+      #    losses - one of them a hard_deck, i.e. the dive phase flew itself into the
+      #    ground for an instant loss. Three gates keep it in its lane:
+      #      * not head-on - in a nose-to-nose pass you drive to the merge and shoot,
+      #        you do not trade altitude for angle you are about to be handed;
+      #      * inside 6,000 ft, matching the CLOSE band, so long-range chases stay
+      #        chases (this is what cost the perch_offense shutout);
+      #      * the dive phase requires altitude to spend. A low yo-yo below 7,000 ft
+      #        is just a descent, and the deck is an instant loss.
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: is_head_on, hca_deg: 150}}
+          # NOTE: gating this on foe_path_threat (never yo-yo while being shot at)
+          # seemed obviously right and cost 6 points in perch_defense (21 -> 15). The
+          # vertical is apparently doing defensive work there, not just offensive work.
+          # Gate removed.
+          - selector:
+              # phase 2 - the dive has bought closure: pull back up into his POM and
+              # spend the energy on angle. This is the half that actually scores.
+              - sequence:
+                  - condition: {name: closing, min_fps: 80}
+                  - action: {pursuit: lead, lead_time_s: 1.2, aim_above_ft: 400,
+                             g_burst: 0.7, g_full_ata_deg: 22, name: yoyo_pull_up}
+              # phase 1 - angle-deficient and going nowhere: cut below his circle.
+              # Low burst on purpose; this phase is meant to gain energy, not spend it
+              # (BEM 4.4.7.2, "DO NOT stay on the limiter").
+              - sequence:
+                  - condition: {name: nose_far, ata_deg: 50}
+                  - inverter: {condition: {name: closing, min_fps: 40}}
+                  - inverter: {condition: {name: low_altitude, floor_ft: 4500}}
+                  - action: {pursuit: lead, lead_time_s: 1.5, aim_above_ft: -1200,
+                             g_burst: 0.2, name: yoyo_dive_cut}
+
+  # 7b) FLOW discrimination (one_circle / two_circle): TRIED AND REVERTED.
+  #    Added lead+burst for the two-circle rate fight and pure for the one-circle radius
+  #    fight, below close_hold. Result 72 -> 69, and the scenario split says why:
+  #      headon 27->27   perch_offense 6->6   perch_defense 12->12   neutral 27->24
+  #    Zero effect on the two scenarios it was built for, -3 in one already near-perfect.
+  #    Two causes, both worth remembering:
+  #      1. Placement. Below close_hold was chosen to avoid the day's recurring
+  #         regression (never outrank a branch that is working), but CLOSE owns 44-90%
+  #         of the perch scenarios, so these were shadowed exactly where they were
+  #         needed and only acted in the leftovers, where they could only do harm.
+  #      2. Mechanism. one_circle/two_circle both require BOTH jets committed to a
+  #         horizontal turn. Perch geometry is a pursuit curve against a break, so the
+  #         flow conditions are largely false there. Flow is a MERGE concept; our weak
+  #         scenarios are perch geometries, whose doctrine is turn-circle entry.
+
+  # 8) RE-ACQUIRE - nose badly off, anywhere. Lead to bring it back.
+  #    `g_burst` is mandatory here, not optional. Without it this branch owned 65-70%
+  #    of a match at a mean ATA of 70-93 deg: a steep G schedule against a sustained-
+  #    envelope ceiling pulls gently forever and never closes the angle against a
+  #    co-turning target. The schedule sets how hard you pull for a given error; the
+  #    ceiling sets whether you are allowed to.
+  - sequence:
+      - condition: {name: nose_far, ata_deg: 50}
+      - action: {pursuit: lead, lead_time_s: 1.3, g_burst: 0.3, g_full_ata_deg: 30,
+                 name: lead_pull}
+
+  # 9) DEFAULT
+  - action: {pursuit: pure, g_full_ata_deg: 35, name: default_chase}

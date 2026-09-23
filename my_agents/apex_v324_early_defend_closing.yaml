@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=../docs/agent.schema.json
+#
+# apex_v324_early_defend_closing - built from apex_v322_early_defend.yaml (H2).
+# SINGLE CHANGE: early_defend's gate gains one more condition,
+# `condition: {name: closing, min_fps: 100}` (the schema default - reused, not
+# hand-tuned, to keep this a one-variable test). Nothing else touched.
+#
+# H2 RESULT (apex_v322_early_defend.yaml): new outer-band (4000-8000ft) POM-denial
+# branch, gated on foe_threat/foe_path_threat at 140 deg (same selectivity bar as the
+# unmodified break_jink). Screening ladder (lab/results/apex_v322_early_defend_screen.json)
+# dropped from the incumbent's clean 24/24 to 18/24 - it turned red_basic perch_defense
+# (a 100-0 win) into a STALL loss, and energy_fighter perch_defense (a 100-0 win) into a
+# 100-0 loss. Prime perch_defense across all 4 seeds
+# (apex_v322_early_defend_prime_pd.json, _prime_pd_alt.json): only 1 of 4 seeds (seed 2)
+# showed a real effect (death delayed 12.5s->21.3s, opponent's mean ATA degraded
+# 11.1->24.6 deg); the other three moved by 0.1-0.3s, noise-level. Net: seed-fragile
+# partial help against Prime, clear regression against gentler opponents.
+#
+# WHY THIS CHANGE: the angle gate alone (foe_threat/foe_path_threat 140 deg) is
+# apparently satisfied often enough, over the WIDE 4000-8000ft outer band, by
+# opponents that are not actually closing fast - red_basic and energy_fighter can
+# have a nose/flight-path roughly toward us at long range without Prime's defining
+# trait, a genuine +100kt overtake. break_jink itself never had this problem because
+# its narrow 0-4000ft band only sees opponents that have ALREADY closed to short
+# range, which filters out most non-committed cases implicitly; early_defend's wider
+# band removes that implicit filter, so it needs an explicit one.
+# apex_v1.yaml's own header names the fix directly, in the context of the OTHER g_burst
+# tension (lead_pull): "a strong candidate for a threat-conditioned split (e.g. gate
+# high burst behind foe_path_threat/CLOSING in the next pass)" - closing is the one
+# discriminator named there that this tree has not yet tried anywhere. Prime's own
+# archetype is defined by its overtake speed; red_basic/energy_fighter are not.
+# `closing` (positive closure rate, i.e. range actively shrinking) at the schema
+# default of 100 fps is reused rather than tuned to a Prime-specific value, to keep
+# this the one new variable under test.
+# ORDER OF TESTING (evidence-driven, cheapest-falsification-first): the regression
+# this change targets is measured and certain (18/24 on 8 matches); the Prime benefit
+# it might also preserve is unproven and seed-fragile (1 of 4 seeds). So the
+# regression check (screening ladder) is run FIRST - if that alone does not clear,
+# the Prime re-check is moot.
+agent_name: ApexV324EarlyDefendClosing
+
+selector:
+
+  # 0) SAFETY - unchanged from apex_v1.
+  - commit:
+      name: deck_guard
+      duration_s: 3.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: low_altitude, floor_ft: 4000, lookahead_s: 2.5}
+          - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000,
+                     name: recover_hard_deck}
+
+  # 0b) OVERTIME SHOT - unchanged from apex_v1.
+  - sequence:
+      - condition: in_overtime
+      - condition: {name: in_gun_envelope, range_ft: 6000, ata_deg: 45}
+      - action: {pursuit: pure, g_burst: 0.6, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: ot_gun_track}
+
+  # 1) THE SHOT - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 30}
+      - action: {pursuit: pure, g_burst: 0.5, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: gun_track}
+
+  # 2) DOORSTEP - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: merged, range_ft: 3000}
+      - condition: {name: nose_far, ata_deg: 30}
+      - inverter: {condition: {name: nose_far, ata_deg: 50}}
+      - action: {pursuit: lead, lead_time_s: 1.0, g_burst: 0.7, g_full_ata_deg: 20,
+                 name: doorstep_pull}
+
+  # 2a) OFFENSIVE TRACK - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: behind_foe, aspect_deg: 90}
+      - condition: {name: merged, range_ft: 3000}
+      - action: {pursuit: pure, g_burst: 0.8, g_full_ata_deg: 20,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: offensive_track}
+
+  # 2b) LOW HEALTH - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: low_health, hp: 30}
+      - condition: {name: foe_path_threat, vel_aa_deg: 120}
+      - condition: {name: merged, range_ft: 4000}
+      - action: {pursuit: lag, lag_dist_ft: 3000, aim_above_ft: -900, g_burst: 0.9,
+                 name: wounded_evade}
+
+  # 2c) EARLY DEFEND - same as apex_v322_early_defend.yaml PLUS one added condition:
+  #    `closing: {min_fps: 100}`. Requires the range to actually be shrinking fast,
+  #    not just the angle to look threatening. See header for why.
+  - commit:
+      name: early_defend
+      duration_s: 2.0
+      cooldown_s: 1.2
+      child:
+        sequence:
+          - condition: {name: foe_threat, aspect_deg: 140}
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 4000}}
+          - condition: {name: foe_path_threat, vel_aa_deg: 140}
+          - condition: {name: closing, min_fps: 100}
+          - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20,
+                     aim_above_ft: -2500, name: early_jink}
+
+  # 3) DEFEND - unchanged from apex_v1, byte-identical.
+  - commit:
+      name: guns_defense
+      duration_s: 2.0
+      cooldown_s: 1.2
+      child:
+        sequence:
+          - condition: {name: foe_threat, aspect_deg: 140}
+          - condition: {name: merged, range_ft: 4000}
+          - condition: {name: foe_path_threat, vel_aa_deg: 140}
+          - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20,
+                     aim_above_ft: -2500, name: break_jink}
+
+  # 4) OVERSHOOT - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: overshoot_risk, closure_fps: 200, range_ft: 2500}
+      - action: {pursuit: lag, lag_dist_ft: 1500, name: lag_reposition}
+
+  # 6) CLOSE - unchanged from apex_v1.
+  - commit:
+      name: close_hold
+      duration_s: 4.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: nose_far, ata_deg: 75}}
+          - selector:
+              - sequence:
+                  - inverter: {condition: {name: merged, range_ft: 4200}}
+                  - action: {pursuit: lead, lead_time_s: 1.2, g_burst: 0.7,
+                             g_full_ata_deg: 20, track_rng_ft: 3000, track_ata_deg: 30,
+                             name: close_drive}
+              - action: {pursuit: pure, mode: control_zone, cz_range_ft: 2200,
+                         g_burst: 0.7, g_full_ata_deg: 20, track_rng_ft: 3000,
+                         track_ata_deg: 30, name: close_to_gun}
+
+  # 6b) ENERGY - unchanged from apex_v1.
+  - cooldown:
+      name: regain
+      wait_s: 6.0
+      child:
+        sequence:
+          - condition: {name: below_fighting_speed, kcas: 265}
+          - condition: {name: merged, range_ft: 8000}
+          - action: {pursuit: lag, lag_dist_ft: 1200, aim_above_ft: -600,
+                     name: energy_recover}
+
+  # 7) LOW YO-YO - unchanged from apex_v1.
+  - commit:
+      name: low_yoyo
+      duration_s: 4.0
+      cooldown_s: 3.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: is_head_on, hca_deg: 150}}
+          - selector:
+              - sequence:
+                  - condition: {name: closing, min_fps: 80}
+                  - action: {pursuit: lead, lead_time_s: 1.2, aim_above_ft: 400,
+                             g_burst: 0.7, g_full_ata_deg: 22, name: yoyo_pull_up}
+              - sequence:
+                  - condition: {name: nose_far, ata_deg: 50}
+                  - inverter: {condition: {name: closing, min_fps: 40}}
+                  - inverter: {condition: {name: low_altitude, floor_ft: 4500}}
+                  - action: {pursuit: lead, lead_time_s: 1.5, aim_above_ft: -1200,
+                             g_burst: 0.2, name: yoyo_dive_cut}
+
+  # 8) RE-ACQUIRE - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: nose_far, ata_deg: 50}
+      - action: {pursuit: lead, lead_time_s: 1.3, g_burst: 0.3, g_full_ata_deg: 30,
+                 name: lead_pull}
+
+  # 9) DEFAULT
+  - action: {pursuit: pure, g_full_ata_deg: 35, name: default_chase}

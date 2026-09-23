@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=../docs/agent.schema.json
+#
+# apex_v322_early_defend - H2 candidate (primary causal hypothesis), built from
+# apex_v1.yaml (NOT from the rejected apex_321_pd_entry, and NOT from the H1
+# candidate, since H1 was measured to have zero effect - see below).
+#
+# H1 RESULT (apex_v322_defend_order.yaml, reorder wounded_evade below guns_defense,
+# no other change): tested vs red_prime_like perch_defense seeds 1,2 -
+# lab/results/apex_v322_defend_order_prime_pd.json - death at t=11.5333s/12.5s,
+# IDENTICAL to apex_v1's own fresh baseline trace (lab/results/apex_v1_prime_pd_trace.json,
+# t=11.5333s/12.5s) to 4 decimal places. FAILED CLEANLY: wounded_evade's position makes
+# no measurable difference. Confirms the engagement is decided well before wounded_evade
+# is ever reachable.
+#
+# WHY THIS CHANGE (from direct ACMI trace read of apex_v1 vs red_prime_like
+# perch_defense seed 1, lab/results/apex_v1_prime_pd_trace_acmi/..._s1_blue.acmi):
+# the incumbent's actual branch-occupancy timeline in this loss is
+#   t=0.00-4.03s   yoyo_pull_up    (climbing, offense-shaped, energy-spending)
+#   t=4.03-7.07s   lead_pull       (generic nose-chase, no evasive intent)
+#   t=7.07-7.37s   yoyo_pull_up    (brief repeat)
+#   t=7.37-9.11s   break_jink      (the ONE purpose-built POM-denial branch)
+#   t=9.11-9.56s   energy_recover
+#   t=9.56-10.31s  lag_reposition
+#   t=10.31-10.60s break_jink      (second short burst)
+#   t=10.60-11.50s wounded_evade   (death, health_zero)
+# red_prime_like's own trace (lab/diagnose.py --side red on the same file) shows it
+# holds a 6.8-deg mean ATA track on us from t=3.9-9.4s (its own "G opportunity" window,
+# node=extreme_pursuit) and enters ITS gun WEZ on us at t=8.7s, scoring continuously to
+# our death at t=11.5s. So the one branch built to deny a pursuer's plane of motion
+# (break_jink) does not become active until t=7.37s - 3.5s AFTER red already had a
+# gun-quality track, and well after red's aim had stabilized (t=3.9s). Whatever
+# break_jink does once active cannot un-happen the first 7+ seconds.
+# break_jink itself is gated on `merged: 4000ft`, so from the 6000ft opening range it
+# is structurally unreachable until closure brings range under 4000ft - which measured
+# out to t=7.37s here. The 0-7.37s window is spent entirely in yoyo_pull_up/lead_pull,
+# neither of which has any POM-denial intent.
+#
+# CAUTION carried over from the audit (do not re-test the same falsified thing):
+# apex_v1.yaml's own header states "immediate triggering" of break_jink was one of 10
+# geometric variants already tried and found to produce an identical death. A branch
+# that just widens break_jink's own range gate to fire immediately would likely
+# duplicate that already-falsified test. To keep this a genuinely new test rather than
+# a re-run, this branch is scoped as an OUTER-BAND HANDOFF, not a blanket widen:
+# it only covers the 4000-8000ft band break_jink itself does NOT reach (gated by
+# `merged: 8000` AND NOT `merged: 4000`), and hands off cleanly to the untouched
+# break_jink once range closes inside 4000ft. break_jink is not modified at all.
+# Uses break_jink's own committed-pursuer thresholds (foe_threat/foe_path_threat both
+# 140 deg) rather than looser values, since the header's own measurement already
+# established that pair as the right selectivity bar to avoid a "clean wash" against
+# non-pursuing opponents (phangman lost 2 fights to an ungated jink).
+# Same POM-denial action recipe as break_jink (pure pursuit, g_burst 1.0, aim_above
+# -2500, g_full_ata_deg 20) - this IS the same mechanism, so a fair reading of the
+# "10 variants, all identical" evidence is that this may fail for the same underlying
+# reason (the DSL exposes no lateral/roll displacement primitive, only a vertical
+# aim_above_ft offset, so a BEM-style 45-60 deg roll-and-pull cannot be commanded
+# directly regardless of when the branch triggers). Tested anyway because "the
+# mechanism starts 3.5s earlier, before the opponent's track stabilizes" is a
+# materially different claim than "the same mechanism runs unchanged for longer once
+# already engaged," and the only way to know is to measure it.
+agent_name: ApexV322EarlyDefend
+
+selector:
+
+  # 0) SAFETY - unchanged from apex_v1.
+  - commit:
+      name: deck_guard
+      duration_s: 3.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: low_altitude, floor_ft: 4000, lookahead_s: 2.5}
+          - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000,
+                     name: recover_hard_deck}
+
+  # 0b) OVERTIME SHOT - unchanged from apex_v1.
+  - sequence:
+      - condition: in_overtime
+      - condition: {name: in_gun_envelope, range_ft: 6000, ata_deg: 45}
+      - action: {pursuit: pure, g_burst: 0.6, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: ot_gun_track}
+
+  # 1) THE SHOT - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 30}
+      - action: {pursuit: pure, g_burst: 0.5, g_full_ata_deg: 25,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: gun_track}
+
+  # 2) DOORSTEP - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: merged, range_ft: 3000}
+      - condition: {name: nose_far, ata_deg: 30}
+      - inverter: {condition: {name: nose_far, ata_deg: 50}}
+      - action: {pursuit: lead, lead_time_s: 1.0, g_burst: 0.7, g_full_ata_deg: 20,
+                 name: doorstep_pull}
+
+  # 2a) OFFENSIVE TRACK - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: behind_foe, aspect_deg: 90}
+      - condition: {name: merged, range_ft: 3000}
+      - action: {pursuit: pure, g_burst: 0.8, g_full_ata_deg: 20,
+                 track_rng_ft: 3000, track_ata_deg: 30, name: offensive_track}
+
+  # 2b) LOW HEALTH - unchanged from apex_v1, unmoved (H1 showed moving it makes no
+  #     measurable difference against Prime perch_defense; left in its original,
+  #     already-validated position rather than moved without evidence elsewhere).
+  - sequence:
+      - condition: {name: low_health, hp: 30}
+      - condition: {name: foe_path_threat, vel_aa_deg: 120}
+      - condition: {name: merged, range_ft: 4000}
+      - action: {pursuit: lag, lag_dist_ft: 3000, aim_above_ft: -900, g_burst: 0.9,
+                 name: wounded_evade}
+
+  # 2c) EARLY DEFEND - NEW. Outer-band handoff to guns_defense: covers 4000-8000ft,
+  #    the opening-geometry band break_jink's own 4000ft gate cannot reach. Same
+  #    committed-pursuer gate and same POM-denial action as break_jink; hands off
+  #    cleanly once merged<4000ft brings the unmodified break_jink into play below.
+  - commit:
+      name: early_defend
+      duration_s: 2.0
+      cooldown_s: 1.2
+      child:
+        sequence:
+          - condition: {name: foe_threat, aspect_deg: 140}
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 4000}}
+          - condition: {name: foe_path_threat, vel_aa_deg: 140}
+          - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20,
+                     aim_above_ft: -2500, name: early_jink}
+
+  # 3) DEFEND - unchanged from apex_v1, byte-identical.
+  - commit:
+      name: guns_defense
+      duration_s: 2.0
+      cooldown_s: 1.2
+      child:
+        sequence:
+          - condition: {name: foe_threat, aspect_deg: 140}
+          - condition: {name: merged, range_ft: 4000}
+          - condition: {name: foe_path_threat, vel_aa_deg: 140}
+          - action: {pursuit: pure, g_burst: 1.0, g_full_ata_deg: 20,
+                     aim_above_ft: -2500, name: break_jink}
+
+  # 4) OVERSHOOT - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: overshoot_risk, closure_fps: 200, range_ft: 2500}
+      - action: {pursuit: lag, lag_dist_ft: 1500, name: lag_reposition}
+
+  # 6) CLOSE - unchanged from apex_v1.
+  - commit:
+      name: close_hold
+      duration_s: 4.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: nose_far, ata_deg: 75}}
+          - selector:
+              - sequence:
+                  - inverter: {condition: {name: merged, range_ft: 4200}}
+                  - action: {pursuit: lead, lead_time_s: 1.2, g_burst: 0.7,
+                             g_full_ata_deg: 20, track_rng_ft: 3000, track_ata_deg: 30,
+                             name: close_drive}
+              - action: {pursuit: pure, mode: control_zone, cz_range_ft: 2200,
+                         g_burst: 0.7, g_full_ata_deg: 20, track_rng_ft: 3000,
+                         track_ata_deg: 30, name: close_to_gun}
+
+  # 6b) ENERGY - unchanged from apex_v1.
+  - cooldown:
+      name: regain
+      wait_s: 6.0
+      child:
+        sequence:
+          - condition: {name: below_fighting_speed, kcas: 265}
+          - condition: {name: merged, range_ft: 8000}
+          - action: {pursuit: lag, lag_dist_ft: 1200, aim_above_ft: -600,
+                     name: energy_recover}
+
+  # 7) LOW YO-YO - unchanged from apex_v1 (no behind_foe gate - this candidate isolates
+  #    ONLY the new early_defend branch, not pd_entry's yoyo gating change).
+  - commit:
+      name: low_yoyo
+      duration_s: 4.0
+      cooldown_s: 3.0
+      child:
+        sequence:
+          - condition: {name: merged, range_ft: 8000}
+          - inverter: {condition: {name: merged, range_ft: 3000}}
+          - inverter: {condition: {name: is_head_on, hca_deg: 150}}
+          - selector:
+              - sequence:
+                  - condition: {name: closing, min_fps: 80}
+                  - action: {pursuit: lead, lead_time_s: 1.2, aim_above_ft: 400,
+                             g_burst: 0.7, g_full_ata_deg: 22, name: yoyo_pull_up}
+              - sequence:
+                  - condition: {name: nose_far, ata_deg: 50}
+                  - inverter: {condition: {name: closing, min_fps: 40}}
+                  - inverter: {condition: {name: low_altitude, floor_ft: 4500}}
+                  - action: {pursuit: lead, lead_time_s: 1.5, aim_above_ft: -1200,
+                             g_burst: 0.2, name: yoyo_dive_cut}
+
+  # 8) RE-ACQUIRE - unchanged from apex_v1.
+  - sequence:
+      - condition: {name: nose_far, ata_deg: 50}
+      - action: {pursuit: lead, lead_time_s: 1.3, g_burst: 0.3, g_full_ata_deg: 30,
+                 name: lead_pull}
+
+  # 9) DEFAULT
+  - action: {pursuit: pure, g_full_ata_deg: 35, name: default_chase}
