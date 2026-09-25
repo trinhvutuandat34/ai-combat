@@ -1,0 +1,59 @@
+# cells_nd_v12 - neutral_duel sparring for ApexV12nd vs ApexV11 (qualifier format: 4 seeds per pairing).
+# Opponents: the 5 exact battery stand-ins, the 5 shipped examples, and ApexV9/V10/V11 as proxies for strong
+# peer trees (the duel is against other entrants, not the training-centre antagonists).
+# Run with --mirror so each seed is played from both sides (the league alternates sides by seed).
+#   python lab/arena.py --agent my_agents/apex_v12_nd.yaml --cells lab/cells_nd_v12.txt --mirror --tag nd_v12
+#
+# opponent                               scenario       seed
+lab/reds/red_adaptive_like_v4.yaml       neutral_duel   1
+lab/reds/red_adaptive_like_v4.yaml       neutral_duel   2
+lab/reds/red_adaptive_like_v4.yaml       neutral_duel   3
+lab/reds/red_adaptive_like_v4.yaml       neutral_duel   4
+lab/reds/red_phangman_like_v4.yaml       neutral_duel   1
+lab/reds/red_phangman_like_v4.yaml       neutral_duel   2
+lab/reds/red_phangman_like_v4.yaml       neutral_duel   3
+lab/reds/red_phangman_like_v4.yaml       neutral_duel   4
+lab/reds/red_prime_like_v6b.yaml         neutral_duel   1
+lab/reds/red_prime_like_v6b.yaml         neutral_duel   2
+lab/reds/red_prime_like_v6b.yaml         neutral_duel   3
+lab/reds/red_prime_like_v6b.yaml         neutral_duel   4
+lab/reds/red_tactician_like_v6.yaml      neutral_duel   1
+lab/reds/red_tactician_like_v6.yaml      neutral_duel   2
+lab/reds/red_tactician_like_v6.yaml      neutral_duel   3
+lab/reds/red_tactician_like_v6.yaml      neutral_duel   4
+lab/reds/red_tracker_like.yaml           neutral_duel   1
+lab/reds/red_tracker_like.yaml           neutral_duel   2
+lab/reds/red_tracker_like.yaml           neutral_duel   3
+lab/reds/red_tracker_like.yaml           neutral_duel   4
+examples/red_basic.yaml                  neutral_duel   1
+examples/red_basic.yaml                  neutral_duel   2
+examples/red_basic.yaml                  neutral_duel   3
+examples/red_basic.yaml                  neutral_duel   4
+examples/energy_fighter.yaml             neutral_duel   1
+examples/energy_fighter.yaml             neutral_duel   2
+examples/energy_fighter.yaml             neutral_duel   3
+examples/energy_fighter.yaml             neutral_duel   4
+examples/textbook_headon.yaml            neutral_duel   1
+examples/textbook_headon.yaml            neutral_duel   2
+examples/textbook_headon.yaml            neutral_duel   3
+examples/textbook_headon.yaml            neutral_duel   4
+examples/doctrine_regulator.yaml         neutral_duel   1
+examples/doctrine_regulator.yaml         neutral_duel   2
+examples/doctrine_regulator.yaml         neutral_duel   3
+examples/doctrine_regulator.yaml         neutral_duel   4
+examples/starter.yaml                    neutral_duel   1
+examples/starter.yaml                    neutral_duel   2
+examples/starter.yaml                    neutral_duel   3
+examples/starter.yaml                    neutral_duel   4
+my_agents/SUBMIT_apex_v9.yaml            neutral_duel   1
+my_agents/SUBMIT_apex_v9.yaml            neutral_duel   2
+my_agents/SUBMIT_apex_v9.yaml            neutral_duel   3
+my_agents/SUBMIT_apex_v9.yaml            neutral_duel   4
+my_agents/SUBMIT_apex_v10.yaml           neutral_duel   1
+my_agents/SUBMIT_apex_v10.yaml           neutral_duel   2
+my_agents/SUBMIT_apex_v10.yaml           neutral_duel   3
+my_agents/SUBMIT_apex_v10.yaml           neutral_duel   4
+my_agents/SUBMIT_apex_v11.yaml           neutral_duel   1
+my_agents/SUBMIT_apex_v11.yaml           neutral_duel   2
+my_agents/SUBMIT_apex_v11.yaml           neutral_duel   3
+my_agents/SUBMIT_apex_v11.yaml           neutral_duel   4
