@@ -4,8 +4,9 @@
 # 2026-09-22: adaptive -> red_adaptive_like_v4, phangman -> red_phangman_like_v4 (tick-level refits, 8/8 real V9 outcomes each).
 # 24 old cells (adaptive/phangman/prime) copied from battery_v321_cal6 (seeds verified identical to acmi8),
 # 16 new cells from the acmi8 replay folder (V9 = BlackMamba real 32-0-8). prime = red_prime_like_v6b.
-# tracker = red_tracker_like (v1: 8/8 real V9 cells, |dHP| 1.2); tactician = red_tactician_like (WIP).
-# Usage: python lab/arena.py --agent X.yaml --cells lab/battery_v340b.txt --tag b340c_X
+# tracker = red_tracker_like (v1: 8/8 real V9 cells, |dHP| 1.2); tactician = red_tactician_like_v7 (24/24 real cells).
+# Real V11 reproduced: 114 38-0-2 HP +56.53 (38/40 cells exact; prime s2615256022 / s1030833428 differ in kill time only).
+# Usage: python lab/arena.py --agent X.yaml --cells lab/battery_v340c.txt --tag b340c_X
 #
 # opponent                          scenario        seed
 lab/reds/red_adaptive_like_v4.yaml     headon          3630558635
