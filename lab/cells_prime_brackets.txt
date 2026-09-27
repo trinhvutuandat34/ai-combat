@@ -1,0 +1,9 @@
+# Prime bracket gate (plan section 3 step 3): pd + neutral cells vs the alternative prime fits v6a / v6e.
+lab/reds/red_prime_like_v6a.yaml   perch_defense   2553519620
+lab/reds/red_prime_like_v6a.yaml   perch_defense   1030833428
+lab/reds/red_prime_like_v6a.yaml   neutral         2615256022
+lab/reds/red_prime_like_v6a.yaml   neutral         529771570
+lab/reds/red_prime_like_v6e.yaml   perch_defense   2553519620
+lab/reds/red_prime_like_v6e.yaml   perch_defense   1030833428
+lab/reds/red_prime_like_v6e.yaml   neutral         2615256022
+lab/reds/red_prime_like_v6e.yaml   neutral         529771570
