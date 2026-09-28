@@ -1,0 +1,7 @@
+# s127 vs all six tactician fits (v7 family + v8 family)
+lab/reds/red_tactician_like_v7.yaml   perch_defense   127047882
+lab/reds/red_tactician_like_v7a.yaml  perch_defense   127047882
+lab/reds/red_tactician_like_v7b.yaml  perch_defense   127047882
+lab/reds/red_tactician_like_v8.yaml   perch_defense   127047882
+lab/reds/red_tactician_like_v8a.yaml  perch_defense   127047882
+lab/reds/red_tactician_like_v8b.yaml  perch_defense   127047882
