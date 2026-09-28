@@ -24,7 +24,8 @@
 #
 # MEASURED (exact lab): ApexV11 114 38-0-2 HP +56.53 38 kills -> ApexV12 117 39-0-1 HP +62.76 39 kills, every win a
 #   kill, zero regressions. Off-battery exact-red seeds 1/2/7/11 (80): 198 (ApexV11 195). neutral_duel ladder (192): 528 =
-#   ApexV11. final_check PASS (108 / 117 / 105). Remaining loss: prime pd s2553519620 (attacker 100 kt faster, nose on
+#   ApexV11. final_check on THIS file PASS (108 / 117 / 105, HP +64.46 / +83.98 / +62.95; local artifacts
+#   lab/results/chk_SUBMIT_apex_v12_{reds,ex,alt}.json). Remaining loss: prime pd s2553519620 (attacker 100 kt faster, nose on
 #   us from 4,863 ft; no shot ever exists in the best survival line - treated as the lab ceiling).
 # RISK: the new s127047882 line takes the tactician into states no real replay has shown; the v7a/v7b brackets win
 #   too, but this is the cell most likely to differ on the real server. Change 3 likewise moves tracker pd
