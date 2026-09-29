@@ -1,0 +1,355 @@
+"""League-format neutral_duel ladder: candidates x archetype opponents x seeds, one game per seed with sides
+alternating by seed index (rulebook 3 - the league plays each seed once, 2 of 4 as blue), checkpointed JSONL, and
+every game scored pass by pass with lab/league_scan.py.
+
+  python lab/league.py --out lab/results/league_dev_v14.jsonl --opps lab/archetypes/ladder.txt \
+      --seeds lab/seeds/league_dev.txt --workers 6 my_agents/SUBMIT_apex_v14.yaml [CAND2.yaml ...]
+  python lab/league.py --out RUN.jsonl --report [--base CAND.yaml] [--opps FILE] [--seeds FILE] [CANDS ...]
+
+Opponent file: one YAML path per line, optional '# GROUP' label (report aggregates per group).
+Seed file: one integer per line ('#' comments).
+Provenance: every row stores a content hash of the candidate and opponent YAML plus a run fingerprint (engine
+binaries, config/, jsbsim_data/, lab/arena.py scoring, SCAN_VERSION, LEAGUE_VERSION). Workers load immutable
+hash-named snapshots of the YAMLs taken at planning time, so a file edited during a campaign cannot run under a
+stale hash. A restart only skips games whose hashes and fingerprint match the current state, and reports ignore
+every other row ("stale"). Rows written before provenance existed ("legacy") never count as done; a report shows
+them only with --include-legacy, and says so.
+Failures (engine, file system, a tree that throws, an unreadable replay) are never scored: they go to
+<out>.errors.jsonl, are retried on the next run, and make the run exit non-zero. An incomplete trailing record (a
+run killed mid-write) is dropped and its game rerun; corruption elsewhere aborts.
+Report: per candidate points, W-D-L(-X), HP diff, kills; per group W-L and pass metrics (window-entry ATA, min ATA,
+passes won); node damage; paired comparison against --base (default: first candidate): dHP per game, wins gained
+(base did not win, candidate won) and wins lost (base won, candidate did not).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import contextlib
+import hashlib
+import io
+import json
+import os
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "lab"))
+TMP = os.path.join(ROOT, "lab", "results", "league_tmp")
+SNAP = os.path.join(ROOT, "lab", "results", "league_snap")
+LEAGUE_VERSION = 2  # bump when the game setup (_job) or the stored result fields change meaning
+FINGERPRINT_DIRS = ("aircombat", "config", "jsbsim_data")
+
+
+def env_fingerprint():
+    """Hash of everything besides the two YAMLs that decides a result or its metrics."""
+    import league_scan
+    h = hashlib.sha1(f"scan={league_scan.SCAN_VERSION};league={LEAGUE_VERSION}".encode())
+    paths = [os.path.join(ROOT, "lab", "arena.py")]
+    for d in FINGERPRINT_DIRS:
+        for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, d)):
+            dirnames[:] = [x for x in dirnames if x != "__pycache__"]
+            paths += [os.path.join(dirpath, fn) for fn in filenames if not fn.endswith(".pyc")]
+    for p in sorted(paths):
+        h.update(os.path.relpath(p, ROOT).replace("\\", "/").encode())
+        with open(p, "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:16]
+
+
+def read_list(path):
+    out = []
+    for line in open(path, encoding="utf-8"):
+        body, _, label = line.partition("#")
+        body = body.strip()
+        if body:
+            out.append((body, label.strip() or None))
+    return out
+
+
+class Files(dict):
+    """path -> (content hash, snapshot path), read once. Missing files -> (None, None)."""
+
+    def __missing__(self, path):
+        full = os.path.join(ROOT, path)
+        if not os.path.exists(full):
+            self[path] = (None, None)
+            return self[path]
+        with open(full, "rb") as f:
+            data = f.read()
+        h = hashlib.sha1(data).hexdigest()[:16]
+        os.makedirs(SNAP, exist_ok=True)
+        snap = os.path.join(SNAP, h + ".yaml")
+        if not os.path.exists(snap):
+            tmp = f"{snap}.{os.getpid()}.tmp"
+            with open(tmp, "wb") as f:
+                f.write(data)
+            os.replace(tmp, snap)
+        self[path] = (h, snap)
+        return self[path]
+
+    def hash(self, path):
+        return self[path][0]
+
+
+class HashView(dict):
+    """path -> content hash, backed by a Files cache (what plan() / fresh_rows() look up)."""
+
+    def __init__(self, files):
+        super().__init__()
+        self.files = files
+
+    def __missing__(self, path):
+        self[path] = self.files.hash(path)
+        return self[path]
+
+
+def scans(rows):
+    """pass-metric dicts of rows that have them (legacy rows may carry a failed scan)."""
+    return [r["scan"] for r in rows if r.get("scan") and "passes" in r["scan"]]
+
+
+def _job(job):
+    (cand, cand_hash, opp, opp_hash, seed, side), env, cand_snap, opp_snap = job
+    import arena
+    import league_scan
+    ident = dict(cand=cand, cand_hash=cand_hash, opponent=opp, opp_hash=opp_hash, seed=seed, side=side, env_hash=env)
+    os.makedirs(TMP, exist_ok=True)
+    acmi = os.path.join(TMP, f"{os.getpid()}_{int(time.time() * 1e6)}.acmi")
+    devnull = os.open(os.devnull, os.O_WRONLY)
+    saved = os.dup(1)
+    os.dup2(devnull, 1)
+    try:
+        import aircombat.engine.match as engine_match
+        from aircombat.engine.factory import load_policy, make_pilot
+        from aircombat.engine.scenarios import initial_conditions
+        # Match.run() renders a debrief PNG after every game; that matplotlib pass cost ~10x the simulation itself
+        # and littered the temp folder. The metrics come from the ACMI, so skip it.
+        engine_match.auto_debrief = lambda *args, **kwargs: None
+        ic = initial_conditions("neutral_duel", seed=seed)
+        blue, red = (cand_snap, opp_snap) if side == "blue" else (opp_snap, cand_snap)
+
+        def mk(color, path, s):
+            policy, doctrine = load_policy(path)
+            return make_pilot(color, s, policy, doctrine)
+
+        t0 = time.time()
+        with contextlib.redirect_stdout(io.StringIO()):
+            # log_hz only sets the ACMI frame rate: 20 Hz gave the identical result and pass metrics as the
+            # default 120 Hz (checked 2026-09-29) at a sixth of the file size.
+            res = engine_match.Match(mk("Blue", blue, ic["blue"]), mk("Red", red, ic["red"]), duration_s=300.0,
+                                     acmi_path=acmi, progress=False, wall_limit_s=1.0e6, log_hz=20.0).run()
+        wall = time.time() - t0
+        tag, pts, hp_me, hp_opp = arena.score(res.condition, res.winner, res.hp_blue, res.hp_red, side)
+        sc = league_scan.scan(acmi, me_color="Blue" if side == "blue" else "Red")
+        sc["tag"] = tag
+        sc["passes"] = sc["passes"][:8]
+    except Exception as exc:
+        # Not scored: the failure may belong to the opponent, the engine, the file system or the scanner.
+        return dict(ident, failed=True, error=f"{type(exc).__name__}: {exc}")
+    finally:
+        os.dup2(saved, 1)
+        os.close(saved)
+        os.close(devnull)
+        try:
+            os.remove(acmi)
+        except OSError:
+            pass
+    return dict(ident, tag=tag, points=pts, hp_me=hp_me, hp_opp=hp_opp, condition=res.condition,
+                time_s=res.time_s, wall=wall, kill=(res.condition == "health_zero" and res.winner == side),
+                scan_version=league_scan.SCAN_VERSION, scan=sc)
+
+
+def load_rows(path, repair=False):
+    """Parse a results JSONL. An incomplete LAST record (a run killed mid-append) is dropped with a warning; a bad
+    record anywhere else raises. repair=True (run mode, before appending) also cuts the incomplete record from the
+    file and makes sure the file ends with a newline, so the next append starts on its own line."""
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    body = [line for line in text.split("\n") if line.strip()]
+    rows, truncated = [], False
+    for i, line in enumerate(body):
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            if i != len(body) - 1:
+                raise
+            truncated = True
+            print(f"(incomplete trailing record in {path} dropped; that game will be rerun)")
+    if repair and (truncated or (text and not text.endswith("\n"))):
+        keep = body[:-1] if truncated else body
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write("".join(x + "\n" for x in keep))
+        os.replace(tmp, path)
+    return rows
+
+
+def key(r):
+    return (r["cand"], r.get("cand_hash"), r["opponent"], r.get("opp_hash"), int(r["seed"]), r["side"])
+
+
+def plan(cands, opps, seeds, hashes, both=False):
+    """League schedule: every seed once with sides alternating by seed index (or both sides with both=True).
+    `hashes` maps path -> content hash."""
+    out = []
+    for c in cands:
+        for o in opps:
+            for i, s in enumerate(seeds):
+                sides = ("blue", "red") if both else (("blue",) if i % 2 == 0 else ("red",))
+                out += [(c, hashes[c], o, hashes[o], s, sd) for sd in sides]
+    return out
+
+
+def fresh_rows(rows, hashes, env):
+    """-> (rows whose YAML hashes and run fingerprint match the current state, n_stale, legacy rows)."""
+    fresh, stale, legacy = [], 0, []
+    for r in rows:
+        if "cand_hash" not in r:
+            legacy.append(r)
+        elif (r["cand_hash"] == hashes[r["cand"]] and r["opp_hash"] == hashes[r["opponent"]]
+              and r.get("env_hash") == env):
+            fresh.append(r)
+        else:
+            stale += 1
+    return fresh, stale, legacy
+
+
+def short(p):
+    return os.path.splitext(os.path.basename(p))[0]
+
+
+def paired(R, B):
+    """Paired comparison on the games both candidates played: (n, dHP per game, wins gained, wins lost)."""
+    common = [q for q in R if q in B]
+    if not common:
+        return 0, 0.0, 0, 0
+    dh = sum((R[q]["hp_me"] - R[q]["hp_opp"]) - (B[q]["hp_me"] - B[q]["hp_opp"]) for q in common)
+    gained = sum(B[q]["tag"] != "W" and R[q]["tag"] == "W" for q in common)
+    lost = sum(B[q]["tag"] == "W" and R[q]["tag"] != "W" for q in common)
+    return len(common), dh / len(common), gained, lost
+
+
+def report(rows, base=None, cands=None, groups=None, per_opp=False):
+    import league_scan
+    groups = groups or {}
+    by = collections.OrderedDict()
+    for r in rows:
+        by.setdefault(r["cand"], {})[(r["opponent"], int(r["seed"]), r["side"])] = r
+    names = cands or list(by)
+    base = base or (names[0] if names else None)
+    B = by.get(base, {})
+    for c in names:
+        R = by.get(c, {})
+        if not R:
+            continue
+        vals = list(R.values())
+        cnt = collections.Counter(r["tag"] for r in vals)
+        pts = sum(r["points"] for r in vals)
+        hp = sum(r["hp_me"] - r["hp_opp"] for r in vals) / len(vals)
+        k = sum(bool(r.get("kill")) for r in vals)
+        viol = sum(r["condition"] in ("hard_deck", "stall", "disqualified") and r["tag"] != "W" for r in vals)
+        legacy = sum("cand_hash" not in r for r in vals)
+        cmp_ = ""
+        if c != base:
+            n, dh, gained, lost = paired(R, B)
+            if n:
+                cmp_ = f"  vs base: dHP/game {dh:+.2f}  wins gained {gained}  wins lost {lost}  on {n}"
+        print(f"{short(c)[:30]:30s} {pts:5d} pts  {cnt['W']}-{cnt['D']}-{cnt['L']}"
+              f"{'-' + str(cnt['X']) + 'X' if cnt['X'] else ''}  HP {hp:+6.2f}  K {k}  viol {viol}{cmp_}"
+              + (f"  [{legacy} LEGACY rows]" if legacy else ""))
+        per = collections.OrderedDict()
+        for (o, s, sd), r in sorted(R.items(), key=lambda kv: (groups.get(kv[0][0]) or "~", kv[0])):
+            per.setdefault(groups.get(o) or "-", []).append(r)
+        for g, rs in per.items():
+            w = sum(r["tag"] == "W" for r in rs)
+            sm = league_scan.summarize(scans(rs))
+            ghp = sum(r["hp_me"] - r["hp_opp"] for r in rs) / len(rs)
+            print(f"  [{g:10s}] {w:3d}-{len(rs) - w:<3d} HP {ghp:+6.1f} | entry {sm['entry_me']:5.1f}/{sm['entry_opp']:5.1f}"
+                  f" ({sm['entry_diff']:+5.1f})  min {sm['min_me']:5.1f}/{sm['min_opp']:5.1f}  won {100 * sm['won']:3.0f}%"
+                  f"  p1 {sm['p1_diff']:+5.1f} p2 {sm['p2_diff']:+5.1f}  defK {sm['def_kill']}")
+        print(league_scan.fmt_summary(league_scan.summarize(scans(vals)), prefix="  all: "))
+        if per_opp:
+            by_o = collections.OrderedDict()
+            for (o, s, sd), r in sorted(R.items(), key=lambda kv: (groups.get(kv[0][0]) or "~", kv[0])):
+                by_o.setdefault(o, []).append(r)
+            for o, rs in by_o.items():
+                w = sum(r["tag"] == "W" for r in rs)
+                sm = league_scan.summarize(scans(rs))
+                print(f"    {short(o)[:24]:24s} {w:3d}-{len(rs) - w:<3d} HP {sum(r['hp_me'] - r['hp_opp'] for r in rs) / len(rs):+6.1f}"
+                      f"  entry {sm['entry_diff']:+5.1f}  won {100 * sm['won']:3.0f}%")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--opps", default=None)
+    ap.add_argument("--seeds", default=None, help="seed file")
+    ap.add_argument("--both", action="store_true", help="play both sides of every seed (default: alternate)")
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--report", action="store_true")
+    ap.add_argument("--include-legacy", action="store_true",
+                    help="report: also show rows written before provenance existed (flagged LEGACY)")
+    ap.add_argument("--base", default=None)
+    ap.add_argument("--per-opp", action="store_true", help="also print one line per opponent")
+    ap.add_argument("cands", nargs="*")
+    a = ap.parse_args()
+    files = Files()
+    hashes = HashView(files)
+    env = env_fingerprint()
+    groups = {p: g for p, g in read_list(a.opps)} if a.opps else {}
+    rows, stale, legacy = fresh_rows(load_rows(a.out, repair=not a.report), hashes, env)
+    if stale or legacy:
+        print(f"(ignoring {stale} stale rows - YAML, engine, config or scanner changed since - and "
+              f"{len(legacy)} legacy rows without provenance" + (", shown as LEGACY)" if a.include_legacy and a.report
+                                                                  else ")"))
+    if a.report:
+        if a.include_legacy:
+            rows = legacy + rows    # fresh rows override legacy rows of the same game
+        # --opps / --seeds restrict the report to that subset (paired comparisons on a screening set)
+        if a.opps:
+            rows = [r for r in rows if r["opponent"] in groups]
+        if a.seeds:
+            keep = {int(s) for s, _ in read_list(a.seeds)}
+            rows = [r for r in rows if int(r["seed"]) in keep]
+        report(rows, a.base, a.cands or None, groups, a.per_opp)
+        return 0
+    opps = [p for p, _ in read_list(a.opps)]
+    seeds = [int(s) for s, _ in read_list(a.seeds)]
+    planned = plan(a.cands, opps, seeds, hashes, a.both)
+    done = {key(r) for r in rows}
+    jobs = [j for j in planned if j not in done]
+    print(f"{len(jobs)} games to run ({len(planned) - len(jobs)} of {len(planned)} already in {a.out})", flush=True)
+    t0 = time.time()
+    failed = 0
+    with ProcessPoolExecutor(max_workers=a.workers) as ex, open(a.out, "a", encoding="utf-8") as f, \
+            open(a.out + ".errors.jsonl", "a", encoding="utf-8") as ferr:
+        futs = [ex.submit(_job, (j, env, files[j[0]][1], files[j[2]][1])) for j in jobs]
+        for n, fu in enumerate(as_completed(futs), 1):
+            r = fu.result()
+            if r.get("failed"):
+                failed += 1
+                ferr.write(json.dumps(r) + "\n")
+                ferr.flush()
+                print(f"  FAILED (not scored, will retry): {short(r['cand'])} vs {short(r['opponent'])} "
+                      f"s{r['seed']} {r['side']}: {r['error']}", flush=True)
+                continue
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+            rows.append(r)
+            if n % 25 == 0:
+                print(f"  {n}/{len(jobs)}  {time.time() - t0:.0f}s", flush=True)
+    active = set(planned)
+    report([r for r in rows if key(r) in active], a.base, a.cands, groups, a.per_opp)
+    if failed:
+        print(f"{failed} games FAILED and were not scored - see {a.out}.errors.jsonl; rerun to retry")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

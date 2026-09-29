@@ -1,0 +1,3 @@
+lab/archetypes/a1_noseon_b.yaml      # TOP
+lab/archetypes/a4_press_a.yaml       # TOP
+lab/archetypes/a4_press_b.yaml       # TOP
