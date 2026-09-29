@@ -1,0 +1,12 @@
+lab/archetypes/a1_noseon_b.yaml      # TOP
+lab/archetypes/a4_press_a.yaml       # TOP
+lab/archetypes/a4_press_b.yaml       # TOP
+lab/archetypes/a1_noseon_e.yaml      # MID
+lab/archetypes/a2_leadturn_a.yaml    # MID
+lab/archetypes/a2_leadturn_b.yaml    # MID
+lab/archetypes/a2_leadturn_c.yaml    # MID
+lab/archetypes/a4_press_c.yaml       # MID
+lab/archetypes/a4_press_d.yaml       # MID
+my_agents/apex_v321_baseline_blackmamba.yaml  # LIN
+my_agents/SUBMIT_apex.yaml           # LIN
+my_agents/SUBMIT_apex_v12.yaml       # LIN

@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=../docs/agent.schema.json
+# ApexV15 - league (neutral_duel) agent built on a "press core" instead of ApexV14's 40-branch tree.
+#
+# WHY: qualifier round 1 (ApexV14, rank 11 of 60, 182-0-54). The league is a race of head-on gun passes (every damage
+# burst starts at ~2,990 ft; the ATA each jet brings to 3,000 ft decides the pass). ApexV14 reached the gun window
+# 3.5-6 deg worse than the top 4: aim offsets (+150 ft, doctrine +750 ft on nodes without aim_above_ft), lead points and
+# low g_burst in the turn-in, and extra branches (break_jink, pd_break6b, doorstep_pull, ho_stable) firing at the
+# window. Lab evidence: lab/league.py + lab/league_scan.py against hand-built generic archetypes (lab/archetypes, not
+# fitted to any replay - rulebook 11); the TOP archetypes reproduce ApexV14's real top-4 losses (+4.6..+7.2 deg at the
+# window, losses at 32-45 s vs real 33-45 s).
+#
+# TREE (priority order):
+#   deck_guard        low_altitude 3,500 ft with 2.5 s lookahead (sink-rate scaled), 3 s commit -> climb
+#   stall_guard       below 190 KCAS -> unload and lag
+#   ot_gun_track      overtime only (live single games): 6,000 ft / 45 deg WEZ, pure pursuit at full burst
+#   gun_track         inside 3,000 ft and 30 deg: pure pursuit, g_burst 1.0, g_full 20, aim 0, track window 3,000/30
+#   approach_lead5    head-on (HCA > 120), 3,000-5,000 ft, closing: 0.5 s lead at full burst - the nose anticipates the
+#                     line-of-sight rotation in the last 1.5 s before the window (wins the knife-edge mirror trades)
+#   overshoot_control slide-deck OverShootCheck: behind the foe + closing fast inside 2,000 ft -> lag pursuit in
+#                     mode control_zone (power-modulated closure = speed matched to the foe)
+#   one_circle_slow   slide-deck 1C speed control: one-circle fight above 230 KCAS -> nose-high (+700 ft) at full burst,
+#                     trading airspeed for a smaller horizontal turn radius
+#   press_always      everything else: pure pursuit, full burst, aim 0
+# Rejected in the lab (details in memory/plan): dry-pass breakers, lead / yo-yo / dive-cut re-points (dive-cut is
+# fatal against pure-pursuit foes), energy-saving turn-ins, stable-mode approaches mixed with lead, tight track window.
+#
+# LAB (lab/league.py, one game per seed, sides alternating as in the league):
+#   DEV screening seeds (20) x 22 opponents = 440 games: 425-0-15, no no_contact, HP +71.0, 425 kills
+#     TOP 60-0, MID 120-0, LOW 198-2, LIN 47-13 (BlackMamba baseline 9-11 is the remaining weak matchup)
+#     ApexV14 on the same TOP+MID games: 84-96.
+#   HOLDOUT seeds (40, never used for tuning) x 22 opponents = 880 games: 854-1-25, no no_contact, no rule
+#     violations, HP +68.8, 853 kills; TOP 119-0-1, MID 240-0, LOW 393-7, LIN 102-18 (V1 40-0, V12 38-2,
+#     BlackMamba baseline 24-16)
+# TRAINING CENTRE: not a gate for this agent (user decision 2026-09-29).
+#   Lab battery_v340d: 93/120 (31-0-9, HP +47.1; ApexV14 117/120).
+agent_name: ApexV15
+selector:
+- commit:
+    name: deck_guard
+    duration_s: 3.0
+    cooldown_s: 0.0
+    child:
+      sequence:
+      - condition:
+          name: low_altitude
+          floor_ft: 3500
+          lookahead_s: 2.5
+      - action:
+          pursuit: pure
+          g_burst: 0.8
+          aim_above_ft: 4000
+          name: recover_hard_deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 190
+  - action:
+      pursuit: lag
+      lag_dist_ft: 1500
+      aim_above_ft: -1500
+      g_burst: 0.0
+      g_full_ata_deg: 90
+      name: stall_guard
+- sequence:
+  - condition: in_overtime
+  - condition:
+      name: in_gun_envelope
+      range_ft: 6000
+      ata_deg: 45
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      name: ot_gun_track
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 120
+  - condition:
+      name: merged
+      range_ft: 5000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - condition:
+      name: closing
+      min_fps: 600
+  - action:
+      pursuit: lead
+      lead_time_s: 0.5
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      name: approach_lead5
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 60
+  - condition:
+      name: overshoot_risk
+      closure_fps: 150
+      range_ft: 2000
+  - action:
+      pursuit: lag
+      mode: control_zone
+      cz_range_ft: 2000
+      lag_dist_ft: 1500
+      aim_above_ft: 0
+      name: overshoot_control
+- sequence:
+  - condition: one_circle
+  - condition:
+      name: merged
+      range_ft: 6000
+  - inverter:
+      condition:
+        name: below_fighting_speed
+        kcas: 230
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 700
+      name: one_circle_slow
+- action:
+    pursuit: pure
+    g_burst: 1.0
+    g_full_ata_deg: 20
+    aim_above_ft: 0
+    name: press_always
