@@ -5,6 +5,8 @@ every game scored pass by pass with lab/league_scan.py.
   python lab/league.py --out lab/results/league_dev_v14.jsonl --opps lab/archetypes/ladder.txt \
       --seeds lab/seeds/league_dev.txt --workers 6 my_agents/SUBMIT_apex_v14.yaml [CAND2.yaml ...]
   python lab/league.py --out RUN.jsonl --report [--base CAND.yaml] [--opps FILE] [--seeds FILE] [CANDS ...]
+  python lab/league.py --out lab/results/perch.jsonl --scenario perch_offense --scenario perch_defense --both ...
+      (offense / defense: the candidate attacks or defends by side; the report splits results by role)
 
 Opponent file: one YAML path per line, optional '# GROUP' label (report aggregates per group).
 Seed file: one integer per line ('#' comments).
@@ -111,11 +113,23 @@ def scans(rows):
     return [r["scan"] for r in rows if r.get("scan") and "passes" in r["scan"]]
 
 
+def role(scenario, side):
+    """The candidate's role: 'duel' (neutral_duel and other symmetric starts), 'off' / 'def' in the perch scenarios
+    (perch_offense puts BLUE 6,000 ft behind red at +100 kt, perch_defense puts RED there)."""
+    if scenario == "perch_offense":
+        return "off" if side == "blue" else "def"
+    if scenario == "perch_defense":
+        return "def" if side == "blue" else "off"
+    return "duel" if scenario == "neutral_duel" else scenario
+
+
 def _job(job):
-    (cand, cand_hash, opp, opp_hash, seed, side), env, cand_snap, opp_snap = job
+    (cand, cand_hash, opp, opp_hash, seed, side, scenario), env, cand_snap, opp_snap = job
     import arena
     import league_scan
     ident = dict(cand=cand, cand_hash=cand_hash, opponent=opp, opp_hash=opp_hash, seed=seed, side=side, env_hash=env)
+    if scenario != "neutral_duel":
+        ident["scenario"] = scenario   # rows without the field are neutral_duel (all rows before 2026-09-30)
     os.makedirs(TMP, exist_ok=True)
     acmi = os.path.join(TMP, f"{os.getpid()}_{int(time.time() * 1e6)}.acmi")
     devnull = os.open(os.devnull, os.O_WRONLY)
@@ -128,7 +142,7 @@ def _job(job):
         # Match.run() renders a debrief PNG after every game; that matplotlib pass cost ~10x the simulation itself
         # and littered the temp folder. The metrics come from the ACMI, so skip it.
         engine_match.auto_debrief = lambda *args, **kwargs: None
-        ic = initial_conditions("neutral_duel", seed=seed)
+        ic = initial_conditions(scenario, seed=seed)
         blue, red = (cand_snap, opp_snap) if side == "blue" else (opp_snap, cand_snap)
 
         def mk(color, path, s):
@@ -189,19 +203,26 @@ def load_rows(path, repair=False):
     return rows
 
 
+def scen(r):
+    return r.get("scenario", "neutral_duel")
+
+
 def key(r):
-    return (r["cand"], r.get("cand_hash"), r["opponent"], r.get("opp_hash"), int(r["seed"]), r["side"])
+    return (r["cand"], r.get("cand_hash"), r["opponent"], r.get("opp_hash"), int(r["seed"]), r["side"], scen(r))
 
 
-def plan(cands, opps, seeds, hashes, both=False):
-    """League schedule: every seed once with sides alternating by seed index (or both sides with both=True).
+def plan(cands, opps, seeds, hashes, both=False, scenarios=("neutral_duel",), side=None, only_role=None):
+    """League schedule: every seed once per scenario with sides alternating by seed index (or both sides with
+    both=True, or always `side`), optionally keeping only the games where the candidate has `only_role`.
     `hashes` maps path -> content hash."""
     out = []
-    for c in cands:
-        for o in opps:
-            for i, s in enumerate(seeds):
-                sides = ("blue", "red") if both else (("blue",) if i % 2 == 0 else ("red",))
-                out += [(c, hashes[c], o, hashes[o], s, sd) for sd in sides]
+    for sc in scenarios:
+        for c in cands:
+            for o in opps:
+                for i, s in enumerate(seeds):
+                    sides = ("blue", "red") if both else (side,) if side else ("blue",) if i % 2 == 0 else ("red",)
+                    out += [(c, hashes[c], o, hashes[o], s, sd, sc) for sd in sides
+                            if only_role is None or role(sc, sd) == only_role]
     return out
 
 
@@ -239,7 +260,7 @@ def report(rows, base=None, cands=None, groups=None, per_opp=False):
     groups = groups or {}
     by = collections.OrderedDict()
     for r in rows:
-        by.setdefault(r["cand"], {})[(r["opponent"], int(r["seed"]), r["side"])] = r
+        by.setdefault(r["cand"], {})[(r["opponent"], int(r["seed"]), r["side"], scen(r))] = r
     names = cands or list(by)
     base = base or (names[0] if names else None)
     B = by.get(base, {})
@@ -263,7 +284,7 @@ def report(rows, base=None, cands=None, groups=None, per_opp=False):
               f"{'-' + str(cnt['X']) + 'X' if cnt['X'] else ''}  HP {hp:+6.2f}  K {k}  viol {viol}{cmp_}"
               + (f"  [{legacy} LEGACY rows]" if legacy else ""))
         per = collections.OrderedDict()
-        for (o, s, sd), r in sorted(R.items(), key=lambda kv: (groups.get(kv[0][0]) or "~", kv[0])):
+        for (o, s, sd, _), r in sorted(R.items(), key=lambda kv: (groups.get(kv[0][0]) or "~", kv[0])):
             per.setdefault(groups.get(o) or "-", []).append(r)
         for g, rs in per.items():
             w = sum(r["tag"] == "W" for r in rs)
@@ -275,7 +296,7 @@ def report(rows, base=None, cands=None, groups=None, per_opp=False):
         print(league_scan.fmt_summary(league_scan.summarize(scans(vals)), prefix="  all: "))
         if per_opp:
             by_o = collections.OrderedDict()
-            for (o, s, sd), r in sorted(R.items(), key=lambda kv: (groups.get(kv[0][0]) or "~", kv[0])):
+            for (o, s, sd, _), r in sorted(R.items(), key=lambda kv: (groups.get(kv[0][0]) or "~", kv[0])):
                 by_o.setdefault(o, []).append(r)
             for o, rs in by_o.items():
                 w = sum(r["tag"] == "W" for r in rs)
@@ -284,12 +305,34 @@ def report(rows, base=None, cands=None, groups=None, per_opp=False):
                       f"  entry {sm['entry_diff']:+5.1f}  won {100 * sm['won']:3.0f}%")
 
 
+def report_roles(rows, base=None, cands=None, groups=None, per_opp=False):
+    """report() once per candidate role (duel / off / def) when the rows mix roles, then all roles together."""
+    roles = collections.OrderedDict()
+    for r in rows:
+        roles.setdefault(role(scen(r), r["side"]), []).append(r)
+    if len(roles) <= 1:
+        report(rows, base, cands, groups, per_opp)
+        return
+    for rl, rs in roles.items():
+        print(f"===== role {rl} ({len(rs)} games) =====")
+        report(rs, base, cands, groups, per_opp)
+    print("===== all roles =====")
+    report(rows, base, cands, groups, False)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--opps", default=None)
     ap.add_argument("--seeds", default=None, help="seed file")
     ap.add_argument("--both", action="store_true", help="play both sides of every seed (default: alternate)")
+    ap.add_argument("--side", choices=("blue", "red"), default=None,
+                    help="always play this side (screening one role, e.g. --scenario perch_defense --side blue)")
+    ap.add_argument("--role", choices=("off", "def", "duel"), default=None,
+                    help="only play the games where the candidate has this role (same schedule, subset)")
+    ap.add_argument("--scenario", action="append", default=None,
+                    help="scenario(s) to play (repeatable; default neutral_duel). Perch scenarios give the candidate "
+                         "the attacker or defender role by side; the report splits results by role")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--include-legacy", action="store_true",
@@ -316,11 +359,13 @@ def main():
         if a.seeds:
             keep = {int(s) for s, _ in read_list(a.seeds)}
             rows = [r for r in rows if int(r["seed"]) in keep]
-        report(rows, a.base, a.cands or None, groups, a.per_opp)
+        if a.scenario:
+            rows = [r for r in rows if scen(r) in a.scenario]
+        report_roles(rows, a.base, a.cands or None, groups, a.per_opp)
         return 0
     opps = [p for p, _ in read_list(a.opps)]
     seeds = [int(s) for s, _ in read_list(a.seeds)]
-    planned = plan(a.cands, opps, seeds, hashes, a.both)
+    planned = plan(a.cands, opps, seeds, hashes, a.both, a.scenario or ("neutral_duel",), a.side, a.role)
     done = {key(r) for r in rows}
     jobs = [j for j in planned if j not in done]
     print(f"{len(jobs)} games to run ({len(planned) - len(jobs)} of {len(planned)} already in {a.out})", flush=True)
@@ -344,7 +389,7 @@ def main():
             if n % 25 == 0:
                 print(f"  {n}/{len(jobs)}  {time.time() - t0:.0f}s", flush=True)
     active = set(planned)
-    report([r for r in rows if key(r) in active], a.base, a.cands, groups, a.per_opp)
+    report_roles([r for r in rows if key(r) in active], a.base, a.cands, groups, a.per_opp)
     if failed:
         print(f"{failed} games FAILED and were not scored - see {a.out}.errors.jsonl; rerun to retry")
         return 1

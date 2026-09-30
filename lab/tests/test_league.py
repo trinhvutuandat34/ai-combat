@@ -108,6 +108,25 @@ class LeagueTests(unittest.TestCase):
         self.assertEqual(len(both), 4)
         self.assertEqual({j[5] for j in both if j[4] == 22}, {"blue", "red"})
 
+    def test_scenarios_plan_separately_and_split_roles(self):
+        hashes = {"c.yaml": "hc", "o.yaml": "ho"}
+        p = league.plan(["c.yaml"], ["o.yaml"], [11], hashes, both=True, scenarios=("perch_offense", "perch_defense"))
+        self.assertEqual(sorted(league.role(j[6], j[5]) for j in p), ["def", "def", "off", "off"])
+        # a row without a scenario field is neutral_duel and does not satisfy a perch job
+        old = dict(cand="c.yaml", cand_hash="hc", opponent="o.yaml", opp_hash="ho", seed=11, side="blue")
+        self.assertIn(league.key(old), set(league.plan(["c.yaml"], ["o.yaml"], [11], hashes)))
+        self.assertNotIn(league.key(old), set(p))
+        self.assertIn(league.key(dict(old, scenario="perch_offense")), set(p))
+        self.assertEqual(league.role("neutral_duel", "red"), "duel")
+        fixed = league.plan(["c.yaml"], ["o.yaml"], [1, 2, 3], hashes, scenarios=("perch_defense",), side="blue")
+        self.assertEqual({league.role(j[6], j[5]) for j in fixed}, {"def"})
+        defs = league.plan(["c.yaml"], ["o.yaml"], [1, 2, 3, 4], hashes, scenarios=("perch_offense", "perch_defense"),
+                           only_role="def")
+        self.assertEqual(len(defs), 4)
+        self.assertEqual({league.role(j[6], j[5]) for j in defs}, {"def"})
+        self.assertTrue(set(defs) <= set(league.plan(["c.yaml"], ["o.yaml"], [1, 2, 3, 4], hashes,
+                                                     scenarios=("perch_offense", "perch_defense"))))
+
     def test_fresh_rows_filters_stale_and_legacy(self):
         hashes = {"c.yaml": "hc", "o.yaml": "ho"}
         good = dict(cand="c.yaml", cand_hash="hc", opponent="o.yaml", opp_hash="ho", seed=1, side="blue", env_hash="E")
