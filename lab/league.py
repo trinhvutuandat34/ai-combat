@@ -369,7 +369,7 @@ def main():
     seeds = [int(s) for s, _ in read_list(a.seeds)]
     scenarios = tuple(dict.fromkeys(a.scenario or ("neutral_duel",)))   # a repeated flag must not double the games
     planned = plan(a.cands, opps, seeds, hashes, a.both, scenarios, a.side, a.role)
-    if a.role and not planned:
+    if a.role is not None and not planned:
         print(f"no game gives the candidate role {a.role!r} in scenarios {scenarios}")
         return 2
     done = {key(r) for r in rows}
