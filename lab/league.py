@@ -114,8 +114,9 @@ def scans(rows):
 
 
 def role(scenario, side):
-    """The candidate's role: 'duel' (neutral_duel and other symmetric starts), 'off' / 'def' in the perch scenarios
-    (perch_offense puts BLUE 6,000 ft behind red at +100 kt, perch_defense puts RED there)."""
+    """The candidate's role: 'duel' in neutral_duel (the only symmetric start, rulebook 3), 'off' / 'def' in the perch
+    scenarios (perch_offense puts BLUE 6,000 ft behind red at +100 kt, perch_defense puts RED there). Any other
+    scenario (headon, neutral: headings jittered per side) is its own role, named after the scenario."""
     if scenario == "perch_offense":
         return "off" if side == "blue" else "def"
     if scenario == "perch_defense":
@@ -328,8 +329,9 @@ def main():
     ap.add_argument("--both", action="store_true", help="play both sides of every seed (default: alternate)")
     ap.add_argument("--side", choices=("blue", "red"), default=None,
                     help="always play this side (screening one role, e.g. --scenario perch_defense --side blue)")
-    ap.add_argument("--role", choices=("off", "def", "duel"), default=None,
-                    help="only play the games where the candidate has this role (same schedule, subset)")
+    ap.add_argument("--role", default=None,
+                    help="only play the games where the candidate has this role (same schedule, subset): off / def "
+                         "(perch), duel (neutral_duel) or the scenario name for headon / neutral")
     ap.add_argument("--scenario", action="append", default=None,
                     help="scenario(s) to play (repeatable; default neutral_duel). Perch scenarios give the candidate "
                          "the attacker or defender role by side; the report splits results by role")
@@ -365,7 +367,11 @@ def main():
         return 0
     opps = [p for p, _ in read_list(a.opps)]
     seeds = [int(s) for s, _ in read_list(a.seeds)]
-    planned = plan(a.cands, opps, seeds, hashes, a.both, a.scenario or ("neutral_duel",), a.side, a.role)
+    scenarios = tuple(dict.fromkeys(a.scenario or ("neutral_duel",)))   # a repeated flag must not double the games
+    planned = plan(a.cands, opps, seeds, hashes, a.both, scenarios, a.side, a.role)
+    if a.role and not planned:
+        print(f"no game gives the candidate role {a.role!r} in scenarios {scenarios}")
+        return 2
     done = {key(r) for r in rows}
     jobs = [j for j in planned if j not in done]
     print(f"{len(jobs)} games to run ({len(planned) - len(jobs)} of {len(planned)} already in {a.out})", flush=True)

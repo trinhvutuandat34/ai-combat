@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=../docs/agent.schema.json
+# ApexV17 - ApexV16 + an energy-preserving defensive break (offense/defense readiness for round 2, 2026-10-01).
+#
+# WHY: round 2 may add offensive/defensive (perch) starts. In perch_defense the attacker sits 6,000 ft behind at
+# +100 kt. With the threat at our 6 o'clock ApexV16's pure pursuit starts pulling (doctrine initial_pull, 7 G) while
+# still rolling in (~48 deg/s), so the nose rises to ~+39 deg: an oblique loop that bleeds 340 -> 224 KCAS and drops
+# the doctrine into energy_backoff (commanded G 8.5 -> 3.4). The jet climbs away its speed instead of turning.
+#
+# CHANGE vs ApexV16 (one branch, above gun_track): while the threat is in our rear quarter (its nose on us, it is
+# more than 120 deg off our nose) turn with LAG pursuit (aim point 3,000 ft behind it) and 500 ft below it. The lag
+# point keeps the lift vector near the horizon, the small low offset stops the climb, so the break keeps speed.
+# Once the threat moves ahead of our 4/8 o'clock line the old tree takes over unchanged.
+#
+# LAB (lab/league.py; 31 opponents incl. the 5 training-centre reds, perch lab = real server on 39/40 cells):
+#   screen seeds (10), paired vs ApexV16:
+#     defense  188-0-122 (V16 176-0-132-2X) +6.4 HP/game, 17 wins gained / 5 lost, no no_contact
+#     offense  310-0-0 +100 HP every game (= V16);  neutral_duel 436-0-4 (identical to V16 on all 440 games)
+#   holdout seeds (never used for tuning), paired vs ApexV16:
+#     offense/defense, 20 seeds x 31 opponents x both roles = 1,240 games:
+#       defense 361-0-248-11X (V16 343-0-262-15X) +5.1 HP/game, 39 wins gained / 21 lost; offense 620-0-0 (= V16)
+#     neutral_duel, 40 seeds x 22 opponents = 880 games: 871-1-8 HP +68.8, identical to ApexV16 game for game
+#   neighbours (plateau): lag 3,000/4,000 ft, 0.8 burst, rear-quarter or wider gate all 181-188 def wins.
+#   rejected: nose-low pure breaks, pushovers, jinks, doctrine knobs, low-altitude sanctuary, context-switched lag.
+agent_name: ApexV17
+selector:
+- commit:
+    name: deck_guard
+    duration_s: 3.0
+    cooldown_s: 0.0
+    child:
+      sequence:
+      - condition:
+          name: low_altitude
+          floor_ft: 3500
+          lookahead_s: 2.5
+      - action:
+          pursuit: pure
+          g_burst: 0.8
+          aim_above_ft: 4000
+          name: recover_hard_deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 190
+  - action:
+      pursuit: lag
+      lag_dist_ft: 1500
+      aim_above_ft: -1500
+      g_burst: 0.0
+      g_full_ata_deg: 90
+      name: stall_guard
+- sequence:
+  - condition: in_overtime
+  - condition:
+      name: in_gun_envelope
+      range_ft: 6000
+      ata_deg: 45
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      name: ot_gun_track
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 120
+  - condition:
+      name: nose_far
+      ata_deg: 120
+  - action:
+      pursuit: lag
+      lag_dist_ft: 3000
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: -500
+      name: def_break_lag
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track
+- sequence:
+  - condition:
+      name: foe_below
+      min_ft: 800
+  - condition:
+      name: is_head_on
+      hca_deg: 120
+  - condition:
+      name: merged
+      range_ft: 5000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - condition:
+      name: closing
+      min_fps: 600
+  - action:
+      pursuit: pure
+      mode: stable
+      g_burst: 1.0
+      aim_above_ft: 0
+      name: headon_stable_low
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 120
+  - condition:
+      name: merged
+      range_ft: 5000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - condition:
+      name: closing
+      min_fps: 600
+  - action:
+      pursuit: lead
+      lead_time_s: 0.5
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      name: approach_lead5
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 60
+  - condition:
+      name: overshoot_risk
+      closure_fps: 150
+      range_ft: 2000
+  - action:
+      pursuit: lag
+      mode: control_zone
+      cz_range_ft: 2000
+      lag_dist_ft: 1500
+      aim_above_ft: 0
+      name: overshoot_control
+- sequence:
+  - condition: one_circle
+  - condition:
+      name: merged
+      range_ft: 6000
+  - inverter:
+      condition:
+        name: below_fighting_speed
+        kcas: 230
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 700
+      name: one_circle_slow
+- sequence:
+  - condition:
+      name: foe_below
+      min_ft: 800
+  - condition:
+      name: merged
+      range_ft: 9000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 5000
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: -2000
+      name: level_descend
+- action:
+    pursuit: pure
+    g_burst: 1.0
+    g_full_ata_deg: 20
+    aim_above_ft: 0
+    name: press_always

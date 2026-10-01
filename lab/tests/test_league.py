@@ -118,6 +118,8 @@ class LeagueTests(unittest.TestCase):
         self.assertNotIn(league.key(old), set(p))
         self.assertIn(league.key(dict(old, scenario="perch_offense")), set(p))
         self.assertEqual(league.role("neutral_duel", "red"), "duel")
+        self.assertEqual(league.role("headon", "blue"), "headon")
+        self.assertEqual(league.plan(["c.yaml"], ["o.yaml"], [1], hashes, scenarios=("neutral",), only_role="duel"), [])
         fixed = league.plan(["c.yaml"], ["o.yaml"], [1, 2, 3], hashes, scenarios=("perch_defense",), side="blue")
         self.assertEqual({league.role(j[6], j[5]) for j in fixed}, {"def"})
         defs = league.plan(["c.yaml"], ["o.yaml"], [1, 2, 3, 4], hashes, scenarios=("perch_offense", "perch_defense"),
