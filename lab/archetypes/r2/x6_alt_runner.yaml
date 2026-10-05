@@ -1,0 +1,8 @@
+# Round-2 probe archetype (v3.8.0 extend/rundown) - GENERIC, hand-built from the 2026-10-03 notice. NOT replay-fitted.
+# Style: deck-safe runner - extend level always (AB), early deck guard
+agent_name: X6AltRunner
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 6000, lookahead_s: 5.0}
+      - action: {pursuit: extend, aim_above_ft: 2000, name: run_climb}
+  - action: {pursuit: extend, aim_alt_ft: 15000, name: run_alt}

@@ -1,0 +1,13 @@
+# R2 defense screen: DEV-zoo rundown adopters + OLD hard/soft attackers
+lab/archetypes/a4_press_a.yaml  # OLD_HARD
+lab/archetypes/a4_press_b.yaml  # OLD_HARD
+my_agents/SUBMIT_apex_v14.yaml  # OLD_HARD
+my_agents/apex_v321_baseline_blackmamba.yaml  # OLD_HARD
+lab/archetypes/a5_dive_b.yaml  # OLD_HARD
+lab/reds/red_prime_like_v6b.yaml  # OLD_HARD
+lab/archetypes/a1_noseon_a.yaml  # OLD_SOFT
+lab/archetypes/a1_noseon_e.yaml  # OLD_SOFT
+lab/archetypes/a2_leadturn_b.yaml  # OLD_SOFT
+lab/archetypes/a3_turnfight_b.yaml  # OLD_SOFT
+examples/red_basic.yaml  # OLD_SOFT
+lab/reds/red_tracker_like.yaml  # OLD_SOFT

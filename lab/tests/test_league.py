@@ -198,6 +198,16 @@ class LeagueTests(unittest.TestCase):
         self.assertEqual(league.env_fingerprint(), league.env_fingerprint())
         self.assertIsNone(league.HashView(league.Files())["lab/archetypes/definitely_missing.yaml"])
 
+    def test_live_game_keys(self):
+        """rulebook 8 live game: wins -> faster won game (timeout win = 300 s) -> summed HP diff."""
+        g = lambda tag, t, me, opp, cond="health_zero": dict(tag=tag, time_s=t, hp_me=me, hp_opp=opp, condition=cond)
+        self.assertEqual(league.live_game(g("W", 20, 100, 0), g("L", 90, 0, 100))[0], 1)     # faster kill
+        self.assertEqual(league.live_game(g("W", 90, 100, 0), g("L", 20, 0, 100))[0], -1)    # slower kill
+        self.assertEqual(league.live_game(g("W", 299, 60, 10, "timeout"), g("L", 250, 0, 100))[0], -1)  # timeout = 300 s
+        self.assertEqual(league.live_game(g("W", 20, 100, 0), g("X", 300, 100, 100, "no_contact"))[:3], (1, 1, 0))
+        self.assertEqual(league.live_game(g("X", 300, 100, 100, "no_contact"), g("X", 300, 100, 100, "no_contact"))[0], 0)
+        self.assertEqual(league.live_game(g("L", 300, 40, 50, "timeout"), g("X", 300, 100, 100, "no_contact"))[0], -1)
+
 
 if __name__ == "__main__":
     unittest.main()

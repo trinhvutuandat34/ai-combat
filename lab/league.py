@@ -125,14 +125,15 @@ def role(scenario, side):
 
 
 def _job(job):
-    (cand, cand_hash, opp, opp_hash, seed, side, scenario), env, cand_snap, opp_snap = job
+    (cand, cand_hash, opp, opp_hash, seed, side, scenario), env, cand_snap, opp_snap, fast = job
     import arena
     import league_scan
     ident = dict(cand=cand, cand_hash=cand_hash, opponent=opp, opp_hash=opp_hash, seed=seed, side=side, env_hash=env)
     if scenario != "neutral_duel":
         ident["scenario"] = scenario   # rows without the field are neutral_duel (all rows before 2026-09-30)
     os.makedirs(TMP, exist_ok=True)
-    acmi = os.path.join(TMP, f"{os.getpid()}_{int(time.time() * 1e6)}.acmi")
+    # fast: no ACMI and no pass scan (~5x quicker; perch games run long). Results are identical, only scan is None.
+    acmi = None if fast else os.path.join(TMP, f"{os.getpid()}_{int(time.time() * 1e6)}.acmi")
     devnull = os.open(os.devnull, os.O_WRONLY)
     saved = os.dup(1)
     os.dup2(devnull, 1)
@@ -158,9 +159,11 @@ def _job(job):
                                      acmi_path=acmi, progress=False, wall_limit_s=1.0e6, log_hz=20.0).run()
         wall = time.time() - t0
         tag, pts, hp_me, hp_opp = arena.score(res.condition, res.winner, res.hp_blue, res.hp_red, side)
-        sc = league_scan.scan(acmi, me_color="Blue" if side == "blue" else "Red")
-        sc["tag"] = tag
-        sc["passes"] = sc["passes"][:8]
+        sc = None
+        if acmi:
+            sc = league_scan.scan(acmi, me_color="Blue" if side == "blue" else "Red")
+            sc["tag"] = tag
+            sc["passes"] = sc["passes"][:8]
     except Exception as exc:
         # Not scored: the failure may belong to the opponent, the engine, the file system or the scanner.
         return dict(ident, failed=True, error=f"{type(exc).__name__}: {exc}")
@@ -168,12 +171,17 @@ def _job(job):
         os.dup2(saved, 1)
         os.close(saved)
         os.close(devnull)
-        try:
-            os.remove(acmi)
-        except OSError:
-            pass
+        if acmi:
+            try:
+                os.remove(acmi)
+            except OSError:
+                pass
+    opp_side = "red" if side == "blue" else "blue"
+    wez, ata = res.wez_time or {}, res.ata_mean or {}
     return dict(ident, tag=tag, points=pts, hp_me=hp_me, hp_opp=hp_opp, condition=res.condition,
                 time_s=res.time_s, wall=wall, kill=(res.condition == "health_zero" and res.winner == side),
+                wez_me=wez.get(side, 0.0), wez_opp=wez.get(opp_side, 0.0),
+                ata_me=ata.get(side, 0.0), ata_opp=ata.get(opp_side, 0.0),
                 scan_version=league_scan.SCAN_VERSION, scan=sc)
 
 
@@ -256,6 +264,56 @@ def paired(R, B):
     return len(common), dh / len(common), gained, lost
 
 
+def live_game(off, de):
+    """Round-2 live game (rulebook 8 「현장 경기」) from the candidate's attacking and defending game on one seed ->
+    (+1 won / -1 lost / 0 undecided, my wins, opp wins). Keys: wins -> faster won game (a timeout win counts 300 s)
+    -> summed HP diff; the aim-time / ATA tiebreak is left undecided (0)."""
+    games = (off, de)
+    mine = [g for g in games if g["tag"] == "W"]
+    theirs = [g for g in games if g["tag"] == "L"]
+    if len(mine) != len(theirs):
+        return (1 if len(mine) > len(theirs) else -1), len(mine), len(theirs)
+    if mine:
+        t = lambda g: 300.0 if g["condition"] == "timeout" else g["time_s"]
+        tm, to = min(t(g) for g in mine), min(t(g) for g in theirs)
+        if abs(tm - to) > 1e-9:
+            return (1 if tm < to else -1), len(mine), len(theirs)
+    hp = sum(g["hp_me"] - g["hp_opp"] for g in games)
+    return (0 if abs(hp) < 1e-9 else 1 if hp > 0 else -1), len(mine), len(theirs)
+
+
+def pair_lines(R, B=None):
+    """Per-seed role pairs (perch_offense, both sides): live-game record, pair points, and paired vs base."""
+    pairs = {}
+    for (o, s, sd, sc), r in R.items():
+        if sc == "perch_offense":
+            pairs.setdefault((o, s), {})[sd] = r
+    pairs = {k: v for k, v in pairs.items() if len(v) == 2}
+    if not pairs:
+        return
+    res = {k: live_game(v["blue"], v["red"]) for k, v in pairs.items()}
+    c = collections.Counter(x[0] for x in res.values())
+    pts = sum(v["blue"]["points"] + v["red"]["points"] for v in pairs.values()) / len(pairs)
+    shape = collections.Counter(f"{x[1]}-{x[2]}" for x in res.values())
+    off_t = [v["blue"]["time_s"] for v in pairs.values() if v["blue"]["tag"] == "W"]
+    def_t = [v["red"]["time_s"] for v in pairs.values() if v["red"]["tag"] == "L"]
+    med = lambda xs: sorted(xs)[len(xs) // 2] if xs else float("nan")
+    line = (f"  pairs {len(pairs)}: live games {c[1]}-{c[0]}-{c[-1]} (W-undecided-L)  pts/pair {pts:.2f}  "
+            f"wins me-opp {dict(sorted(shape.items()))}  median off-kill {med(off_t):.1f}s  median def-death {med(def_t):.1f}s")
+    if B is not None:
+        bp = {}
+        for (o, s, sd, sc), r in B.items():
+            if sc == "perch_offense":
+                bp.setdefault((o, s), {})[sd] = r
+        common = [k for k in pairs if len(bp.get(k, {})) == 2]
+        if common:
+            br = {k: live_game(bp[k]["blue"], bp[k]["red"])[0] for k in common}
+            gained = sum(res[k][0] > br[k] for k in common)
+            lost = sum(res[k][0] < br[k] for k in common)
+            line += f"  | vs base live games better {gained} worse {lost} on {len(common)}"
+    print(line)
+
+
 def report(rows, base=None, cands=None, groups=None, per_opp=False):
     import league_scan
     groups = groups or {}
@@ -294,7 +352,9 @@ def report(rows, base=None, cands=None, groups=None, per_opp=False):
             print(f"  [{g:10s}] {w:3d}-{len(rs) - w:<3d} HP {ghp:+6.1f} | entry {sm['entry_me']:5.1f}/{sm['entry_opp']:5.1f}"
                   f" ({sm['entry_diff']:+5.1f})  min {sm['min_me']:5.1f}/{sm['min_opp']:5.1f}  won {100 * sm['won']:3.0f}%"
                   f"  p1 {sm['p1_diff']:+5.1f} p2 {sm['p2_diff']:+5.1f}  defK {sm['def_kill']}")
-        print(league_scan.fmt_summary(league_scan.summarize(scans(vals)), prefix="  all: "))
+        if scans(vals):
+            print(league_scan.fmt_summary(league_scan.summarize(scans(vals)), prefix="  all: "))
+        pair_lines(R, B if c != base else None)
         if per_opp:
             by_o = collections.OrderedDict()
             for (o, s, sd, _), r in sorted(R.items(), key=lambda kv: (groups.get(kv[0][0]) or "~", kv[0])):
@@ -341,6 +401,7 @@ def main():
                     help="report: also show rows written before provenance existed (flagged LEGACY)")
     ap.add_argument("--base", default=None)
     ap.add_argument("--per-opp", action="store_true", help="also print one line per opponent")
+    ap.add_argument("--fast", action="store_true", help="run without ACMI / pass scan (no pass metrics)")
     ap.add_argument("cands", nargs="*")
     a = ap.parse_args()
     files = Files()
@@ -379,7 +440,7 @@ def main():
     failed = 0
     with ProcessPoolExecutor(max_workers=a.workers) as ex, open(a.out, "a", encoding="utf-8") as f, \
             open(a.out + ".errors.jsonl", "a", encoding="utf-8") as ferr:
-        futs = [ex.submit(_job, (j, env, files[j[0]][1], files[j[2]][1])) for j in jobs]
+        futs = [ex.submit(_job, (j, env, files[j[0]][1], files[j[2]][1], a.fast)) for j in jobs]
         for n, fu in enumerate(as_completed(futs), 1):
             r = fu.result()
             if r.get("failed"):

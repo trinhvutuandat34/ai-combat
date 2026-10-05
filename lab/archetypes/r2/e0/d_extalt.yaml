@@ -1,0 +1,4 @@
+# E0 single-action probe (SDK behaviour check)
+agent_name: d_extalt
+selector:
+  - action: {pursuit: extend, aim_alt_ft: 13000, name: extalt}

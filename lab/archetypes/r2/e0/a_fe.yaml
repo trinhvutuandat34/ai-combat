@@ -1,0 +1,7 @@
+# E0 probe: foe_extending semantics
+agent_name: AFe
+selector:
+  - sequence:
+      - condition: {name: foe_extending, range_ft: 9000}
+      - action: {pursuit: rundown, name: fe_yes}
+  - action: {pursuit: pure, name: fe_no}
