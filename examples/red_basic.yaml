@@ -5,10 +5,9 @@
 # 우선순위: 안전 > 방어 > 사격 > 재조준 > 기본추격.
 #
 # 의도적으로 뺀 것: 요요(수직 기동)·컨트롤존 유지·1/2서클 구분·에너지 회복 분기,
-# 그리고 recover_altitude 의 commit. 마지막 것은 일부러 남겨둔 결함이다 —
-# starter_pack/09 의 실측에서 이 분기가 경기의 14% 를 점유한다(chattering 징후).
+# 그리고 recover_altitude 의 commit. 마지막 것은 일부러 남겨둔 결함이다.
 #
-# 해설·실측·개선 과제는 starter_pack/09_sample_red_opponent.md 참조.
+# 해설·개선 과제는 starter_pack/01_build_a_tree.md §5 참조.
 # 사용: python scripts/run_match.py --blue my_agents/my_agent.yaml --red examples/red_basic.yaml
 agent_name: RedBasic
 selector:

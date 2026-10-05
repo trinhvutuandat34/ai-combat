@@ -214,3 +214,34 @@ export function attrAt(track, key, i) {
   const v = arr[i];
   return v === undefined ? null : v;
 }
+
+/**
+ * 엔진 스로틀 — **화염·엔진음 전용**. 웹이 걸러 준 상대 기체(룰북 §11.2)에는 개도 대신
+ * 점화 여부 `AB=1|0` 만 온다(화염은 밖에서 보이지만 파워 조절은 교리의 판단이다):
+ * 점화 = 1.0(최대 AB), 비점화 = 0.5(MIL — 엔진 THR_MIL). 계기·스틱 패널은 이 함수를
+ * 쓰지 말 것 — 대리값이 실제 개도처럼 읽힌다(그쪽은 Throttle 이 없으면 NO DATA).
+ */
+export function throttleAt(track, i) {
+  const thr = attrAt(track, "Throttle", i);
+  if (thr !== null) return thr;
+  const ab = attrAt(track, "AB", i);
+  return ab === null ? null : (ab ? 1.0 : 0.5);
+}
+
+// 사이드스틱 세로 변위 한계 — 승강타 지령 클립(−1/+0.44 = 9G/−4G, plant.py)과 같다.
+const G_PULL_MAX = 9, G_PUSH_MIN = -4;
+
+/**
+ * 하중배수 G → 사이드스틱 세로 변위(−1=9G 풀당김, 0=1G 중립, +1=−4G 밀기).
+ * 부호는 JSBSim elevator-cmd-norm 규약 그대로(당김이 음수).
+ *
+ * 승강타 지령(*-cmd-norm)을 그대로 쓰면 **정상 선회에서 스틱이 중앙에 붙는다**:
+ * fbw-override 상태의 그 값은 INDI 가 낸 조종면 지령이고, INDI 는 증분 제어라
+ * 각가속도 0 인 정상 선회에서 트림 위치에 머문다(실측 corr(Nz,elev)=+0.16,
+ * 5.3G 순간에 −0.026). 실기 F-16 사이드스틱은 힘 감지형 G 지령기라 "얼마나
+ * 당기고 있나"는 조종면 각도가 아니라 **지령 G** 다 — 그쪽을 스틱으로 그린다.
+ */
+export function stickPitch(g) {
+  if (typeof g !== "number" || !Number.isFinite(g)) return null;
+  return -(g - 1) / (g >= 1 ? G_PULL_MAX - 1 : 1 - G_PUSH_MIN);
+}

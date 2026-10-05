@@ -41,7 +41,7 @@
  * 이것도 파일이 아니다.
  */
 
-import { attrAt } from "./acmi.js";
+import { throttleAt } from "./acmi.js";
 
 const SPEED_OF_SOUND = 340.0;   // m/s
 const REF_DIST = 80.0;          // 이 거리에서 기준 음량 [m]
@@ -359,7 +359,7 @@ export class CombatAudio {
       const vy = (P[j * 3 + 1] - P[i * 3 + 1]) / dt;
       const vz = (P[j * 3 + 2] - P[i * 3 + 2]) / dt;
       const closing = dist > 1 ? -(vx * dx + vy * dy + vz * dz) / dist : 0;
-      const thr = attrAt(track, "Throttle", i) ?? 0;
+      const thr = throttleAt(track, i) ?? 0;   // 걸러 준 상대 기체는 AB 점화 여부 대리값
       // **정지하면 소리도 멈춘다.** 예전에는 엔진을 40% 로 남겨 뒀는데, 화면이 멈춘
       // 채 소리만 계속 나는 것은 재생기의 기대와 어긋난다(스크럽 중에도 마찬가지).
       v.update(thr, dist, closing, playing && s.inWez,

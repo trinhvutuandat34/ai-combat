@@ -20,10 +20,14 @@ import os
 import subprocess
 import sys
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, _ROOT)
 # agents/champion128 등 custom_module 트리를 로스터에 편입할 수 있는 리서치/디버깅 러너 —
 # custom 은 기본 봉인이므로 여기서 명시 허용(명시 =0 은 setdefault 라 우선).
-os.environ.setdefault("AICOMBAT_ALLOW_CUSTOM", "1")
+# 배포 SDK(빌드가 쓰는 metadata.json 이 있음)는 허용하지 않는다 — 서버와 같은 봉인이라야
+# 로컬에서 돈 트리가 제출에서 거부되는 일이 없고, import 때마다 경고가 찍히지 않는다.
+if not os.path.isfile(os.path.join(_ROOT, "metadata.json")):
+    os.environ.setdefault("AICOMBAT_ALLOW_CUSTOM", "1")
 from aircombat.engine.factory import load_policy, make_pilot
 from aircombat.engine.opponents.scripted import ScriptedOpponent
 from aircombat.engine.match import Match, OVERTIME_S
@@ -218,9 +222,12 @@ def main() -> int:
     print(f"  condition : {res.condition}")
     print(f"  time      : {res.time_s:.1f}s")
     print(f"  HP        : blue={res.hp_blue:.1f}  red={res.hp_red:.1f}")
-    if res.overtime:
+    if res.overtime or res.tiebreak:
         wez, ata = res.wez_time or {}, res.ata_mean or {}
-        print(f"  overtime  : 진입 (연장 {OVERTIME_S:.0f}s)")
+        if res.overtime:
+            print(f"  overtime  : 진입 (연장 {OVERTIME_S:.0f}s)")
+        if res.tiebreak:
+            print("  tiebreak  : HP 동률 -> 아래 1·2 로 판정 (둘 다 같으면 3 상위 시드)")
         print(f"  조준시간  : blue={wez.get('blue', 0.0):.1f}s  red={wez.get('red', 0.0):.1f}s"
               "   <- 타이브레이크 1")
         print(f"  평균 ATA  : blue={ata.get('blue', 0.0):.1f}deg  red={ata.get('red', 0.0):.1f}deg"

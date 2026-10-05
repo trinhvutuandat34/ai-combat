@@ -8,7 +8,7 @@
 
 | 조건 | 파라미터(기본값) | 의미 |
 |---|---|---|
-| `foe_threat` | `aspect_deg=120` | 적이 내 정면(헤드온)에서 조준 중 — 방어 국면. (aspect≈180 = 적 12시에 나) |
+| `foe_threat` | `aspect_deg=120` | 적 기수가 나를 향함 — 내가 적 전방에 있다(aspect≈180 = 적 12시에 나). 적이 내 뒤인 수세(HCA 작음)와 마주 보고 접근하는 헤드온(HCA 큼) 모두 참이다 — 수세만 잡으려면 is_head_on 을 먼저 분리하거나 inverter 로 거른다. |
 | `overshoot_risk` | `closure_fps=150, range_ft=2000` | 빠른 접근 + 근거리 → 추월 위험. lag/요요로 물러서야 함(4.4.7.2). |
 | `foe_extending` | `closure_fps=0, range_ft=6000` | 적이 멀어지며 거리 벌림 → max-G 리드 추격(4.4.8.2.1). |
 | `in_gun_envelope` | `range_ft=3000, ata_deg=30` | 건 사거리 + 조준각 근접 → pure/추적. |
@@ -30,8 +30,8 @@
 | `foe_path_threat` | `vel_aa_deg=120` | 적 속도벡터(비행경로)가 나를 향함 — foe_threat 의 속도벡터판. 기수 조준(aspect)보다 실제 접근 경로 기반의 위협 판정. |
 | `is_head_on` | `hca_deg=150` | HABFM — 종축이 대향(HCA 고, BEM Angle-Off): 머지/헤드온 국면(4.4.4). 안정 노즈온 추적 대상. |
 | `is_offensive` | `aspect_deg=60` | OBFM — 내가 적 후미(aspect 낮음): 공세 국면(4.4.6). control zone 유지 대상. |
-| `is_defensive` | `aspect_deg=120` | DBFM — 적이 내 후미(aspect 높음): 방어 국면(4.4.9). 브레이크/역전 대상. |
-| `in_overtime` | `—` | 오버타임 구간 — 정규 300초에 승자가 안 나온 현장 단판의 연장 120초. OT 에서는 Gun WEZ 가 완화된다(사거리 6,000 ft, 원뿔 45°). 이 조건으로 분기해 OT 전용 사격·추격 임계를 쓰라 — 예: {condition: in_overtime} + {condition: {name: in_gun_envelope, range_ft: 6000, ata_deg: 45}} 적용 범위는 현장 단판뿐이다(훈련센터·예선 풀리그는 항상 False). |
+| `is_defensive` | `aspect_deg=120` | DBFM — aspect 높음(내가 적 기수 전방): 방어 국면(4.4.9). 브레이크/역전 대상. foe_threat 와 같은 판정이라 헤드온(HCA 큼)에서도 참이다 — 적이 내 후미인 수세만 잡으려면 is_head_on 을 먼저 분리하거나 inverter 로 거른다. |
+| `in_overtime` | `—` | 오버타임 구간 — 2026-10 오버타임 폐지로 대회 경기에서는 항상 False. 기존 제출물이 검증에서 떨어지지 않게 조건 이름만 남겼다(삭제하면 이 조건을 쓴 트리가 미지 어휘로 실격된다). 엔진의 OT 경로(`Match(overtime_s=…)`, run_match --overtime)는 연구용으로 남아 있고, 그때만 참이 된다. |
 | `foe_climbing` | `min_fps=50` | 적이 상승 중 — 수직 전개 진입(요요·상승 분리) 판정. 임계는 상승률 [fps]. |
 | `foe_diving` | `min_fps=50` | 적이 강하 중 — 하드덱으로 몰거나 재강하 정점을 잡을 국면 판정. 임계는 강하율 [fps]. |
 | `foe_banked` | `min_deg=45` | 적이 뱅크 중 = 선회 중 — 선회 진입 시점 판정(뱅크가 선회율보다 먼저 선다). 부호 없는 판정이다. 좌·우 구분이 필요하면 one_circle/two_circle 을 쓸 것. |
@@ -84,9 +84,9 @@ sequence:
 
 | 키 | 값 | 의미 |
 |---|---|---|
-| pursuit | lag / lead / pure | 추격 기하 — lead(앞 조준)/pure(현 위치)/lag(뒤) |
+| pursuit | extend / lag / lead / pure / rundown | 추격 기하 — lead(앞 조준)/pure(현 위치)/lag(뒤). **extend**(이탈) = 적 반대 방향으로 최대 추력, **rundown**(런다운) = lead 조준에 최대 추력. 둘 다 교리 파워 스케줄(전투속도 상한 감속)을 쓰지 않는다 — 아래 「이탈과 런다운」 |
 | mode | control_zone / stable | L2 가이드 국면 모드 — stable(헤드온 안정 노즈온 추적)/control_zone(존 유지·오버슈트 억제). 미지정=기본 조절 |
-| name | 문자열 | Tacview `ActiveNode` 에 찍히는 전술명 |
+| name | 문자열 | 리플레이 `L1` 의 `node=` 로 찍히는 전술명 |
 | g_burst | 0 ~ 1 (기본 0) | **지속↔순간 봉투 보간.** 0=지속 봉투(Ps≥0 유지, 에너지 보존), 1=순간 봉투 전량(에너지 소모). 1 이어도 아래 ATA 조절은 통과한다 |
 | g_full_ata_deg | 20 ~ 90 (기본 = 교리 `ata_target_hi`) | 명목 G 에 **포화하는 각도**. 지령 G 는 기수→**조준점** 각도에 비례한다(적까지의 ATA 가 아니다 — `aim_above_ft` 를 주면 그만큼 오차가 커져 더 세게 당긴다). 작을수록 공격적, 클수록 완만 |
 | track_rng_ft / track_ata_deg | 1000 ~ 3000 / 10 ~ 30 (기본 2500 / 30) | 건 추적 하한 G 창. 이 창 안에서는 표적 LOS 회전율을 따라잡는 G 를 **순간 봉투까지** 쓴다 — `g_burst` 가 낮아도 사격 국면만 크게 당길 수 있다 |
@@ -110,6 +110,15 @@ sequence:
 > `g_full_ata_deg` 는 기수를 표적으로 얹는 속도를 높인다(대가는 에너지).
 > 어느 국면에 무엇을 쓸지는 참가자의 설계 영역이다 —
 > 리플레이에서 `range_ft` 뿐 아니라 `ata_deg` 를 함께 보면 판단에 도움이 된다.
+
+> **이탈과 런다운 (2026-10 추가)** — `extend` 는 적 반대 방향(수평)으로 기수를 돌려 최대
+> 추력으로 벌어진다. 수직 원점은 **내 고도**라 `aim_above_ft` 를 음수로 주면 강하하며
+> 가속하고, `aim_alt_ft` 로 절대 고도를 정할 수도 있다. `rundown` 은 `lead` 와 같은 조준·G
+> 조절에 추력만 최대로 고정한다. 둘 다 교리 파워 스케줄(전투속도 상한을 넘으면 감속)을 쓰지
+> 않는다 — 그래서 짝이다. 이탈하는 적은 런다운이 있어야 따라잡고, 런다운으로 붙는 적에게서는
+> 이탈이 있어야 벗어난다. 최대 추력은 연료를 빨리 쓴다(300초 내내 쓰면 내부 연료의 약 90%).
+> 판정은 룰북 §5 그대로다: 300초 동안 양측 무피해면 쌍방 패, 피해가 있으면 HP 선두 승.
+> **이탈만으로는 이기지 못한다** — 재진입·역습을 위한 시간과 공간을 버는 수단이다.
 
 ### 최상위 필드 (선택)
 
@@ -240,7 +249,7 @@ selector:
 | `enm_vs_fps` | 적 수직속도 [ft/s] (+상승/−강하) — 조건 foe_climbing / foe_diving |
 | `vel_ata_deg` | 내 속도벡터→적 각도. 0°=비행경로가 적을 향함 (기수 기준은 ata_deg) |
 | `vel_aa_deg` | 적 속도벡터→나 각도. 180°=적 비행경로가 나를 향함 (기수 기준은 aspect_deg) |
-| `overtime` | 오버타임 구간인가 (조건 in_overtime). 경과 시간은 관측되지 않으므로 OT 인지 경로는 이것뿐이다 — 현장 단판 외에는 항상 False |
+| `overtime` | 오버타임 구간인가 (조건 in_overtime). 2026-10 오버타임 폐지로 **항상 False** — 기존 제출물이 검증에서 떨어지지 않도록 조건 이름만 남겨 두었다 |
 | `t_s` | 트리 자체 시계 [s] (Commit/Cooldown 용) |
 | `dt_s` | 트리 tick 간격 [s] (20Hz) |
 

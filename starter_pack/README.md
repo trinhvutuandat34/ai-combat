@@ -1,72 +1,50 @@
-# 스타터 팩 — AI Pilot 경진대회 신입 참가자용
+# 스타터 팩 — 처음 트리를 짜는 팀을 위한 안내
 
-> BT(행동트리) 문법도, BFM(공중전) 용어도 처음인 신입 팀원을 기준으로 쓴
-> 문서 묶음이다. 다 읽고 나면 SDK 원본 문서(`../docs/`)를 바로 읽을 수 있는
-> 정도를 목표로 한다.
->
-> **규칙의 단일 진실은 항상 [`../docs/RULEBOOK.md`](../docs/RULEBOOK.md)다.**
-> 여기 요약과 룰북이 어긋나면 룰북이 맞다(대회 공지로 개정될 수 있다).
+행동트리(BT)도 공중전(BFM)도 처음인 팀이 **첫 트리 → 리플레이로 고치기**까지 가는 길을 안내한다.
+규칙·어휘·리플레이 필드는 여기 옮겨 적지 않는다 — 아래 원본이 단일 진실이고, 이 팩은 그것을 읽는
+순서와 판단하는 방법만 담는다.
 
-## 이 폴더가 일반 SDK 문서와 다른 점
-
-`../docs/` 는 주최측 원본 자료다 — 룰북(규칙의 단일 진실), REFERENCE(엔진 코드에서
-자동 생성되는 어휘 표), MEASURED_BEHAVIOR(실측 물리 반응 표). 정확하지만 **이미
-아는 사람을 위한 순서**로 쓰여 있다.
-
-**이 폴더(`starter_pack/`)는 그걸 신입이 읽을 수 있는 순서·설명으로 풀어쓴 것 +
-실제로 트리를 만들고 배터리를 돌려보며 얻은 실전 경험**이다. 후자는 원본 어디에도
-없다 — 특히 [`06_lessons_from_the_trenches.md`](06_lessons_from_the_trenches.md)를
-꼭 읽을 것.
-
-> 이 팩은 한 참가팀이 직접 겪은 것을 정리해 기여한 자료를 주최측이 검수·보강해
-> 배포하는 것이다. 규칙 요약은 룰북과 대조했고, 실전 로그는 그 팀의 실제 기록이다.
+| 무엇 | 단일 진실 |
+| --- | --- |
+| 규칙(판정·순위·제출) | [`../docs/RULEBOOK.md`](../docs/RULEBOOK.md) |
+| 조건·액션·교리 어휘(기본값·허용 범위) | [`../docs/REFERENCE.md`](../docs/REFERENCE.md) — 엔진 코드에서 자동 생성 |
+| 리플레이 필드·단위 | [`../docs/ACMI_MESSAGES.md`](../docs/ACMI_MESSAGES.md) |
+| 설치·첫 매치 명령 | SDK 루트 [`../README.md`](../README.md) 「설치 → 첫 매치」 |
+| 참가 절차·최소 제출 간격 | 사이트 [참가 방법](https://ai-pilot.boramae.club/participate) |
 
 ## 읽는 순서
 
-| # | 문서 | 언제 읽나 |
-|---|---|---|
-| 1 | [01_setup_and_enrollment.md](01_setup_and_enrollment.md) | 참가 자격 확인 → SDK 설치 → 첫 매치 실행까지 |
-| 2 | [02_rulebook_essentials.md](02_rulebook_essentials.md) | 대회 구조·매치 규칙·판정 기준의 핵심 요약 |
-| 3 | [03_behavior_trees_101.md](03_behavior_trees_101.md) | BT 문법을 처음부터(selector/sequence/commit 등) |
-| 4 | [04_bfm_basics.md](04_bfm_basics.md) | 공중전 용어(ATA/AA/HCA, 1서클/2서클, 요요 등) |
-| 5 | [05_first_tree_walkthrough.md](05_first_tree_walkthrough.md) | `starter.yaml` 한 줄씩 해설 + 검증/실행 실습 |
-| 6 | **[06_lessons_from_the_trenches.md](06_lessons_from_the_trenches.md)** | **실제로 트리를 만들며 겪은 일 — 뭘 틀렸고, 어떻게 알아챘고, 뭘 배웠나** |
-| 7 | [07_common_mistakes_checklist.md](07_common_mistakes_checklist.md) | 제출 전 마지막 점검 체크리스트 |
-| 8 | [08_glossary_and_resources.md](08_glossary_and_resources.md) | 용어 사전 + 외부 참고 링크 |
-| 9 | [09_sample_red_opponent.md](09_sample_red_opponent.md) | 스파링용 5분기 예제 `red_basic.yaml` 해설 + 실측 |
+1. [01_build_a_tree.md](01_build_a_tree.md) — 트리 문법, 조건이 실제로 뜻하는 기하, 예제 트리 둘, 실전 형식 연습
+2. [02_debug_with_replays.md](02_debug_with_replays.md) — 디브리프·리플레이 읽기, 진단 트리, 검증 원칙, 제출 전 체크리스트
 
-처음이라면 1→5까지 순서대로, 그다음 6번을 반드시 읽고, 7번을 제출 전 습관으로
-삼을 것. 8·9번은 필요할 때 찾아보는 참조용이다.
+## 먼저 알아둘 것 — 무엇이 결선 진출을 정하나
 
-## 5분 안에 첫 매치까지 (바쁘면 이것만)
+- 결선 진출은 **참가자끼리 붙는 `neutral_duel` 대전**(예선 라운드 1단계·결선 진출 풀리그·현장 단판)으로 정해진다(룰북 「대회 운영 구조」·§3).
+- **훈련센터 배터리**(대항군 × 시나리오 4종 × 시드 2개)는 결선과 무관한 연습장이다. 다만 라운드에 나가려면 **배터리를 완주해 승격된 에이전트**가 있어야 한다(§7.2).
+- 그러니 배터리의 4국면은 약점 진단에 쓰고, 연습의 중심은 `neutral_duel` 에 둔다([01장](01_build_a_tree.md) §6).
 
-```bat
-py -3.14 -m venv .venv
-.venv\Scripts\activate.bat
-pip install -r requirements.txt
-python tools\selfcheck.py
+## 설치가 막히면
 
-copy examples\starter.yaml my_agents\my_agent.yaml
-python tools\validate_agent.py my_agents\my_agent.yaml
-python scripts\run_match.py --scenario headon --seed 1 ^
-  --blue my_agents\my_agent.yaml --red examples\red_basic.yaml --analyze
-```
+SDK 루트 README 의 명령을 그대로 따른다. 막히는 지점은 대개 셋이다.
 
-자세한 설명은 [01_setup_and_enrollment.md](01_setup_and_enrollment.md) 참고.
+- **`py -3.14` 가 없다** → python.org 에서 **3.14 64-bit** 를 설치한다("Add py.exe to PATH"). 엔진이 `cp314-win_amd64` 로 컴파일돼 다른 버전이나 Mac/Linux 에서는 import 자체가 안 된다.
+- **Conda 는 `cp314t` 빌드를 피한다.** 이름이 비슷한 free-threaded 빌드는 ABI 가 달라 엔진 `.pyd` 를 읽지 못한다. `conda search "python=3.14"` 에서 `cp314` 로 끝나는 빌드를 골라 `conda create -n aicombat "python=<버전>=<빌드>"` 로 만든다.
+- **`tools\selfcheck.py` 가 FAIL 이면** 메시지가 원인을 말한다(Python 버전 → OS → 의존성 → 결정론 순으로 검사). 도구 자체의 결함일 수도 있다 — 재현되면 운영 채널로 알린다.
 
-## 함께 보면 좋은 것
+Mac/Linux 에서는 매치를 돌릴 수 없다. VS Code 와 YAML 확장(Red Hat)을 쓰면 동봉된 `.vscode/settings.json` 이
+`docs/agent.schema.json` 을 `my_agents/` 에 걸어 미지 키·범위 밖 값을 편집 중에 표시해 주지만, 서버와 같은
+검증은 `tools/validate_agent.py` 뿐이다.
 
-- [`../examples/`](../examples/) — 아키타입 예제 4종. `starter`(문법 기초) →
-  `red_basic`(5분기 스파링 상대, [9장](09_sample_red_opponent.md) 해설) →
-  `energy_fighter`(요요 2국면) → `textbook_headon`(컨트롤존 진입/유지 분리) →
-  `doctrine_regulator`(교리 파라미터 예). 전부 주석이 달려 있다 — 왜 그 값인지
-  읽는 연습으로 좋다.
-- **자기 팀의 튜닝 기록을 남길 것.** 이 팩의 6장은 한 팀이 남긴 실측 기록을
-  재구성한 것이다. "무엇을 바꿨고, 다음 배터리에서 무엇이 달라졌나"를 같은
-  형식으로 쌓으면 팀 전체의 학습 곡선이 빨라진다.
+## 제출에서 알아둘 것
+
+- 제출은 사이트 [`/submit`](https://ai-pilot.boramae.club/submit) 에 YAML 한 장. **검증에 실패한 파일은 서버가 거부한다** — 매치가 만들어지지 않고, 사유가 제출 이력에 뜨며, 직전 에이전트가 그대로 유지된다. 제출 전에 `python tools\validate_agent.py <파일>` 로 같은 검증을 미리 한다.
+- 이전 제출의 배터리가 **평가 중이면 새 제출은 거절**된다(§7.1). 끝난 뒤 다시 낸다.
+- **같은 파일을 다시 내면 같은 결과**가 나온다 — 배터리 시드는 고정이다(§7.1). 졌으면 리플레이로 원인을 찾아 트리를 바꾼다.
+- 라운드 마감 시각에는 **배터리를 완주해 승격된** 에이전트가 출전한다. 마감 직전에 낸 새 제출이 배터리를 끝내지 못했으면 그 라운드에는 **이전 에이전트**가 나간다.
+- 리플레이·매치 기록은 팀 안의 학습용으로만 쓴다 — 외부 공개·AI 학습 이용·대량 수집은 몰수·실격 사유다(§11.3, §12).
 
 ---
 
-*이 스타터 팩은 `../docs/RULEBOOK.md`(2026-08-24 개정 반영본)·`../docs/REFERENCE.md`·
-`../docs/MEASURED_BEHAVIOR.md`와 실제 매치 기록을 근거로 작성됐다. 규칙이 개정되면
-이 문서들도 갱신이 필요하다 — 룰북과 어긋나면 룰북이 맞다.*
+*기준 엔진: SDK v3.5.0. 문서의 실측 수치는 함께 적은 시나리오·시드·진영으로 이 버전에서 재현된다 — 엔진이
+바뀌면 달라질 수 있고, 규칙과 어긋나면 룰북이 맞다. 초판(2026-09-04)은 한 참가팀이 기여한 실전 기록을
+바탕으로 했고, 그 기록의 교훈은 [02장](02_debug_with_replays.md) §5 에 남아 있다.*

@@ -1,4 +1,4 @@
-# AI Pilot 경진대회 SDK (V2) — `v3.4.0`
+# AI Pilot 경진대회 SDK (V2) — `v3.8.0`
 
 행동트리(YAML) 하나로 F-16 1v1 교전 AI를 만든다. 서버와 같은 엔진 소스라 **로컬 결과 = 서버 결과**.
 당신이 만드는 것은 전술 판단(L1)뿐 — 비행술(G·에너지·리프트벡터)은 전 참가자 공통의 BEM 교리 계층이 수행한다.
@@ -21,8 +21,9 @@ python scripts\run_match.py --scenario headon --seed 1 --blue my_agents\my_agent
 
 `selfcheck.py` 가 `PASS` 를 내면 로컬 환경이 서버와 같은 방식으로 매치를 돌릴 준비가 된 것이다.
 
-`replays/*.acmi` 를 [Tacview](https://www.tacview.net/)로 열어 복기: `ActiveNode`=그 순간 내 트리의 활성 전술(디버깅 핵심),
-`GMode`/`PowerMode`/`AimAbove`=교리 계층의 실행, `Distance`/`ATA`/`AA`/`HCA`=조건 임계값 튜닝 근거.
+`replays/*.acmi` 를 [Tacview](https://www.tacview.net/)로 열어 복기: `L1` 의 `node=`=그 순간 내 트리의 활성 전술(디버깅 핵심),
+`L2`(`gmode`·`pwr`·`aim`)=교리 계층의 실행, `Distance`/`ATA`/`AA`/`HCA`=조건 임계값 튜닝 근거.
+필드·단위 전체는 [docs/ACMI_MESSAGES.md](docs/ACMI_MESSAGES.md).
 Tacview 없이 보려면 `run_match.py --view` — 동봉된 브라우저 뷰어가 리플레이를 3D로 재생한다.
 
 ## 트리 만들기 — 3단계 요약
@@ -33,7 +34,7 @@ action: {pursuit: pure, name: chase}
 ```
 ```yaml
 selector:                                     # 위에서부터 먼저 참인 분기
-  - sequence:                                 # 방어: 조준당함 + 근접일 때만 (거리 게이트 필수!)
+  - sequence:                                 # 방어: 적 기수가 나를 향함(헤드온 포함) + 근접일 때만 (거리 게이트 필수!)
       - condition: {name: foe_threat, aspect_deg: 150}
       - condition: {name: merged, range_ft: 6000}
       - action: {pursuit: lag, g_burst: 0.8, name: break_defense}
@@ -51,8 +52,10 @@ selector:                                     # 위에서부터 먼저 참인 �
 - 사격은 **pure** — 발사 원뿔은 위치(ATA) 기준. 정조준(ATA<2°)이 만점 50HP/s, lead 는 리드각만큼 ATA 가 벌어져 계수↓(룰북 §4 계단).
 - 500 ft 미만 데미지 0 — 과접근 방지는 lag(`lag_dist_ft`)로. 3,000 ft 초과도 0.
 - `g_burst` 남용 금지 — 순간 봉투를 계속 쓰면 에너지가 급락해 지속 선회가 무너진다(실측 표 참조). 태워야 할 국면에만 올릴 것. `max_g` 는 2026-08-24 폐지되었다(룰북 §10.1).
-- 방어 분기에 거리 게이트 없으면 원거리 위협에도 발동 → 수세 고착.
-- 회피는 최선이 무승부 — **이기려면 사격**해야 한다. 원뿔이 ATA 30°까지·500–3,000ft 균일이라 명중 기회는 넓다(룰북 §4).
+- 방어 분기에 거리 게이트가 없으면 원거리에서도 발동한다. 또 `foe_threat`·`is_defensive` 는 헤드온에서도 참이라,
+  수세만 잡으려면 `is_head_on` 을 먼저 분리한다(starter_pack/01 §3).
+- 회피만 하면 무승부도 없다 — 300초 동안 양측 피해가 0 이면 **쌍방 패**(0점, 룰북 §5). **이기려면 사격**해야 한다.
+  원뿔이 ATA 30°까지·500–3,000ft 균일이라 명중 기회는 넓다(룰북 §4).
 - 저속 방치 = 실속패(100 kts 미만 누적 10 s). 수직 기동 후 에너지 회복 분기.
 - **하드덱 회피는 일찍** — 급강하 관성 때문에 낮은 고도(예: 1,500ft)에서 회복하면 늦다.
   `low_altitude`(기본 4,000ft) 분기를 트리 최상단에 두어 완만한 하강에서 미리 잡아라(examples 참고).
@@ -63,9 +66,10 @@ selector:                                     # 위에서부터 먼저 참인 �
   오차가 커져도 천장이 지속 봉투라 3~4G 로만 뽑고, `g_burst` 만으로는 조준 오차가 0 이라
   당길 이유가 없다(examples 의 recover_altitude 가 `g_burst: 0.8` + `aim_above_ft: 4000` 병용).
 - 분기가 매 tick 튀면 `commit`/`cooldown` 으로 관성 부여.
-- 리그는 `headon`/`perch_offense`/`perch_defense` 전 국면 평가 — 한 국면만 연습 금지.
-  `examples/` 아키타입 7종(대표: attacker·energy_fighter·two_circle)을 스파링 상대로,
-  `--seed` 고정해 전후 비교(결정론).
+- 결선 진출을 정하는 대전은 참가자끼리의 `neutral_duel` 이고(룰북 §3), 훈련센터 배터리는
+  `headon`/`perch_offense`/`perch_defense`/`neutral` 4국면을 평가한다 — 한 국면만 연습 금지.
+  `examples/` 5종(starter·red_basic·energy_fighter·textbook_headon·doctrine_regulator)을 스파링 상대로,
+  `--seed` 고정해 전후 비교(결정론). 연습 방법은 [starter_pack/](starter_pack/README.md).
 
 ## 규칙·제출
 

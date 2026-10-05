@@ -1,7 +1,7 @@
 // three.js 3D 씬 — ENU(z-up) 좌표계에서 청/적 항공기·항적·WEZ 원뿔을 렌더.
 import * as THREE from "three";
 import { OrbitControls } from "./vendor/OrbitControls.js";
-import { indexAt, attrAt, parsePacked } from "./acmi.js";
+import { indexAt, attrAt, parsePacked, throttleAt } from "./acmi.js";
 import { loadF16, buildF16 } from "./f16.js";
 import {
   loadMapMeta, loadMapTexture, buildMapPlane, buildGraticule, buildGridGround,
@@ -1006,7 +1006,7 @@ function trailHeadTrim(track, index, offsetM) {
  * (피격 비네트도 같은 이유로 경기 시계만 쓴다).
  */
 function updateFlame(unit, s, dead, t) {
-  const thr = attrAt(unit.track, "Throttle", s.index);
+  const thr = throttleAt(unit.track, s.index);   // 걸러 준 상대 기체는 AB 점화 여부 대리값
   const abFrac = typeof thr === "number" && thr > AB_THRESHOLD
     ? Math.min((thr - AB_THRESHOLD) / (1 - AB_THRESHOLD), 1) : 0;
   unit.flame.visible = abFrac > 0 && !dead;
@@ -1111,8 +1111,11 @@ const FT = 0.3048;
 function updateAimpoint(unit, foeTrack, s, foeState, camera) {
   const { marker, line } = unit.aim;
   const dead = s.health !== null && s.health <= 0;
-  marker.visible = line.visible = SHOW_AIM && !dead;
-  if (dead || !SHOW_AIM) return;
+  // L1 이 아예 없는 기록(웹이 걸러 준 상대 기체 — 룰북 §11-2 설계 보호)은 조준점을 모른다.
+  // 기본값(pure·오프셋 0)으로 그리면 **있지도 않은 조준을 사실처럼** 보여 준다.
+  const show = SHOW_AIM && !dead && !!unit.track.attrs.L1;
+  marker.visible = line.visible = show;
+  if (!show) return;
 
   const l1 = parsePacked(attrAt(unit.track, "L1", s.index));
   const l2 = parsePacked(attrAt(unit.track, "L2", s.index));

@@ -1,6 +1,6 @@
 // HUD — 재생 컨트롤, 타임라인(HIT 북마크), 기체별 전술 패널,
 // 기하 readout·컨트롤 포지션 (tacview ai-combat-analysis addon 정합).
-import { attrAt, parsePacked, indexAt } from "./acmi.js";
+import { attrAt, parsePacked, indexAt, stickPitch } from "./acmi.js";
 import { drawPipHud } from "./pip_hud.js";
 
 const M_TO_FT = 3.28084;
@@ -279,10 +279,15 @@ export class HUD {
       drawControl(this.el[key === "blue" ? "ctrlBlue" : "ctrlRed"], {
         thr: attrAt(track, "Throttle", i),
         ailIn: attrAt(track, "RollControlInput", i),
-        elevIn: attrAt(track, "PitchControlInput", i),
+        // 피치는 조종면 지령이 아니라 **지령 G** 를 그린다 — 이유는 stickPitch().
+        // 롤은 조종면 그대로가 맞다: 정상 뱅크에서 에일러론을 중립으로 되돌리는
+        // 것은 실기 조종사도 같다(축마다 옳은 양이 다르다).
+        elevIn: stickPitch(attrAt(track, "Gtarget", i))
+          ?? attrAt(track, "PitchControlInput", i),
         rudIn: attrAt(track, "YawControlInput", i),
         ailPos: attrAt(track, "RollControlPosition", i),
-        elevPos: attrAt(track, "PitchControlPosition", i),
+        elevPos: stickPitch(actualG(track, i))
+          ?? attrAt(track, "PitchControlPosition", i),
         rudPos: attrAt(track, "YawControlPosition", i),
       });
     }
@@ -434,6 +439,15 @@ function drawControl(canvas, v) {
   g.textBaseline = "middle";
   g.lineWidth = 1;
 
+  // 조종 입력이 없는 기록(웹이 걸러 준 상대 기체 — 룰북 §11-2 설계 보호)은 칸을 비운다.
+  // 스로틀 0·스틱 중립으로 그리면 "모름"이 "IDLE"로 읽힌다.
+  if (v.thr == null && v.elevIn == null) {
+    g.fillStyle = CT.text;
+    g.textAlign = "center";
+    g.fillText("NO DATA", groupW / 2, CTRL_H / 2);
+    return;
+  }
+
   drawStickBox(g, v);
   drawThrottle(g, v);
   drawRudder(g, v);
@@ -460,7 +474,7 @@ function drawCtrlLegend(g) {
   g.strokeRect(x, 52 - 5, 10, 10);
   g.lineWidth = 1;
   g.fillStyle = CT.text;
-  g.fillText("타면", x + 15, 52);
+  g.fillText("실제", x + 15, 52);
   g.restore();
 }
 
