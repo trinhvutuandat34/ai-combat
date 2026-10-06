@@ -34,6 +34,8 @@ from aircombat.engine.match import Match, OVERTIME_S
 from aircombat.engine.scenarios import SCENARIOS, initial_conditions
 
 KST = datetime.timezone(datetime.timedelta(hours=9))   # V1 replays 파일명 규약과 동일
+# --view 가 여는 웹 리플레이 뷰어 — 고른 파일은 업로드되지 않고 브라우저 안에서만 읽힌다.
+REPLAY_VIEWER_URL = "https://ai-pilot.boramae.club/replay"
 
 SCRIPTED_MANEUVERS = ("turn", "straight", "extend", "break")
 
@@ -144,9 +146,7 @@ def main() -> int:
     ap.add_argument("--analyze", action="store_true",
                     help="매치 후 analyze_wez.py 자동 실행 (WEZ·에너지 그래프)")
     ap.add_argument("--view", action="store_true",
-                    help="매치 후 브라우저 뷰어로 녹화 자동 재생 (필요하면 뷰어 서버도 기동)")
-    ap.add_argument("--view-port", type=int, default=7900,
-                    help="뷰어 서버 포트 (기본 7900)")
+                    help=f"매치 후 웹 리플레이 뷰어({REPLAY_VIEWER_URL})를 연다 — 로그인 후 녹화 파일을 고른다")
     ap.add_argument("--live", action="store_true",
                     help="실시간 중계 켜기 — Tacview 에서 Record→Real-time Telemetry 로 "
                          "127.0.0.1:42674 접속해 경기를 생중계로 본다 (시뮬 속도로 진행)")
@@ -242,11 +242,10 @@ def main() -> int:
     except Exception as e:
         print(f"  [debrief 경고] {type(e).__name__}: {e}")
     if args.view:
-        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
-        from acmi_viewer.launch import open_replay
-        url = open_replay(args.acmi, port=args.view_port)
-        if url:
-            print(f"  뷰어      : {url}")
+        # 브라우저는 로컬 경로를 받아 열 수 없다 — 페이지만 띄우고 고를 파일을 찍어 준다.
+        import webbrowser
+        webbrowser.open(REPLAY_VIEWER_URL)
+        print(f"  뷰어      : {REPLAY_VIEWER_URL} → 파일 선택: {os.path.abspath(args.acmi)}")
     if args.analyze:
         # ponytail: subprocess 로 위임 — analyze_wez 내부 리팩토링 없이 재사용.
         # capture 후 print 로 흘려 로그 txt 에도 남긴다.

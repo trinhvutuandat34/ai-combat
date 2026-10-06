@@ -34,3 +34,4 @@ ff7245f2cd5f7010425aa870675f09ebd48b91fb  lab/archetypes/r2dev/zoo_runner_1.yaml
 2f160803aa700f2f3053d574ceed4ee479da8b9b  lab/archetypes/r2dev/zoo_runner_2.yaml
 cf4a58814761461391339f8e6da4e0b0a6e29a08  lab/archetypes/r2dev/zoo_runner_3.yaml
 d24673651921a9bccc0d47dd7a9f358bbdb5a93b  lab/archetypes/r2dev/zoo_runner_4.yaml
+df93991d74f247b3293480562ef4420011da60f7  lab/archetypes/r2dev.txt

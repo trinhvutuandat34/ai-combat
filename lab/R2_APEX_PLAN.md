@@ -97,6 +97,15 @@ Candidates are built by `mk_r4.py` (session scratchpad) as ApexV17 + inserted br
 | y13 | abort only after we pass 390 KCAS | | battery 114 |
 | **y16** | y13 + rundown-gun only in a tail chase (`behind_foe`) | (running) | **battery 120 / 40-0-0, HP +68.8** |
 
+| y17-y19 | + hand AB rundown back when the foe banks (60/45/75) | | mirror offense 18-2 but DEV offense 309-20X (start bank) |
+| y20 | y17 + rundown only in a tail chase (NOT is_head_on 90) | | neutral flip set back to V17 exactly (y16: -8) |
+| y25 | hand-over on closing >= 200 fps inside 5,000 ft | | mirror 18-2, extenders 109-1 |
+| **y29** | hand-over on (closing 200 & < 5k & banked 45) or (diving 200 & < 6k) | **186** | **offense DEV 330-0 + mirror 19-1, HP +96.9; battery 117** |
+| y30 / z4 | + upward reversal when low / AB-dive start | 183 / 172 | no gain |
+
+Status 2026-10-08 (paused for an organiser update): best = y29, copied to `my_agents/SUBMIT_apex_v18.yaml` (draft,
+uncommitted). Builder and oracle saved in `lab/r2_tools/`. Not done: FINAL run, full neutral for y29, commit, upload.
+
 Rejected: reversal aim > 0 (loops), climbing extension (+3k/+5k), reversal at 9-10k or 20-24k, break-into after the
 abort (oracle-derived, single-cell; b1 185 vs y8 188), abort gate 4,500/6,500 ft, high rundown aim beyond 7k
 (offense 324-6). Offense: x1, y8, y16 lineage = 330-0-0 on DEV (V17 312-6-27X), median kill ~19-23 s.

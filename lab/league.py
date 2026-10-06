@@ -235,14 +235,31 @@ def plan(cands, opps, seeds, hashes, both=False, scenarios=("neutral_duel",), si
     return out
 
 
+ENV_EQUIV = os.path.join(ROOT, "lab", "env_equiv.txt")
+
+
+def env_equivalents(env):
+    """Fingerprints declared result-identical to `env` in lab/env_equiv.txt ('<new> <old>  # evidence' per line).
+    Only add a line after a regression run showed every game identical (an SDK drop that rebuilt the binaries
+    without changing the simulation)."""
+    out = {env}
+    if os.path.exists(ENV_EQUIV):
+        for line in open(ENV_EQUIV, encoding="utf-8"):
+            f = line.split("#", 1)[0].split()
+            if len(f) == 2 and f[0] == env:
+                out.add(f[1])
+    return out
+
+
 def fresh_rows(rows, hashes, env):
     """-> (rows whose YAML hashes and run fingerprint match the current state, n_stale, legacy rows)."""
+    envs = env_equivalents(env)
     fresh, stale, legacy = [], 0, []
     for r in rows:
         if "cand_hash" not in r:
             legacy.append(r)
         elif (r["cand_hash"] == hashes[r["cand"]] and r["opp_hash"] == hashes[r["opponent"]]
-              and r.get("env_hash") == env):
+              and r.get("env_hash") in envs):
             fresh.append(r)
         else:
             stale += 1
@@ -294,11 +311,12 @@ def pair_lines(R, B=None):
     res = {k: live_game(v["blue"], v["red"]) for k, v in pairs.items()}
     c = collections.Counter(x[0] for x in res.values())
     pts = sum(v["blue"]["points"] + v["red"]["points"] for v in pairs.values()) / len(pairs)
+    php = sum(v[s]["hp_me"] - v[s]["hp_opp"] for v in pairs.values() for s in ("blue", "red")) / len(pairs)
     shape = collections.Counter(f"{x[1]}-{x[2]}" for x in res.values())
     off_t = [v["blue"]["time_s"] for v in pairs.values() if v["blue"]["tag"] == "W"]
     def_t = [v["red"]["time_s"] for v in pairs.values() if v["red"]["tag"] == "L"]
     med = lambda xs: sorted(xs)[len(xs) // 2] if xs else float("nan")
-    line = (f"  pairs {len(pairs)}: live games {c[1]}-{c[0]}-{c[-1]} (W-undecided-L)  pts/pair {pts:.2f}  "
+    line = (f"  pairs {len(pairs)}: live games {c[1]}-{c[0]}-{c[-1]} (W-undecided-L)  pts/pair {pts:.2f}  HP/pair {php:+.1f}  "
             f"wins me-opp {dict(sorted(shape.items()))}  median off-kill {med(off_t):.1f}s  median def-death {med(def_t):.1f}s")
     if B is not None:
         bp = {}

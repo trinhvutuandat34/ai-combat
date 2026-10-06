@@ -1,4 +1,4 @@
-# AI Pilot 경진대회 SDK (V2) — `v3.8.0`
+# AI Pilot 경진대회 SDK (V2) — `v3.9.0`
 
 행동트리(YAML) 하나로 F-16 1v1 교전 AI를 만든다. 서버와 같은 엔진 소스라 **로컬 결과 = 서버 결과**.
 당신이 만드는 것은 전술 판단(L1)뿐 — 비행술(G·에너지·리프트벡터)은 전 참가자 공통의 BEM 교리 계층이 수행한다.
@@ -24,7 +24,8 @@ python scripts\run_match.py --scenario headon --seed 1 --blue my_agents\my_agent
 `replays/*.acmi` 를 [Tacview](https://www.tacview.net/)로 열어 복기: `L1` 의 `node=`=그 순간 내 트리의 활성 전술(디버깅 핵심),
 `L2`(`gmode`·`pwr`·`aim`)=교리 계층의 실행, `Distance`/`ATA`/`AA`/`HCA`=조건 임계값 튜닝 근거.
 필드·단위 전체는 [docs/ACMI_MESSAGES.md](docs/ACMI_MESSAGES.md).
-Tacview 없이 보려면 `run_match.py --view` — 동봉된 브라우저 뷰어가 리플레이를 3D로 재생한다.
+Tacview 없이 보려면 사이트 [리플레이 뷰어](https://ai-pilot.boramae.club/replay)에서 `.acmi` 를 연다(로그인 필요, 파일은 업로드되지 않는다).
+`run_match.py --view` 는 매치 후 그 페이지를 띄운다.
 
 ## 트리 만들기 — 3단계 요약
 

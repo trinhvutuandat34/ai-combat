@@ -9,7 +9,7 @@
 | 파일 | 내용 |
 | --- | --- |
 | `<이름>_debrief.png` | **디브리프 그림 8패널** — 가장 먼저 볼 것(§2) |
-| `<이름>.acmi` | 리플레이. Tacview 로 열거나, Tacview 가 없으면 `--view` 로 동봉 브라우저 뷰어에서 재생 |
+| `<이름>.acmi` | 리플레이. Tacview 로 열거나, Tacview 가 없으면 사이트 [리플레이 뷰어](https://ai-pilot.boramae.club/replay)에서 재생(`--view` 가 그 페이지를 띄운다) |
 | `<이름>.txt` | 콘솔 출력 사본 — 결과(`winner`·`condition`·`HP`)와 디브리프 요약 |
 | `<이름>_wez.png`·`_energy.png`·`_tactics.png` | `--analyze` 를 주면 추가되는 상세 그래프 |
 

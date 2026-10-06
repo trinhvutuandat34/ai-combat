@@ -21,3 +21,4 @@ d8cc3bb9e74bac649c00c820f2f8e4dc23899719  lab/archetypes/r2final/zoo_runner_1.ya
 e1483725ed6d15b1f548735e409f8e97d8a18d90  lab/archetypes/r2final/zoo_runner_2.yaml
 b5db5e922f1e0cee88fb0951713adf059b45b5a9  lab/archetypes/r2final/zoo_runner_3.yaml
 2271252605f0b8ff9a24288372b151c207735598  lab/archetypes/r2final/zoo_runner_4.yaml
+666b248e1a6db85042761df5936ab53eb530b182  lab/archetypes/r2final.txt
