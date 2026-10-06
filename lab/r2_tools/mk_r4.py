@@ -1,4 +1,10 @@
-"""Build round-2 candidates from ApexV17 by inserting branches (my_agents/_sweep/r4/<name>.yaml)."""
+"""Build round-2 candidates from ApexV17 by inserting branches (my_agents/_sweep/r4/<name>.yaml, git-ignored).
+
+  python lab/r2_tools/mk_r4.py --all     # rebuilds every candidate the screens and job chains use, by name
+
+Every candidate is a deterministic function of my_agents/SUBMIT_apex_v17.yaml, so a clean checkout reproduces the
+exact files (run --all before any lab/r2_tools/chain*.ps1). ApexV18 = y29 (my_agents/SUBMIT_apex_v18.yaml).
+"""
 import copy, os, sys, yaml
 ROOT = r"D:\ai-combat-sdk2"
 sys.path.insert(0, ROOT)
@@ -88,7 +94,7 @@ def reverse(r_out, dur=8.0):
         action=dict(pursuit="lead", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=0, name="reverse_in"))}}]
 
 
-if __name__ == "__main__":
+def gen1():
     made = []
     for g in ("fast50", "noclose", "either", "always"):
         made.append(build(f"o_{g}", branches=[(("before", "gun_track"), rd_chase(g))]))
@@ -100,8 +106,7 @@ if __name__ == "__main__":
         made.append(build(f"d_ext4k_rev{ro // 1000}k",
                           branches=[(("before", "def_break_lag"), reverse(ro) + ext_esc(4000, ro))]))
     made.append(build("d_ext4k_up", branches=[(("before", "def_break_lag"), ext_esc(4000, aim=2000))]))
-    for p in made:
-        print(os.path.relpath(p, ROOT).replace("\\", "/"))
+    return made
 
 
 def more_def():
@@ -517,3 +522,117 @@ def k10(name, dive_aim=None, dive_kcas=450, dive_floor=10000, low_floor=9000, lo
     br = [(("after", "deck_guard"), fast_deck()),
           (B, rev_low(16000, low_floor, low_aim) + rev3(16000, aim=0) + dive + ext4()), (G, rg + rc)]
     return build2(name, br)
+
+
+def break_max(rng=4000, close_fps=150, pursuit="pure", aim=0, dur=4.0, lag=1500):
+    """committed max-rate break when an attacker is still closing fast inside rng (an AB pursuer that our
+    extension could not shake): turn rate beats a faster pursuer's achievable rate (9 G at higher speed)."""
+    a = dict(pursuit=pursuit, g_burst=1.0, g_full_ata_deg=20, aim_above_ft=aim, name="break_max")
+    if pursuit == "lag":
+        a["lag_dist_ft"] = lag
+    return [{"commit": {"name": "break_max", "duration_s": dur, "cooldown_s": 0.0, "child": seq(
+        C("is_defensive", aspect_deg=120), C("nose_far", ata_deg=120), C("closing", min_fps=close_fps),
+        C("merged", range_ft=rng), action=a)}}]
+
+
+def y29plus(name, extra_def=()):
+    """y29 (k8 dive_fps=200) with extra defensive branches inserted before the reversal/extension block."""
+    B = ("before", "def_break_lag")
+    G = ("before", "gun_track")
+    tail = lambda: NOT(C("is_head_on", hca_deg=90))
+    rg = rd_gun3(); rg[0]["sequence"].insert(1, tail())
+    rc = [seq(C("behind_foe", aspect_deg=60), tail(), NOT(C("merged", range_ft=3000)),
+              NOT({"sequence": [C("closing", min_fps=200), C("merged", range_ft=5000), C("foe_banked", min_deg=45)]}),
+              NOT({"sequence": [C("foe_diving", min_fps=200), C("merged", range_ft=6000)]}),
+              action=dict(pursuit="rundown", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=1000, name="rd_chase"))]
+    br = [(("after", "deck_guard"), fast_deck()),
+          (B, list(extra_def) + rev3(16000, aim=0) + ext4()), (G, rg + rc)]
+    return build2(name, br)
+
+
+def gen26():
+    out = [y29plus("y29r")]
+    for r in (3500, 4000, 4500):
+        out.append(y29plus(f"bm{r // 100}", break_max(r)))
+    out.append(y29plus("bl40", break_max(4000, pursuit="lag")))
+    out.append(y29plus("bu40", break_max(4000, aim=2000)))
+    return out
+
+
+def gen_h():
+    """head-on approach variants of y29 (approach_lead5 -> pure / pure stable / earlier gate / lead 0.2)."""
+    base = yaml.safe_load(open(os.path.join(OUT, "y29.yaml"), encoding="utf-8"))
+    out = []
+
+    def act(t):
+        i = idx(t, "approach_lead5")
+        return t["selector"][i]["sequence"][-1]["action"], t["selector"][i]["sequence"]
+
+    def h1(t):
+        a, _ = act(t); a.pop("lead_time_s", None); a["pursuit"] = "pure"
+
+    def h2(t):
+        a, _ = act(t); a.clear(); a.update(pursuit="pure", mode="stable", g_burst=1.0, aim_above_ft=0, name="approach_lead5")
+
+    def h3(t):
+        h2(t)
+        for c in act(t)[1]:
+            if isinstance(c.get("condition"), dict) and c["condition"].get("name") == "merged"                     and c["condition"].get("range_ft") == 5000:
+                c["condition"]["range_ft"] = 8000
+
+    def h4(t):
+        act(t)[0]["lead_time_s"] = 0.2
+
+    from aircombat.engine.factory import load_policy
+    for name, fn in (("h1", h1), ("h2", h2), ("h3", h3), ("h4", h4)):
+        t = copy.deepcopy(base); fn(t); t["agent_name"] = "R4_" + name
+        p = os.path.join(OUT, name + ".yaml")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(f"# head-on approach variant {name} of y29\n")
+            yaml.safe_dump(t, f, sort_keys=False)
+        load_policy(p)
+        out.append(p)
+    return out
+
+
+def build_all():
+    made = gen1() + more_def() + gen2() + gen3() + gen4() + gen5()
+    made += [combo("x1", deck=None), combo("x2", deck=None, abort_ab=False)]
+    made += gen6() + gen7() + gen8() + gen9() + gen10() + gen11() + [u("u_y8")] + gen12() + gen13()
+    made += [k2("y16")] + gen14() + [k4("y20"), k4("y21", hca=60), k5("y22"), k5("y23", bank_rng=6000),
+                                     k6("y24"), k6("y25", close_fps=200), k7("y26"), k7("y27", dive_fps=200),
+                                     k8("y28"), k8("y29", dive_fps=200)]
+    made += [k9("y29b", dive_aim=1000), k9("z1", dive_aim=-4000, dive_kcas=450), k9("z2", dive_aim=-2500, dive_kcas=450),
+             k9("z3", dive_aim=-4000, dive_kcas=500)]
+    made += [k10("y30"), k10("z4", dive_aim=-2500), k10("z5", dive_aim=-4000), k10("y31", low_floor=8000, low_aim=2000)]
+    made += gen26() + gen_h() + gen28()
+    return made
+
+
+
+def ab_dive_break(dive_aim=-4000, dive_dur=3.0, brk=True, brk_aim=-1500, brk_gf=65, brk_dur=4.0, brk_rng=4500):
+    """Only vs an AB pursuer (still closing >= 150 fps inside 5,500 ft once we pass 390 KCAS - the ext4 abort test):
+    a short afterburner dive (gravity + AB widens the speed gap), then a nose-low hard break (oracle openings)."""
+    ab = lambda: [C("is_defensive", aspect_deg=120), C("nose_far", ata_deg=120),
+                  C("above_fighting_speed", kcas=390), C("closing", min_fps=150)]
+    out = [{"commit": {"name": "ab_dive", "duration_s": dive_dur, "cooldown_s": 30.0, "child": seq(
+        *ab(), C("merged", range_ft=5500), NOT(C("low_altitude", floor_ft=9000, lookahead_s=0.0)),
+        action=dict(pursuit="extend", aim_above_ft=dive_aim, name="ab_dive"))}}]
+    if brk:
+        out.append({"commit": {"name": "ab_break", "duration_s": brk_dur, "cooldown_s": 30.0, "child": seq(
+            *ab(), C("merged", range_ft=brk_rng),
+            action=dict(pursuit="pure", g_burst=1.0, g_full_ata_deg=brk_gf, aim_above_ft=brk_aim, name="ab_break"))}})
+    return out
+
+
+def gen28():
+    return [y29plus("dv1", ab_dive_break()),
+            y29plus("dv2", ab_dive_break(dive_aim=-3000, dive_dur=4.0, brk_aim=-800, brk_gf=72)),
+            y29plus("dv3", ab_dive_break(dive_dur=2.0, brk=False))]
+
+if __name__ == "__main__":
+    if "--all" in sys.argv:
+        for p in build_all():
+            print(os.path.relpath(p, ROOT).replace("\\", "/"))
+    else:
+        print(__doc__)

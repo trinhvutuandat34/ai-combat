@@ -172,6 +172,11 @@ def main():
         jobs = [(args.agent, o, sc, sd, side, acmi_dir)
                 for o in opponents for sc in args.scenarios
                 for sd in seeds for side in sides]
+    # A missing YAML would otherwise score every game as an error-loss (a tree that throws is a DQ, _run).
+    missing = [p for p in [args.agent, *opponents] if not os.path.isfile(os.path.join(ROOT, p))]
+    if missing:
+        ap.error("missing agent/opponent file(s): " + ", ".join(missing)
+                 + " (git-ignored candidates: python lab/r2_tools/mk_r4.py --all)")
 
     print(f"agent    : {args.agent}")
     print(f"ladder   : {args.cells or args.ladder}  {len(jobs)} matches, "

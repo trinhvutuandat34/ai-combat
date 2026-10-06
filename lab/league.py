@@ -244,10 +244,11 @@ def env_equivalents(env):
     without changing the simulation)."""
     out = {env}
     if os.path.exists(ENV_EQUIV):
-        for line in open(ENV_EQUIV, encoding="utf-8"):
-            f = line.split("#", 1)[0].split()
-            if len(f) == 2 and f[0] == env:
-                out.add(f[1])
+        with open(ENV_EQUIV, encoding="utf-8") as fh:
+            for line in fh:
+                f = line.split("#", 1)[0].split()
+                if len(f) == 2 and f[0] == env:
+                    out.add(f[1])
     return out
 
 

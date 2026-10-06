@@ -1,4 +1,8 @@
 # <current env fingerprint> <older fingerprint declared result-identical>  # evidence
 # SDK v3.9.0 (engine 0261a86) vs v3.8.0 (engine 1377baa): lab/battery_v340d.txt with ApexV17 (b340d_v17_v390 vs
 # b340d_v17_v380) and candidate y26 (b340d_y26_v390 vs _v380): 80/80 games identical (tag, HP, end time).
-078c7c63b779a046 6d5b170571637b7f  # 2026-10-08 v3.9.0 == v3.8.0
+078c7c63b779a046 6d5b170571637b7f  # 2026-10-06 v3.9.0 == v3.8.0
+# 2026-10-06 lab/arena.py gained a missing-file check in main() only; score() and _run() (all the league uses) are
+# unchanged, so results cannot differ:
+a69413d6f0237ad2 078c7c63b779a046  # = v3.9.0 before the arena.py guard
+a69413d6f0237ad2 6d5b170571637b7f  # = v3.8.0

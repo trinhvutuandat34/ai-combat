@@ -103,8 +103,23 @@ Candidates are built by `mk_r4.py` (session scratchpad) as ApexV17 + inserted br
 | **y29** | hand-over on (closing 200 & < 5k & banked 45) or (diving 200 & < 6k) | **186** | **offense DEV 330-0 + mirror 19-1, HP +96.9; battery 117** |
 | y30 / z4 | + upward reversal when low / AB-dive start | 183 / 172 | no gain |
 
-Status 2026-10-08 (paused for an organiser update): best = y29, copied to `my_agents/SUBMIT_apex_v18.yaml` (draft,
-uncommitted). Builder and oracle saved in `lab/r2_tools/`. Not done: FINAL run, full neutral for y29, commit, upload.
+### 3.5 FINAL (one shot, 2026-10-06): ApexV18 = y29
+
+Frozen unseen zoo `lab/archetypes/r2final` (18 unseen trees, 18 extend/rundown adopters of them, 4 runners) x 20 fresh
+seeds (`lab/seeds/final20.txt`), both roles, 3,200 games, paired vs ApexV17:
+
+| | offense | defense | live games | pts/pair | HP/pair |
+|---|---|---|---|---|---|
+| ApexV17 | 692-24-84X | 329-371-100X (41 %) | 636-12-152 | 3.83 | +73 |
+| **ApexV18** | **800-0-0** (HP +99.8) | **574-1-140-85X (72 %)** | **796-0-4** | **5.15** | **+140** |
+
+Defense +299 / -54 wins vs V17, own deck crashes 47 -> 12. Weakest defense groups: runners as attackers 20-60 (mostly
+no-contact: they never attack) and early-rundown attackers 41-39. neutral_duel (620 games) identical to V17.
+
+Real training centre after v3.9.0 (acmi14, uploaded ApexV17b): 90 pts 30-0-10; vs the new RL opponent red_rl 2-6 —
+perch_defense lost in ~10 s to a precise AB pursuer, head-on/neutral lost on window-entry ATA (ours 8-9 deg vs 0.7-1.5).
+Stand-ins `lab/archetypes/rl/rl_like_a/b` reproduce red_rl's perch outcomes (not its head-on). Next: defense vs AB
+pursuers (break_max variants, chain26) and a precise head-on approach (h1-h4, chain27).
 
 Rejected: reversal aim > 0 (loops), climbing extension (+3k/+5k), reversal at 9-10k or 20-24k, break-into after the
 abort (oracle-derived, single-cell; b1 185 vs y8 188), abort gate 4,500/6,500 ft, high rundown aim beyond 7k
