@@ -1,0 +1,316 @@
+# yaml-language-server: $schema=../docs/agent.schema.json
+# ApexV19 (= lab candidate ds25) - ApexV18 with the normal deck guard's floor lowered 3,500 -> 2,500 ft.
+#
+# WHY: the defense's low dives lure attackers into the hard deck (their deck guards pull out later than ours, or
+# through the vertical). Paired re-tests of ApexV18's own games (lab/cells/lossA.txt, determinism checked 40/40)
+# found every break / recovery / gunnery change neutral or worse, and the deck floor the only lever: both guards at
+# 2,500 ft won +29 defense games on FINAL4 but crashed once on offense (696 kt, -78 deg dive: the fast guard fired
+# 1.5 s late). So only the NORMAL guard (2.5 s lookahead) moves; the >520 KCAS fast-dive guard keeps 3,500 ft.
+#
+# CHANGE vs ApexV18: deck_guard low_altitude floor_ft 3500 -> 2500. Nothing else (fast_deck_guard unchanged).
+# LAB: lossA (506 paired cells) weighted net +50 +- 21 defense wins, offense re-test 719-0 (25 % of FINAL..WIDE).
+# FINAL5, one shot (frozen unseen zoo lab/archetypes/r2final5: 18 unseen trees + 18 extend/rundown adopters + 4
+#   runners, x 20 unused seeds lab/seeds/final5_20.txt, both roles, 3,200 games, paired vs ApexV18):
+#     offense 800-0-0 (V18 800-0-0); defense 668-85-47X HP +59.3 (V18 643-110-46X HP +55.1), +36/-11 wins;
+#     points 4404 (4330), HP diff +79.5 (+77.4); live games 797-0-3 (798-0-2), points/pair 5.50 (5.41),
+#     HP/pair +159.0 (+154.8). Training-centre lab battery 117 39-0-1 HP +67.4 (V18 117).
+#
+agent_name: ApexV19
+selector:
+- commit:
+    name: deck_guard
+    duration_s: 3.0
+    cooldown_s: 0.0
+    child:
+      sequence:
+      - condition:
+          name: low_altitude
+          floor_ft: 2500
+          lookahead_s: 2.5
+      - action:
+          pursuit: pure
+          g_burst: 0.8
+          aim_above_ft: 4000
+          name: recover_hard_deck
+- commit:
+    name: fast_deck_guard
+    duration_s: 3.0
+    cooldown_s: 0.0
+    child:
+      sequence:
+      - condition:
+          name: low_altitude
+          floor_ft: 3500
+          lookahead_s: 5.0
+      - condition:
+          name: above_fighting_speed
+          kcas: 520
+      - action:
+          pursuit: pure
+          g_burst: 0.8
+          aim_above_ft: 4000
+          name: recover_fast_dive
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 190
+  - action:
+      pursuit: lag
+      lag_dist_ft: 1500
+      aim_above_ft: -1500
+      g_burst: 0.0
+      g_full_ata_deg: 90
+      name: stall_guard
+- sequence:
+  - condition: in_overtime
+  - condition:
+      name: in_gun_envelope
+      range_ft: 6000
+      ata_deg: 45
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      name: ot_gun_track
+- commit:
+    name: reverse_in
+    duration_s: 8.0
+    cooldown_s: 0.0
+    child:
+      sequence:
+      - condition:
+          name: is_defensive
+          aspect_deg: 120
+      - condition:
+          name: nose_far
+          ata_deg: 120
+      - inverter:
+          condition:
+            name: merged
+            range_ft: 16000
+      - action:
+          pursuit: lead
+          g_burst: 1.0
+          g_full_ata_deg: 20
+          aim_above_ft: 0
+          name: reverse_in
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 120
+  - condition:
+      name: nose_far
+      ata_deg: 120
+  - condition:
+      name: merged
+      range_ft: 16000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 4000
+  - inverter:
+      sequence:
+      - condition:
+          name: above_fighting_speed
+          kcas: 520
+      - condition:
+          name: foe_faster
+          min_kt: -40
+  - inverter:
+      sequence:
+      - condition:
+          name: above_fighting_speed
+          kcas: 390
+      - condition:
+          name: closing
+          min_fps: 150
+      - condition:
+          name: merged
+          range_ft: 5500
+  - action:
+      pursuit: extend
+      aim_above_ft: 1000
+      name: ext_escape
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 120
+  - condition:
+      name: nose_far
+      ata_deg: 120
+  - action:
+      pursuit: lag
+      lag_dist_ft: 3000
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: -500
+      name: def_break_lag
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 60
+  - inverter:
+      condition:
+        name: is_head_on
+        hca_deg: 90
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - condition:
+      name: foe_faster
+      min_kt: -60
+  - action:
+      pursuit: rundown
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      name: rd_gun
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 60
+  - inverter:
+      condition:
+        name: is_head_on
+        hca_deg: 90
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - inverter:
+      sequence:
+      - condition:
+          name: closing
+          min_fps: 200
+      - condition:
+          name: merged
+          range_ft: 5000
+      - condition:
+          name: foe_banked
+          min_deg: 45
+  - inverter:
+      sequence:
+      - condition:
+          name: foe_diving
+          min_fps: 200
+      - condition:
+          name: merged
+          range_ft: 6000
+  - action:
+      pursuit: rundown
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 1000
+      name: rd_chase
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track
+- sequence:
+  - condition:
+      name: foe_below
+      min_ft: 800
+  - condition:
+      name: is_head_on
+      hca_deg: 120
+  - condition:
+      name: merged
+      range_ft: 5000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - condition:
+      name: closing
+      min_fps: 600
+  - action:
+      pursuit: pure
+      mode: stable
+      g_burst: 1.0
+      aim_above_ft: 0
+      name: headon_stable_low
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 120
+  - condition:
+      name: merged
+      range_ft: 5000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - condition:
+      name: closing
+      min_fps: 600
+  - action:
+      pursuit: lead
+      lead_time_s: 0.5
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      name: approach_lead5
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 60
+  - condition:
+      name: overshoot_risk
+      closure_fps: 150
+      range_ft: 2000
+  - action:
+      pursuit: lag
+      mode: control_zone
+      cz_range_ft: 2000
+      lag_dist_ft: 1500
+      aim_above_ft: 0
+      name: overshoot_control
+- sequence:
+  - condition: one_circle
+  - condition:
+      name: merged
+      range_ft: 6000
+  - inverter:
+      condition:
+        name: below_fighting_speed
+        kcas: 230
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 700
+      name: one_circle_slow
+- sequence:
+  - condition:
+      name: foe_below
+      min_ft: 800
+  - condition:
+      name: merged
+      range_ft: 9000
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 5000
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: -2000
+      name: level_descend
+- action:
+    pursuit: pure
+    g_burst: 1.0
+    g_full_ata_deg: 20
+    aim_above_ft: 0
+    name: press_always
