@@ -1,0 +1,19 @@
+# sha1 of every UNSEEN tree at freeze time (lab/unseen.py seed 20261030)
+5e5677818b14d03216d49da286d6c97249795636  lab/archetypes/unseen4/u_press_1.yaml
+62eed4f05bb5e4a2c9de11db0e3c8f2c566c23ab  lab/archetypes/unseen4/u_press_2.yaml
+bb10f86468303b14b2e0729f874d594a74183d1a  lab/archetypes/unseen4/u_press_3.yaml
+e6f96a8d2805ecdce59d03363a6e2de4250eedbe  lab/archetypes/unseen4/u_leadturn_1.yaml
+c976a83fe3c5b4ec15d3b7265a45c660e9180673  lab/archetypes/unseen4/u_leadturn_2.yaml
+29352c24ec7db7941ef6f8948309f319750a6f58  lab/archetypes/unseen4/u_leadturn_3.yaml
+05a12ccdd22be49b83d781b0ce28eb82c1e0bf1d  lab/archetypes/unseen4/u_lagenergy_1.yaml
+c935630a75e20ffa9cbb46225da69c2a698bf3a2  lab/archetypes/unseen4/u_lagenergy_2.yaml
+771de31ac4ff96c5b0bebd15dd7a7deb560055f1  lab/archetypes/unseen4/u_lagenergy_3.yaml
+555ca247dc510d8cea8cc6ede70badb1e2833c58  lab/archetypes/unseen4/u_stablehead_1.yaml
+83410b064ded2af7f08905b665254fa6de1f4dd8  lab/archetypes/unseen4/u_stablehead_2.yaml
+6dbf5f88729db4171a22ddf6253f7fc6464d360d  lab/archetypes/unseen4/u_stablehead_3.yaml
+b6f9a63f0ac51081109ba97120d9dfd6660a31b7  lab/archetypes/unseen4/u_yoyo_1.yaml
+cc95d72b5e68ad21b9c51f98ed12ca6ac8dde18d  lab/archetypes/unseen4/u_yoyo_2.yaml
+ba0748cf32ad8ffe2c9f933ceb7c988b44d0b65a  lab/archetypes/unseen4/u_yoyo_3.yaml
+2dedd41f36a705e049c9d4ae746fe5cc2889cbec  lab/archetypes/unseen4/u_examplelike_1.yaml
+c26e205ce02cfca0c20039263d6786f79bdf2632  lab/archetypes/unseen4/u_examplelike_2.yaml
+4b7c411fa71dc660c49230a8692382bff135cf07  lab/archetypes/unseen4/u_examplelike_3.yaml

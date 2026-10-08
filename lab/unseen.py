@@ -189,7 +189,16 @@ def check():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--seed", type=int, default=None, help="generate a further independent set (default: the frozen 20261001 set)")
+    ap.add_argument("--out", default=None, help="output dir for --seed (list = <out>.txt, MANIFEST inside)")
     a = ap.parse_args()
+    if a.seed is not None or a.out:
+        if a.seed is None or not a.out:
+            ap.error("--seed and --out go together")
+        SEED = a.seed
+        OUT = os.path.join(ROOT, a.out)
+        LIST = OUT + ".txt"
+        MANIFEST = os.path.join(OUT, "MANIFEST.txt")
     if a.check:
         sys.exit(check())
     for r in generate():

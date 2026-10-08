@@ -1,0 +1,83 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261040, family yoyo) - FINAL evaluation only, never tune on it.
+agent_name: UnseenYoyo1
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 2600
+      lookahead_s: 2.5
+  - action:
+      pursuit: pure
+      g_burst: 0.75
+      aim_above_ft: 4500
+      name: recover_deck
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 45
+  - action:
+      pursuit: pure
+      g_burst: 0.9
+      g_full_ata_deg: 49
+      aim_above_ft: 150
+      track_rng_ft: 3000
+      track_ata_deg: 20
+      name: gun
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 154
+  - condition:
+      name: merged
+      range_ft: 6800
+  - action:
+      pursuit: pure
+      g_burst: 0.76
+      g_full_ata_deg: 57
+      aim_above_ft: -1900
+      name: defend
+- sequence:
+  - condition:
+      name: foe_below
+      min_ft: 1184
+  - condition:
+      name: closing
+      min_fps: 123
+  - action:
+      pursuit: lead
+      aim_above_ft: -900
+      g_burst: 0.9
+      name: yoyo_low
+- sequence:
+  - condition:
+      name: overshoot_risk
+      closure_fps: 233
+      range_ft: 1800
+  - action:
+      pursuit: lag
+      aim_above_ft: 900
+      lag_dist_ft: 1200
+      name: yoyo_high
+- sequence:
+  - condition:
+      name: foe_extending
+      closure_fps: 0
+      range_ft: 7900
+  - action:
+      pursuit: lead
+      g_burst: 0.79
+      name: rundown
+- sequence:
+  - condition:
+      name: two_circle
+  - action:
+      pursuit: lead
+      g_burst: 0.83
+      g_full_ata_deg: 48
+      name: circle
+- action:
+    name: chase
+    pursuit: pure
+    g_burst: 0.75
+    g_full_ata_deg: 29

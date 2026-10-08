@@ -1,0 +1,55 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261030, family lagenergy) - FINAL evaluation only, never tune on it.
+agent_name: UnseenLagenergy2
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 3300
+      lookahead_s: 1.5
+  - action:
+      pursuit: pure
+      g_burst: 0.8
+      aim_above_ft: 3900
+      name: recover_deck
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 0.97
+      g_full_ata_deg: 45
+      aim_above_ft: 0
+      track_rng_ft: 3000
+      track_ata_deg: 20
+      name: gun
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 145
+  - action:
+      pursuit: pure
+      g_burst: 0.51
+      name: headon
+      mode: stable
+      aim_above_ft: 0
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 151
+  - condition:
+      name: merged
+      range_ft: 7600
+  - action:
+      pursuit: pure
+      g_burst: 0.81
+      g_full_ata_deg: 41
+      aim_above_ft: 100
+      name: defend
+- action:
+    name: chase
+    pursuit: lag
+    lag_dist_ft: 3600
+    g_burst: 0.19
+    g_full_ata_deg: 75

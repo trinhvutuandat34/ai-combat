@@ -71,6 +71,17 @@ def read_list(path):
     return out
 
 
+def read_cells(path):
+    """'opponent seed side scenario' lines ('#' comments) -> [(opponent, seed, side, scenario)]."""
+    out = []
+    for body, _ in read_list(path):
+        f = body.split()
+        if len(f) != 4 or f[2] not in ("blue", "red"):
+            raise ValueError(f"{path}: bad cell line {body!r} (want: opponent seed side scenario)")
+        out.append((f[0], int(f[1]), f[2], f[3]))
+    return out
+
+
 class Files(dict):
     """path -> (content hash, snapshot path), read once. Missing files -> (None, None)."""
 
@@ -421,6 +432,10 @@ def main():
     ap.add_argument("--base", default=None)
     ap.add_argument("--per-opp", action="store_true", help="also print one line per opponent")
     ap.add_argument("--fast", action="store_true", help="run without ACMI / pass scan (no pass metrics)")
+    ap.add_argument("--cells", default=None,
+                    help="file of 'opponent seed side scenario' lines: play exactly those games per candidate (paired "
+                         "re-tests of chosen games) instead of the opps x seeds product; with --report, keep only "
+                         "those games")
     ap.add_argument("cands", nargs="*")
     a = ap.parse_args()
     files = Files()
@@ -443,12 +458,20 @@ def main():
             rows = [r for r in rows if int(r["seed"]) in keep]
         if a.scenario:
             rows = [r for r in rows if scen(r) in a.scenario]
+        if a.cells:
+            keep = set(read_cells(a.cells))
+            rows = [r for r in rows if (r["opponent"], int(r["seed"]), r["side"], scen(r)) in keep]
         report_roles(rows, a.base, a.cands or None, groups, a.per_opp)
         return 0
-    opps = [p for p, _ in read_list(a.opps)]
-    seeds = [int(s) for s, _ in read_list(a.seeds)]
-    scenarios = tuple(dict.fromkeys(a.scenario or ("neutral_duel",)))   # a repeated flag must not double the games
-    planned = plan(a.cands, opps, seeds, hashes, a.both, scenarios, a.side, a.role)
+    if a.cells:
+        cells = [x for x in read_cells(a.cells) if a.role is None or role(x[3], x[2]) == a.role]
+        planned = list(dict.fromkeys((c, hashes[c], o, hashes[o], s, sd, sc) for c in a.cands for o, s, sd, sc in cells))
+        scenarios = tuple(dict.fromkeys(x[3] for x in read_cells(a.cells)))
+    else:
+        opps = [p for p, _ in read_list(a.opps)]
+        seeds = [int(s) for s, _ in read_list(a.seeds)]
+        scenarios = tuple(dict.fromkeys(a.scenario or ("neutral_duel",)))   # a repeated flag must not double the games
+        planned = plan(a.cands, opps, seeds, hashes, a.both, scenarios, a.side, a.role)
     if a.role is not None and not planned:
         print(f"no game gives the candidate role {a.role!r} in scenarios {scenarios}")
         return 2

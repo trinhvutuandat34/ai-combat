@@ -226,10 +226,10 @@ def gen6():
     return out
 
 
-def fast_deck(look=5.0, kcas=520):
+def fast_deck(look=5.0, kcas=520, floor=3500):
     """Second deck guard for high-speed dives only (V17's 2.5 s lookahead is too short above ~600 kt)."""
     return [{"commit": {"name": "fast_deck_guard", "duration_s": 3.0, "cooldown_s": 0.0, "child": seq(
-        C("low_altitude", floor_ft=3500, lookahead_s=look), C("above_fighting_speed", kcas=kcas),
+        C("low_altitude", floor_ft=floor, lookahead_s=look), C("above_fighting_speed", kcas=kcas),
         action=dict(pursuit="pure", g_burst=0.8, aim_above_ft=4000, name="recover_fast_dive"))}}]
 
 
@@ -605,7 +605,8 @@ def build_all():
     made += [k9("y29b", dive_aim=1000), k9("z1", dive_aim=-4000, dive_kcas=450), k9("z2", dive_aim=-2500, dive_kcas=450),
              k9("z3", dive_aim=-4000, dive_kcas=500)]
     made += [k10("y30"), k10("z4", dive_aim=-2500), k10("z5", dive_aim=-4000), k10("y31", low_floor=8000, low_aim=2000)]
-    made += gen26() + gen_h() + gen28()
+    made += gen26() + gen_h() + gen28() + gen29() + gen_h2() + gen_g() + gen_hs() + gen_rv() + gen_dvh() + gen_rs() + gen_rs3()
+    made += gen_v19a()
     return made
 
 
@@ -629,6 +630,382 @@ def gen28():
     return [y29plus("dv1", ab_dive_break()),
             y29plus("dv2", ab_dive_break(dive_aim=-3000, dive_dur=4.0, brk_aim=-800, brk_gf=72)),
             y29plus("dv3", ab_dive_break(dive_dur=2.0, brk=False))]
+
+
+def y29fd(name, kcas=450, look=5.0, floor=3500):
+    """y29 with the fast-dive deck guard armed from `kcas` (520 missed a 516-kt lag-break dive from 5,500 ft)."""
+    G = ("before", "gun_track")
+    B = ("before", "def_break_lag")
+    tail = lambda: NOT(C("is_head_on", hca_deg=90))
+    rg = rd_gun3(); rg[0]["sequence"].insert(1, tail())
+    rc = [seq(C("behind_foe", aspect_deg=60), tail(), NOT(C("merged", range_ft=3000)),
+              NOT({"sequence": [C("closing", min_fps=200), C("merged", range_ft=5000), C("foe_banked", min_deg=45)]}),
+              NOT({"sequence": [C("foe_diving", min_fps=200), C("merged", range_ft=6000)]}),
+              action=dict(pursuit="rundown", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=1000, name="rd_chase"))]
+    br = [(("after", "deck_guard"), fast_deck(look=look, kcas=kcas, floor=floor)), (B, rev3(16000, aim=0) + ext4()), (G, rg + rc)]
+    return build2(name, br)
+
+
+def gen29():
+    return [y29fd("y29d", 450), y29fd("y29e", 420), y29fd("y29f", 450, 4.0),
+            y29fd("y29g", 450, 8.0, 4000), y29fd("y29h", 420, 6.0, 4000)]
+
+
+def gen_h2():
+    """head-on approach lead-time sweep (g_full_ata_deg cannot go below 20)."""
+    base = yaml.safe_load(open(os.path.join(OUT, "y29.yaml"), encoding="utf-8"))
+    from aircombat.engine.factory import load_policy
+    out = []
+    for name, lead in (("h5", 1.0), ("h6", 1.5), ("h7", 0.8)):
+        t = copy.deepcopy(base)
+        t["selector"][idx(t, "approach_lead5")]["sequence"][-1]["action"]["lead_time_s"] = lead
+        t["agent_name"] = "R4_" + name
+        p = os.path.join(OUT, name + ".yaml")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("# head-on approach variant %s of y29 (approach lead %.1f s)\n" % (name, lead))
+            yaml.safe_dump(t, f, sort_keys=False)
+        load_policy(p)
+        out.append(p)
+    return out
+
+
+
+def gen_g():
+    """gunnery precision (damage uses ATA to the CURRENT target position, tiers <2/10/20/30 deg): small leads that
+    cancel the guidance lag in the window (gun_track) and/or on the head-on approach (approach_lead5)."""
+    base = yaml.safe_load(open(os.path.join(OUT, "y29.yaml"), encoding="utf-8"))
+    from aircombat.engine.factory import load_policy
+    out = []
+    for name, gt_lead, ap in (("g1", 0.15, None), ("g2", 0.3, None), ("g3", 0.15, "pure"), ("g4", 0.15, 0.2),
+                              ("g5", None, "pure"), ("g6", 0.1, "pure")):
+        t = copy.deepcopy(base)
+        if gt_lead is not None:
+            a = t["selector"][idx(t, "gun_track")]["sequence"][-1]["action"]
+            a["pursuit"] = "lead"; a["lead_time_s"] = gt_lead
+        if ap is not None:
+            a = t["selector"][idx(t, "approach_lead5")]["sequence"][-1]["action"]
+            if ap == "pure":
+                a.pop("lead_time_s", None); a["pursuit"] = "pure"
+            else:
+                a["lead_time_s"] = ap
+        t["agent_name"] = "R4_" + name
+        p = os.path.join(OUT, name + ".yaml")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("# gunnery variant %s of y29 (gun_track lead %s, approach %s)\n" % (name, gt_lead, ap))
+            yaml.safe_dump(t, f, sort_keys=False)
+        load_policy(p)
+        out.append(p)
+    return out
+
+
+def gen_hs():
+    """stable (regulator-free) pure tracking only on near-straight head-on passes (HCA >= hca): the training centre's
+    red_rl wins those passes at ~1 deg window-entry ATA while our 0.5 s lead approach drifts to ~9 deg. Oblique
+    neutral passes keep y29's lead approach (stable everywhere, h2, lost 61 of 310 neutral games)."""
+    base = yaml.safe_load(open(os.path.join(OUT, "y29.yaml"), encoding="utf-8"))
+    from aircombat.engine.factory import load_policy
+    out = []
+    for name, hca, gun in (("hs1", 165, False), ("hs2", 170, False), ("hs3", 160, False), ("hs4", 165, True)):
+        t = copy.deepcopy(base)
+        i = idx(t, "approach_lead5")
+        t["selector"][i:i] = [seq(C("is_head_on", hca_deg=hca), C("merged", range_ft=8000),
+                                  NOT(C("merged", range_ft=3000)), C("closing", min_fps=600),
+                                  action=dict(pursuit="pure", mode="stable", g_burst=1.0, aim_above_ft=0,
+                                              name="approach_stable"))]
+        if gun:
+            j = idx(t, "gun_track")
+            t["selector"][j:j] = [seq(C("in_gun_envelope", range_ft=3000, ata_deg=30), C("is_head_on", hca_deg=hca),
+                                      action=dict(pursuit="pure", mode="stable", g_burst=1.0, aim_above_ft=0,
+                                                  name="gun_stable_ho"))]
+        t["agent_name"] = "R4_" + name
+        p = os.path.join(OUT, name + ".yaml")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("# straight-head-on stable variant %s of y29 (HCA >= %d%s)\n" % (name, hca, ", stable gun" if gun else ""))
+            yaml.safe_dump(t, f, sort_keys=False)
+        load_policy(p)
+        out.append(p)
+    return out
+
+
+def rev_fast(kcas=600, rng=10000, dur=8.0):
+    """reverse early when we are already fast (a 16 kft reversal at ~670 kt became a split-S to 3.4 kft - real
+    tactician pd s127047882): same lead turn, triggered by our speed once outside rng."""
+    a = dict(pursuit="lead", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=0, name="reverse_fast")
+    return [{"commit": {"name": "reverse_fast", "duration_s": dur, "cooldown_s": 0.0, "child": seq(
+        C("is_defensive", aspect_deg=120), C("nose_far", ata_deg=120), C("above_fighting_speed", kcas=kcas),
+        NOT(C("merged", range_ft=rng)), action=a)}}]
+
+
+def gen_rv():
+    return [y29plus("rv1", rev_fast(600, 10000)), y29plus("rv2", rev_fast(560, 9000)),
+            y29plus("rv3", ab_dive_break() + rev_fast(600, 10000))]
+
+
+def gen_dvh():
+    """dv3 + head-on approach without the 0.5 s lead (post-reversal defensive passes are straight head-on passes,
+    where the lead drags the nose ~9 deg off the current target position - real red_rl head-on replays)."""
+    base = yaml.safe_load(open(os.path.join(OUT, "dv3.yaml"), encoding="utf-8"))
+    from aircombat.engine.factory import load_policy
+    out = []
+    for name, ap in (("dvh1", "pure"), ("dvh4", 0.2)):
+        t = copy.deepcopy(base)
+        a = t["selector"][idx(t, "approach_lead5")]["sequence"][-1]["action"]
+        if ap == "pure":
+            a.pop("lead_time_s", None); a["pursuit"] = "pure"
+        else:
+            a["lead_time_s"] = ap
+        t["agent_name"] = "R4_" + name
+        p = os.path.join(OUT, name + ".yaml")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("# dv3 + approach %s (%s)\n" % (ap, name))
+            yaml.safe_dump(t, f, sort_keys=False)
+        load_policy(p)
+        out.append(p)
+    return out
+
+
+def ext5(r_in=4000, r_out=16000, aim=1000, close_fps=150, close_rng=5500, after_kcas=390):
+    """ext4 with every threshold exposed (search space for gen_rs)."""
+    return ext4(r_in=r_in, r_out=r_out, aim=aim, close_fps=close_fps, close_rng=close_rng, after_kcas=after_kcas)
+
+
+def rs_cfg(rng):
+    return dict(ext_aim=rng.choice([0, 500, 1000, 2000]), r_in=rng.choice([3200, 3600, 4000, 4500]),
+                close_fps=rng.choice([100, 150, 200]), close_rng=rng.choice([5000, 5500, 6500]),
+                after_kcas=rng.choice([360, 390, 420]), dive_dur=rng.choice([0, 2, 3]),
+                dive_aim=rng.choice([-2000, -4000]), r_out=rng.choice([14000, 16000, 18000]))
+
+
+def rs_build(name, c):
+    """y29plus-style candidate from a search config (defense branches only; offense identical to y29/dv3)."""
+    B = ("before", "def_break_lag")
+    G = ("before", "gun_track")
+    tail = lambda: NOT(C("is_head_on", hca_deg=90))
+    rg = rd_gun3(); rg[0]["sequence"].insert(1, tail())
+    rc = [seq(C("behind_foe", aspect_deg=60), tail(), NOT(C("merged", range_ft=3000)),
+              NOT({"sequence": [C("closing", min_fps=200), C("merged", range_ft=5000), C("foe_banked", min_deg=45)]}),
+              NOT({"sequence": [C("foe_diving", min_fps=200), C("merged", range_ft=6000)]}),
+              action=dict(pursuit="rundown", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=1000, name="rd_chase"))]
+    dive = []
+    if c["dive_dur"]:
+        dive = [{"commit": {"name": "ab_dive", "duration_s": float(c["dive_dur"]), "cooldown_s": 30.0, "child": seq(
+            C("is_defensive", aspect_deg=120), C("nose_far", ata_deg=120), C("above_fighting_speed", kcas=c["after_kcas"]),
+            C("closing", min_fps=c["close_fps"]), C("merged", range_ft=c["close_rng"]),
+            NOT(C("low_altitude", floor_ft=9000, lookahead_s=0.0)),
+            action=dict(pursuit="extend", aim_above_ft=c["dive_aim"], name="ab_dive"))}}]
+    defb = dive + rev3(c["r_out"], aim=0) + ext5(r_in=c["r_in"], r_out=c["r_out"], aim=c["ext_aim"],
+                                                   close_fps=c["close_fps"], close_rng=c["close_rng"],
+                                                   after_kcas=c["after_kcas"])
+    br = [(("after", "deck_guard"), fast_deck()), (B, defb), (G, rg + rc)]
+    return build2(name, br)
+
+
+def gen_rs(n=40, seed=20261007):
+    """random search over the defensive parameters (fixed RNG -> reproducible); rs00 = dv3's settings."""
+    import random as _r
+    rng = _r.Random(seed)
+    out = [rs_build("rs00", dict(ext_aim=1000, r_in=4000, close_fps=150, close_rng=5500, after_kcas=390,
+                                 dive_dur=2, dive_aim=-4000, r_out=16000))]
+    for i in range(1, n):
+        out.append(rs_build(f"rs{i:02d}", rs_cfg(rng)))
+    return out
+
+
+RS26 = dict(ext_aim=1000, r_in=3600, close_fps=100, close_rng=5500, after_kcas=390, dive_dur=3, dive_aim=-2000,
+            r_out=16000)
+
+
+def gen_rs3():
+    """stage 3: one-parameter neighbours of the stage-2 winner rs26."""
+    nb = [("r_in", 3400), ("r_in", 3800), ("close_fps", 80), ("close_fps", 120), ("close_rng", 5000),
+          ("close_rng", 6000), ("dive_dur", 2), ("dive_dur", 4), ("dive_aim", -1500), ("dive_aim", -2500),
+          ("dive_aim", -3000), ("ext_aim", 500), ("ext_aim", 1500), ("after_kcas", 360), ("after_kcas", 420),
+          ("r_out", 14000), ("r_out", 18000), ("dive_dur", 0)]
+    out = []
+    for i, (k, val) in enumerate(nb):
+        c = dict(RS26); c[k] = val
+        out.append(rs_build(f"rt{i:02d}", c))
+    return out
+
+# ---- V19 work (2026-10-07 night): transforms of the ApexV18 file itself ----
+V18 = os.path.join(ROOT, "my_agents", "SUBMIT_apex_v18.yaml")
+
+
+def find_action(node, name):
+    """the action dict named `name` anywhere under node (None if absent)."""
+    if isinstance(node, dict):
+        a = node.get("action")
+        if isinstance(a, dict) and a.get("name") == name:
+            return a
+        node = list(node.values())
+    if isinstance(node, list):
+        for v_ in node:
+            r = find_action(v_, name)
+            if r is not None:
+                return r
+    return None
+
+
+def v18x(name, note, *fns):
+    """ApexV18 + transforms (each fn edits the tree in place)."""
+    t = yaml.safe_load(open(V18, encoding="utf-8"))
+    for fn in fns:
+        fn(t)
+    t["agent_name"] = "R4_" + name
+    os.makedirs(OUT, exist_ok=True)
+    p = os.path.join(OUT, name + ".yaml")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(f"# ApexV18 variant {name}: {note}\n")
+        yaml.safe_dump(t, f, sort_keys=False)
+    from aircombat.engine.factory import load_policy
+    load_policy(p)
+    return p
+
+
+def deck_rear(aim=3000):
+    """V17's deck guards pure-pursue a point 4,000 ft above the FOE. With the foe in our rear hemisphere that point
+    is behind us, and the controller's shortest rotation to it can run nose-DOWN through the vertical (FINAL3
+    hard-deck losses: u_press_3__rundown s308373719, pitch -54 -> -81 deg under recover_fast_dive, crash at 63 s).
+    Foe behind (ATA >= 90): recover with `extend` instead - horizontal aim away from the foe (= ahead of us),
+    vertical aim `aim` ft above OUR altitude, full G."""
+    def fn(t):
+        for g, act_name in (("fast_deck_guard", "recover_fast_rear"), ("deck_guard", "recover_rear")):
+            i = idx(t, g)
+            n = copy.deepcopy(t["selector"][i])
+            n["commit"]["name"] = g + "_rear"
+            sq = n["commit"]["child"]["sequence"]
+            sq.insert(1, C("nose_far", ata_deg=90))
+            sq[-1] = {"action": dict(pursuit="extend", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=aim,
+                                     name=act_name)}
+            t["selector"].insert(i, n)
+    return fn
+
+
+def brk(aim=None, pursuit=None, lag=None):
+    """def_break_lag settings (V18: lag 3,000 ft behind the attacker, aim -500 ft)."""
+    def fn(t):
+        a = find_action(t, "def_break_lag")
+        if aim is not None:
+            a["aim_above_ft"] = aim
+        if pursuit is not None:
+            a["pursuit"] = pursuit
+            if pursuit != "lag":
+                a.pop("lag_dist_ft", None)
+        if lag is not None:
+            a["lag_dist_ft"] = lag
+    return fn
+
+
+def doct(**kw):
+    """doctrine overrides (ApexV18 runs on the defaults)."""
+    def fn(t):
+        t.setdefault("doctrine", {}).update(kw)
+    return fn
+
+
+def approach_pure_ho(hca=160):
+    """approach_lead5 (lead 0.5 s, 3-5 kft) only on oblique passes: in a straight head-on (HCA >= hca) keep pure.
+    V18 vs u_leadturn_2 s841091593: pure (press_always) had ATA 1.3 deg at 5.0 kft, the 0.5 s lead dragged it to
+    12 deg at window entry and rolled us inverted, then gun_track (pure) rolled 170 deg back during the pass (ATA
+    12 -> 28 deg; tier 0.75 -> 0.25) - the same drift as the real red_rl head-on losses (acmi14/15)."""
+    def fn(t):
+        sq = t["selector"][idx(t, "approach_lead5")]["sequence"]
+        sq.insert(0, NOT(C("is_head_on", hca_deg=hca)))
+    return fn
+
+
+def gun_stable_ho(hca=160):
+    """inside the gun window on a straight head-on pass (HCA >= hca) track with mode stable (signed pitch, level-
+    priority roll): the pure regulator keeps re-rolling the lift vector onto the error while the target corkscrews
+    around the nose (hp1 s841091593: roll 45 -> -115 deg through the pass at 0.2-1.1 G, ATA stuck at 7-10 deg)."""
+    def fn(t):
+        j = idx(t, "gun_track")
+        t["selector"][j:j] = [seq(C("in_gun_envelope", range_ft=3000, ata_deg=30), C("is_head_on", hca_deg=hca),
+                                  action=dict(pursuit="pure", mode="stable", g_burst=1.0, aim_above_ft=0,
+                                              name="gun_stable_ho"))]
+    return fn
+
+
+def deck_floor(floor):
+    """both deck guards' floor_ft (V18: 3,500). d1/bm15 (10-08) showed deck-area behaviour is worth +-5 % of defense
+    wins - V18's dives also lure attackers into the ground - so probe the floor itself both ways."""
+    def fn(t):
+        for g in ("deck_guard", "fast_deck_guard"):
+            t["selector"][idx(t, g)]["commit"]["child"]["sequence"][0]["condition"]["floor_ft"] = floor
+    return fn
+
+
+def deck_slow(floor, look=None):
+    """only the normal deck guard (look 2.5 s) moves: dl25's fast-dive crash (FINAL4 offense u_leadturn_1__snip
+    s3611282699: 696 kt at -78 deg, the >520 KCAS guard fired at 7.5 kft = 1.5 s later than with V18's 3,500 floor)
+    shows the high-speed guard must keep 3,500 ft; the lure works in slower, shallower low fights."""
+    def fn(t):
+        c = t["selector"][idx(t, "deck_guard")]["commit"]["child"]["sequence"][0]["condition"]
+        c["floor_ft"] = floor
+        if look is not None:
+            c["lookahead_s"] = look
+    return fn
+
+
+def low_break(floor=8000, aim=1000):
+    """def_break_lag split-S's at low altitude: ds25 vs r2final2 u_yoyo_3__snip s3954046779 broke at 5.2 kft / 520 kt
+    into pitch -70 deg and the deck guard could not pull out (V18 crashes there identically). Below `floor` the break
+    aims `aim` ft ABOVE the attacker (level / nose-high break) instead of V18's -500."""
+    def fn(t):
+        i = idx(t, "def_break_lag")
+        n = copy.deepcopy(t["selector"][i])
+        sq = n["sequence"]
+        sq.insert(0, C("low_altitude", floor_ft=floor, lookahead_s=0.0))
+        sq[-1]["action"]["aim_above_ft"] = aim
+        sq[-1]["action"]["name"] = "def_break_low"
+        t["selector"].insert(i, n)
+    return fn
+
+
+def fast_rear(aim=3000):
+    """d1's extend recovery for the >520 KCAS guard only (the slow guard keeps V18's pull toward the foe, which
+    lures attackers into the deck): with the foe behind, recover_fast_dive pulls through the vertical."""
+    def fn(t):
+        i = idx(t, "fast_deck_guard")
+        n = copy.deepcopy(t["selector"][i])
+        n["commit"]["name"] = "fast_deck_guard_rear"
+        sq = n["commit"]["child"]["sequence"]
+        sq.insert(1, C("nose_far", ata_deg=90))
+        sq[-1] = {"action": dict(pursuit="extend", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=aim,
+                                 name="recover_fast_rear")}
+        t["selector"].insert(i, n)
+    return fn
+
+
+def gen_v19a():
+    return [v18x("d1", "deck guard: extend recovery (+3,000 ft) when the foe is behind", deck_rear(3000)),
+            v18x("d2", "deck guard: extend recovery (+5,000 ft) when the foe is behind", deck_rear(5000)),
+            v18x("b0", "def_break_lag aim 0", brk(aim=0)),
+            v18x("bm15", "def_break_lag aim -1,500", brk(aim=-1500)),
+            v18x("bp10", "def_break_lag aim +1,000", brk(aim=1000)),
+            v18x("bpu", "def break = pure on the attacker, aim -1,000", brk(aim=-1000, pursuit="pure")),
+            v18x("eb8", "doctrine energy_backoff_floor 0.8 (less G cut below 325 KCAS)", doct(energy_backoff_floor=0.8)),
+            v18x("eb3", "doctrine energy_backoff_floor 0.3", doct(energy_backoff_floor=0.3)),
+            v18x("hp1", "approach_lead5 only when HCA < 160 (straight head-on stays pure)", approach_pure_ho(160)),
+            v18x("hp2", "approach_lead5 only when HCA < 150", approach_pure_ho(150)),
+            v18x("hp3", "approach_lead5 only when HCA < 170", approach_pure_ho(170)),
+            v18x("hps", "hp1 + stable gun tracking on straight head-on passes (HCA >= 160)", approach_pure_ho(160),
+                 gun_stable_ho(160)),
+            v18x("gs", "stable gun tracking on straight head-on passes (HCA >= 160) only", gun_stable_ho(160)),
+            v18x("dl30", "deck guards floor 3,000 ft (V18 3,500)", deck_floor(3000)),
+            v18x("dl40", "deck guards floor 4,000 ft", deck_floor(4000)),
+            v18x("dl25", "deck guards floor 2,500 ft", deck_floor(2500)),
+            v18x("dl275", "deck guards floor 2,750 ft", deck_floor(2750)),
+            v18x("ds25", "normal deck guard floor 2,500 ft (fast-dive guard stays 3,500)", deck_slow(2500)),
+            v18x("ds30", "normal deck guard floor 3,000 ft (fast-dive guard stays 3,500)", deck_slow(3000)),
+            v18x("ds25l", "normal deck guard floor 2,500 ft look 3.5 s (fast-dive guard stays 3,500)",
+                 deck_slow(2500, 3.5)),
+            v18x("ds225", "normal deck guard floor 2,250 ft (fast-dive guard stays 3,500)", deck_slow(2250)),
+            v18x("ds20", "normal deck guard floor 2,000 ft (fast-dive guard stays 3,500)", deck_slow(2000)),
+            v18x("dsb", "ds25 + level break below 8,000 ft (aim +1,000 over the attacker)", deck_slow(2500), low_break()),
+            v18x("dsf", "ds25 + extend recovery for the fast-dive guard when the foe is behind", deck_slow(2500),
+                 fast_rear())]
+
 
 if __name__ == "__main__":
     if "--all" in sys.argv:
