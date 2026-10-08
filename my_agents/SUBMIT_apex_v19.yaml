@@ -11,7 +11,7 @@
 # LAB: lossA (506 paired cells) weighted net +50 +- 21 defense wins, offense re-test 719-0 (25 % of FINAL..WIDE).
 # FINAL5, one shot (frozen unseen zoo lab/archetypes/r2final5: 18 unseen trees + 18 extend/rundown adopters + 4
 #   runners, x 20 unused seeds lab/seeds/final5_20.txt, both roles, 3,200 games, paired vs ApexV18):
-#     offense 800-0-0 (V18 800-0-0); defense 668-85-47X HP +59.3 (V18 643-110-46X HP +55.1), +36/-11 wins;
+#     offense 800-0-0 (V18 800-0-0); defense 668-0-85-47X HP +59.3 (V18 643-1-110-46X HP +55.1), +36/-11 wins;
 #     points 4404 (4330), HP diff +79.5 (+77.4); live games 797-0-3 (798-0-2), points/pair 5.50 (5.41),
 #     HP/pair +159.0 (+154.8). Training-centre lab battery 117 39-0-1 HP +67.4 (V18 117).
 #

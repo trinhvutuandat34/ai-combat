@@ -213,5 +213,5 @@ by `wnet.py`). Re-running V18 reproduced 40/40 stored games exactly.
 | **ds25** | **normal deck-guard floor 2,500, fast guard stays 3,500** | lossA +50 +- 21, offense 719-0 |
 
 FINAL5 (fresh zoo r2final5 x unused seeds final5_20, both roles, 3,200 games): ds25 offense 800-0 (V18 800-0),
-defense 668-85-47X (643-110-46X, +36/-11), points 4404 (4330), HP diff +79.5 (+77.4), live games 797-0-3
+defense 668-0-85-47X (643-1-110-46X, +36/-11), points 4404 (4330), HP diff +79.5 (+77.4), live games 797-0-3
 (798-0-2). Released as `my_agents/SUBMIT_apex_v19.yaml`. FINAL3, FINAL4 and FINAL5 are spent.
