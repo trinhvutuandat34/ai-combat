@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$cand)
 # V19 release gate: fresh FINAL5 (lab/archetypes/r2final5 x lab/seeds/final5_20, both roles, paired vs ApexV18) + battery
-while (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'chain4[0-9]' }) { Start-Sleep 30 }
+while (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'chain4[0-5]' }) { Start-Sleep 30 }
 Set-Location "D:\ai-combat-sdk2"
 $py = "D:\ai-combat-sdk2\.venv\Scripts\python.exe"
 & $py lab/r2_tools/mk_r4.py --all | Out-Null   # candidates are git-ignored: rebuild them first (deterministic)

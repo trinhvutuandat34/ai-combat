@@ -606,7 +606,7 @@ def build_all():
              k9("z3", dive_aim=-4000, dive_kcas=500)]
     made += [k10("y30"), k10("z4", dive_aim=-2500), k10("z5", dive_aim=-4000), k10("y31", low_floor=8000, low_aim=2000)]
     made += gen26() + gen_h() + gen28() + gen29() + gen_h2() + gen_g() + gen_hs() + gen_rv() + gen_dvh() + gen_rs() + gen_rs3()
-    made += gen_v19a()
+    made += gen_v19a() + gen_v20a() + gen_v20b() + gen_v20c() + gen_v20d() + gen_v20e() + gen_v20f() + gen_v20g() + gen_v20h() + gen_v20i() + gen_v20j() + gen_v20k() + gen_v20l() + gen_v20m()
     return made
 
 
@@ -977,6 +977,54 @@ def fast_rear(aim=3000):
     return fn
 
 
+V19 = os.path.join(ROOT, "my_agents", "SUBMIT_apex_v19.yaml")
+
+
+def v19x(name, note, *fns):
+    """ApexV19 + transforms (each fn edits the tree in place)."""
+    t = yaml.safe_load(open(V19, encoding="utf-8"))
+    for fn in fns:
+        fn(t)
+    t["agent_name"] = "R4_" + name
+    os.makedirs(OUT, exist_ok=True)
+    p = os.path.join(OUT, name + ".yaml")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(f"# ApexV19 variant {name}: {note}\n")
+        yaml.safe_dump(t, f, sort_keys=False)
+    from aircombat.engine.factory import load_policy
+    load_policy(p)
+    return p
+
+
+def low_yoyo_turn(aim=-1500, close=50, rng=5000, kcas=350, bank=45):
+    """low_yoyo only in a TURNING stalemate (foe banked >= `bank`, we below `kcas` KCAS): the ungated version lost
+    43 of 719 offense wins (offA) - at the end of rundowns on runners/extenders closure stalls too, and diving below
+    them lets them escape (no-contact)."""
+    def fn(t):
+        i = idx(t, "rd_chase")
+        t["selector"][i:i] = [seq(C("behind_foe", aspect_deg=60), NOT(C("is_head_on", hca_deg=90)),
+                                  C("merged", range_ft=rng), NOT(C("merged", range_ft=3000)),
+                                  NOT(C("closing", min_fps=close)), C("foe_banked", min_deg=bank),
+                                  C("below_fighting_speed", kcas=kcas),
+                                  action=dict(pursuit="rundown", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=aim,
+                                              name="rd_low_yoyo"))]
+    return fn
+
+
+def low_yoyo(aim=-1500, close=50, rng=5000):
+    """offense stalemate breaker: behind the foe, 3,000-`rng` ft, not closing >= `close` fps -> rundown aimed BELOW
+    the foe (low yo-yo: trade altitude for closure, cut inside). FINAL6 u_stablehead_1 s2400941846: 290 s of rd_chase
+    (aim +1,000) at 240-290 kt vs a 310-330 kt lag-turning defender, 3.4-4.0 kft, never in range -> no-contact."""
+    def fn(t):
+        i = idx(t, "rd_chase")
+        t["selector"][i:i] = [seq(C("behind_foe", aspect_deg=60), NOT(C("is_head_on", hca_deg=90)),
+                                  C("merged", range_ft=rng), NOT(C("merged", range_ft=3000)),
+                                  NOT(C("closing", min_fps=close)),
+                                  action=dict(pursuit="rundown", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=aim,
+                                              name="rd_low_yoyo"))]
+    return fn
+
+
 def gen_v19a():
     return [v18x("d1", "deck guard: extend recovery (+3,000 ft) when the foe is behind", deck_rear(3000)),
             v18x("d2", "deck guard: extend recovery (+5,000 ft) when the foe is behind", deck_rear(5000)),
@@ -1004,7 +1052,315 @@ def gen_v19a():
             v18x("ds20", "normal deck guard floor 2,000 ft (fast-dive guard stays 3,500)", deck_slow(2000)),
             v18x("dsb", "ds25 + level break below 8,000 ft (aim +1,000 over the attacker)", deck_slow(2500), low_break()),
             v18x("dsf", "ds25 + extend recovery for the fast-dive guard when the foe is behind", deck_slow(2500),
-                 fast_rear())]
+                 fast_rear()),
+            v19x("ly15", "offense low yo-yo (rundown aim -1,500) when behind, 3-5 kft, not closing", low_yoyo(-1500)),
+            v19x("ly30", "offense low yo-yo (rundown aim -3,000) when behind, 3-5 kft, not closing", low_yoyo(-3000)),
+            v19x("ly0", "offense rundown aim 0 when behind, 3-5 kft, not closing", low_yoyo(0)),
+            v19x("lt15", "low yo-yo -1,500 only in a turning stalemate (foe banked 45, we < 350 KCAS)",
+                 low_yoyo_turn(-1500)),
+            v19x("lt30", "low yo-yo -3,000 only in a turning stalemate (foe banked 45, we < 350 KCAS)",
+                 low_yoyo_turn(-3000))]
+
+
+# ---- V20 (2026-10-09, real ApexV19 training-centre replays acmi16) ----
+def _ext_abort(t):
+    """the ext_escape abort sub-gate [above_fighting_speed 390, closing 150 fps, merged 5,500] (inverter item)."""
+    sq = t["selector"][idx(t, "ext_escape")]["sequence"]
+    for i, c in enumerate(sq):
+        inner = c.get("inverter", {}).get("sequence") if isinstance(c, dict) else None
+        if inner and any(x.get("condition", {}).get("name") == "closing" for x in inner if isinstance(x, dict)):
+            return sq, i, inner
+    raise KeyError("ext_escape abort gate")
+
+
+def abort_kcas(kcas):
+    """ext_escape abort speed 390 -> `kcas`. The defensive break regulates to fighting_kts_hi (375 KCAS), so with
+    390 an aborted extension re-arms as soon as the break slows us: ext_escape and def_break_lag alternate every
+    0.3 s (dwell) from ~4.9 to ~3.6 kft - neither running nor turning (real red_rl pd s296029404 5.5-10.2 s, then
+    -77 HP at 12.6-16.2 s; lab u_stablehead_2__early s4027091524 4.5-9.5 s, killed at 21 s). Below 375 the abort
+    stays true through the break."""
+    def fn(t):
+        _, _, inner = _ext_abort(t)
+        for x in inner:
+            if x.get("condition", {}).get("name") == "above_fighting_speed":
+                x["condition"]["kcas"] = kcas
+    return fn
+
+
+def abort_drop():
+    """no fast-closure abort: extend until 4,000 ft (reference arm)."""
+    def fn(t):
+        sq, i, _ = _ext_abort(t)
+        del sq[i]
+    return fn
+
+
+def abort_commit(dur=5.0):
+    """when the extension is aborted (same gate as V19), commit to the break for `dur` s so it cannot chatter."""
+    def fn(t):
+        brk = copy.deepcopy(t["selector"][idx(t, "def_break_lag")]["sequence"][-1]["action"])
+        brk["name"] = "brk_abort"
+        node = {"commit": {"name": "brk_abort", "duration_s": dur, "cooldown_s": 0.0, "child": seq(
+            C("is_defensive", aspect_deg=120), C("nose_far", ata_deg=120), NOT(C("merged", range_ft=4000)),
+            C("merged", range_ft=5500), C("above_fighting_speed", kcas=390), C("closing", min_fps=150),
+            action=brk)}}
+        i = idx(t, "ext_escape")
+        t["selector"][i:i] = [node]
+    return fn
+
+
+def ho_pure(hca=165, rng=6500, stable=False):
+    """straight head-on approach (HCA >= hca, 3,000-`rng` ft, closing 600 fps): keep PURE aim on the target's current
+    position. Damage uses ATA to the current position (tiers <2/10/20/30 deg). Real V19 head-on first passes: our mean
+    window ATA 3.8-11.2 deg (tier 0.75, 47-53 HP) in 10/10 games; red_rl 1.2-2.0 deg (65 HP). red_rl s2802846966:
+    press_always ATA 0.1-0.4 deg at 6-7 kft, then one_circle_slow (aim +700) 4.5 deg at 5.2 kft and approach_lead5
+    (lead 0.5 s) 10.6 deg at 4.3 kft, window 7.7 -> 6.8 deg."""
+    def fn(t):
+        a = dict(pursuit="pure", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=0, name="ho_pure")
+        if stable:
+            a = dict(pursuit="pure", mode="stable", g_burst=1.0, aim_above_ft=0, name="ho_pure")
+        i = idx(t, "headon_stable_low")
+        t["selector"][i:i] = [seq(C("is_head_on", hca_deg=hca), C("merged", range_ft=rng),
+                                  NOT(C("merged", range_ft=3000)), C("closing", min_fps=600), action=a)]
+    return fn
+
+
+def gen_v20a():
+    return [v19x("a360", "ext_escape abort speed 390 -> 360 KCAS (sticky abort)", abort_kcas(360)),
+            v19x("a340", "ext_escape abort speed 390 -> 340 KCAS (early sticky abort)", abort_kcas(340)),
+            v19x("a350", "ext_escape abort speed 390 -> 350 KCAS (sticky abort)", abort_kcas(350)),
+            v19x("a370", "ext_escape abort speed 390 -> 370 KCAS (sticky abort, just below the break's 375)", abort_kcas(370)),
+            v19x("ac5", "commit 5 s to the break when the extension aborts", abort_commit(5.0)),
+            v19x("anb", "no fast-closure extension abort (extend to 4,000 ft)", abort_drop()),
+            v19x("hp65", "straight head-on (HCA >= 165, 3-6.5 kft) pure, no lead / no one_circle aim", ho_pure()),
+            v19x("hs65", "straight head-on (HCA >= 165, 3-6.5 kft) pure stable", ho_pure(stable=True)),
+            v19x("hpg", "hp65 + stable gun tracking on straight head-on passes (HCA >= 165)", ho_pure(),
+                 gun_stable_ho(165))]
+
+
+def nose_on_pure(ata=8, hca=120, rng=6500):
+    """head-on approach with the nose ALREADY on the target (ATA < `ata`): keep pure aim instead of switching to the
+    0.5 s lead approach / one_circle aim +700 (both move the nose off the current position, which is what the gun
+    damage uses). Lead stays for passes where the nose is still far (oblique neutral merges: stable-everywhere h2 lost
+    61/310 neutral wins, plain pure h1 +3/-3). Real V19: adaptive headon s3630558635 2nd pass ATA 2.4 deg at 5.3 kft ->
+    approach_lead5 18 -> 30 deg at window entry, took 44 HP for 0 dealt; red_rl headon s2802846966 0.1 -> 10.6 deg."""
+    def fn(t):
+        i = idx(t, "headon_stable_low")
+        t["selector"][i:i] = [seq(C("is_head_on", hca_deg=hca), C("merged", range_ft=rng),
+                                  NOT(C("merged", range_ft=3000)), C("closing", min_fps=600),
+                                  NOT(C("nose_far", ata_deg=ata)),
+                                  action=dict(pursuit="pure", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=0,
+                                              name="ho_nose_on"))]
+    return fn
+
+
+def gen_v20b():
+    return [v19x("np8", "nose-on head-on approach (ATA < 8, HCA >= 120, 3-6.5 kft) keeps pure aim", nose_on_pure(8)),
+            v19x("np5", "nose-on head-on approach (ATA < 5, HCA >= 120, 3-6.5 kft) keeps pure aim", nose_on_pure(5)),
+            v19x("np12", "nose-on head-on approach (ATA < 12, HCA >= 120, 3-6.5 kft) keeps pure aim", nose_on_pure(12))]
+
+
+def nose_on_stable(ata=8, hca=120, rng=6500):
+    """nose_on_pure with mode stable (signed pitch, level-priority roll): the regulator-free tracker that holds ~1 deg
+    on a straight pass (hs65 vs ApexV19 mirror head-on 19-1, window-entry ATA 1.1 vs 7.3 deg). Gated on the nose
+    already being on (ATA < `ata`) so oblique merges keep the lead turn (stable for every HCA >= 120, h2, lost 61/310
+    neutral wins)."""
+    def fn(t):
+        i = idx(t, "headon_stable_low")
+        t["selector"][i:i] = [seq(C("is_head_on", hca_deg=hca), C("merged", range_ft=rng),
+                                  NOT(C("merged", range_ft=3000)), C("closing", min_fps=600),
+                                  NOT(C("nose_far", ata_deg=ata)),
+                                  action=dict(pursuit="pure", mode="stable", g_burst=1.0, aim_above_ft=0,
+                                              name="ho_nose_on"))]
+    return fn
+
+
+def gen_v20c():
+    return [v19x("ns8", "nose-on head-on approach (ATA < 8, HCA >= 120, 3-6.5 kft) pure stable", nose_on_stable(8)),
+            v19x("ns5", "nose-on head-on approach (ATA < 5, HCA >= 120, 3-6.5 kft) pure stable", nose_on_stable(5)),
+            v19x("hs60", "straight head-on (HCA >= 160, 3-6.5 kft) pure stable", ho_pure(hca=160, stable=True)),
+            v19x("hs70", "straight head-on (HCA >= 170, 3-6.5 kft) pure stable", ho_pure(hca=170, stable=True)),
+            v19x("hs65n", "straight head-on (HCA >= 165, 3-5 kft) pure stable", ho_pure(rng=5000, stable=True))]
+
+
+def abort_zoom(dur=4.0, aim=4000):
+    """when the extension aborts (V19 gate), commit `dur` s to an AB zoom (rundown aimed `aim` ft above the attacker)
+    instead of the split-S lag break: red_rl's own defense vs our offense (perch_offense s3032637278/s3494223685) is
+    an AB climbing turn (pitch +40-60 deg) that survived 23-26 s; our split-S at 375 KCAS died in 6.7 s (rl pd
+    s1213749940)."""
+    def fn(t):
+        node = {"commit": {"name": "brk_zoom", "duration_s": dur, "cooldown_s": 0.0, "child": seq(
+            C("is_defensive", aspect_deg=120), C("nose_far", ata_deg=120), NOT(C("merged", range_ft=4000)),
+            C("merged", range_ft=5500), C("above_fighting_speed", kcas=390), C("closing", min_fps=150),
+            action=dict(pursuit="rundown", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=aim, name="brk_zoom"))}}
+        i = idx(t, "ext_escape")
+        t["selector"][i:i] = [node]
+    return fn
+
+
+def gen_v20d():
+    return [v19x("az4", "extension abort -> 4 s AB zoom (rundown aim +4,000 over the attacker)", abort_zoom()),
+            v19x("az0", "extension abort -> 4 s AB break into the attacker (rundown aim 0)", abort_zoom(aim=0)),
+            v19x("az15", "extension abort -> 4 s AB break (rundown aim +1,500)", abort_zoom(aim=1500))]
+
+
+def gun_stable_on(ata=8):
+    """inside the gun envelope with the nose already on (ATA < `ata`): track with mode stable. Kill time is a live-game
+    key (faster won game); real V19 perch-offense first bursts sit at ATA 17-23 deg (tier 0.25-0.5) and most kills take
+    a second pass (median 18.6 s, max 30.6 s)."""
+    def fn(t):
+        j = idx(t, "gun_track")
+        t["selector"][j:j] = [seq(C("in_gun_envelope", range_ft=3000, ata_deg=30), NOT(C("nose_far", ata_deg=ata)),
+                                  action=dict(pursuit="pure", mode="stable", g_burst=1.0, aim_above_ft=0,
+                                              name="gun_stable"))]
+    return fn
+
+
+def gen_v20e():
+    return [v19x("gs8", "gun envelope with ATA < 8: pure stable tracking", gun_stable_on(8)),
+            v19x("gs4", "gun envelope with ATA < 4: pure stable tracking", gun_stable_on(4))]
+
+
+def rd_keep_banked():
+    """offense: drop rd_chase's hand-over when the foe breaks (closing 200 fps & < 5,000 ft & banked 45): stay on AB
+    rundown to 3,000 ft. Kill time is live key 2; real V19 offense hands over at 2.9-5 s and press_always bleeds
+    466 -> 424 kt before the first burst (adaptive s3439951172, rl s3032637278)."""
+    def fn(t):
+        sq = t["selector"][idx(t, "rd_chase")]["sequence"]
+        sq[:] = [c for c in sq if not (isinstance(c, dict) and "inverter" in c and "sequence" in c["inverter"]
+                                       and any(x.get("condition", {}).get("name") == "foe_banked"
+                                               for x in c["inverter"]["sequence"]))]
+    return fn
+
+
+def rd_press(rng=7000):
+    """offense: behind the foe outside gun range (3,000-`rng` ft, not head-on) keep max thrust (rundown, aim 0)
+    instead of the speed-capped press_always - energy is spent on closure, not shed by the power schedule."""
+    def fn(t):
+        i = idx(t, "gun_track")
+        t["selector"][i + 1:i + 1] = [seq(C("behind_foe", aspect_deg=60), NOT(C("is_head_on", hca_deg=90)),
+                                          NOT(C("merged", range_ft=3000)), C("merged", range_ft=rng),
+                                          action=dict(pursuit="rundown", g_burst=1.0, g_full_ata_deg=20,
+                                                      aim_above_ft=0, name="rd_press"))]
+    return fn
+
+
+def gen_v20f():
+    return [v19x("okeep", "offense: rd_chase keeps AB when the foe breaks (no banked hand-over)", rd_keep_banked()),
+            v19x("orp", "offense: rundown (aim 0) behind the foe at 3-7 kft instead of capped press", rd_press())]
+
+
+def gen_v20g():
+    """defensive break geometry vs RL-grade AB attackers (V19's lag 3,000 ft / aim -500 = split-S at dead six, decel
+    to 375 KCAS, killed at ATA 4-11 deg: real rl pd s1213749940, lab rlf_04/rlf_08). The earlier break-aim screens
+    (b0/bm15/bp10/bpu, 10-08) used the V18 zoo, which has no precise AB attacker."""
+    return [v19x("vbp10", "def_break_lag aim +1,000 (level / climbing break)", brk(aim=1000)),
+            v19x("vbp25", "def_break_lag aim +2,500", brk(aim=2500)),
+            v19x("vbpure", "def break = pure on the attacker, aim 0", brk(aim=0, pursuit="pure")),
+            v19x("vblead", "def break = lead on the attacker, aim 0", brk(aim=0, pursuit="lead")),
+            v19x("vbrd", "def break = rundown (max thrust) on the attacker, aim 0", brk(aim=0, pursuit="rundown"))]
+
+
+def abort_gate(kcas=None, fps=None, rng=None):
+    """ext_escape abort sub-gate parameters (V19: above 390 KCAS, closing 150 fps, inside 5,500 ft)."""
+    def fn(t):
+        _, _, inner = _ext_abort(t)
+        for x in inner:
+            c = x.get("condition", {})
+            if c.get("name") == "above_fighting_speed" and kcas is not None:
+                c["kcas"] = kcas
+            elif c.get("name") == "closing" and fps is not None:
+                c["min_fps"] = fps
+            elif c.get("name") == "merged" and rng is not None:
+                c["range_ft"] = rng
+    return fn
+
+
+def gen_v20h():
+    """a360 neighbourhood in the other two abort parameters (RS stage 1 tuned them WITH the 390-KCAS chatter)."""
+    return [v19x("a36r65", "abort 360 KCAS, inside 6,500 ft", abort_gate(360, rng=6500)),
+            v19x("a36f100", "abort 360 KCAS, closing 100 fps", abort_gate(360, fps=100)),
+            v19x("a36f200", "abort 360 KCAS, closing 200 fps", abort_gate(360, fps=200)),
+            v19x("a36r45", "abort 360 KCAS, inside 4,500 ft", abort_gate(360, rng=4500)),
+            v19x("a37f100", "abort 370 KCAS, closing 100 fps", abort_gate(370, fps=100)),
+            v19x("a36f75", "abort 360 KCAS, closing 75 fps", abort_gate(360, fps=75)),
+            v19x("a37f75", "abort 370 KCAS, closing 75 fps", abort_gate(370, fps=75)),
+            v19x("a36f50", "abort 360 KCAS, closing 50 fps", abort_gate(360, fps=50))]
+
+
+def gen_v20i():
+    """break aim trend vs RL-grade attackers: +2,500 41 W / +1,000 54 W / V19 -500 146 W (of 240) -> test lower."""
+    return [v19x("vbm15", "def_break_lag aim -1,500", brk(aim=-1500)),
+            v19x("vbm30", "def_break_lag aim -3,000", brk(aim=-3000)),
+            v19x("a36bm15", "a360 + def_break_lag aim -1,500", abort_kcas(360), brk(aim=-1500)),
+            v19x("a36bm30", "a360 + def_break_lag aim -3,000", abort_kcas(360), brk(aim=-3000))]
+
+
+def def_unload(aim=-1000, rng=3000, threat=150):
+    """defensive but NOT threatened (attacker's nose 30-60 deg off us: is_defensive 120 but not `threat`), outside
+    `rng`: unload and accelerate (extend, aim `aim`) instead of the lag break. a360 vs rlf_04 s1683300320: after the
+    first attack the break keeps pulling at 31-56 s (pitch up to +56 deg) with the attacker at ATA 35-45 deg (no
+    shot), bleeding 520 -> 200 KCAS; the AB attacker keeps its energy and kills us at 61.8 s with no damage dealt."""
+    def fn(t):
+        i = idx(t, "def_break_lag")
+        t["selector"][i:i] = [seq(C("is_defensive", aspect_deg=120), C("nose_far", ata_deg=120),
+                                  NOT(C("is_defensive", aspect_deg=threat)), NOT(C("merged", range_ft=rng)),
+                                  action=dict(pursuit="extend", aim_above_ft=aim, name="def_unload"))]
+    return fn
+
+
+def gen_v20j():
+    return [v19x("a36du10", "a360 + unload-extend (aim -1,000) when defensive but the attacker cannot shoot (> 3 kft)",
+                 abort_kcas(360), def_unload(-1000)),
+            v19x("a36du0", "a360 + unload-extend (aim 0) when defensive but the attacker cannot shoot (> 3 kft)",
+                 abort_kcas(360), def_unload(0))]
+
+
+def abort_fast_foe(ff=100, kcas=360, fps=100, rng=5500):
+    """second, sticky extension abort for an attacker that stays much faster (foe_faster >= `ff` kt): above `kcas`,
+    closing >= `fps`, inside `rng`. V19's own abort (390 KCAS / 150 fps) stays for everything else. Evidence: the
+    plain early abort (a36f100: 360 KCAS, 100 fps) gains +0.388 pts/game vs the RL-grade AB family but loses three
+    lab-battery perch defenses vs speed-capped attackers (prime x2, tactician; battery 108) - an afterburner attacker
+    stays 100+ kt faster than our extension, a capped one (~465 KCAS) does not."""
+    def fn(t):
+        sq = t["selector"][idx(t, "ext_escape")]["sequence"]
+        sq.insert(len(sq) - 1, NOT({"sequence": [C("above_fighting_speed", kcas=kcas), C("closing", min_fps=fps),
+                                                 C("merged", range_ft=rng), C("foe_faster", min_kt=ff)]}))
+    return fn
+
+
+def gen_v20k():
+    return [v19x("abf90", "V19 + sticky abort when the attacker is >= 90 kt faster (360 KCAS, 100 fps, 5.5 kft)", abort_fast_foe(90)),
+            v19x("abf100", "V19 + sticky abort when the attacker is >= 100 kt faster", abort_fast_foe(100)),
+            v19x("abf110", "V19 + sticky abort when the attacker is >= 110 kt faster", abort_fast_foe(110))]
+
+
+def gen_v20l():
+    """add-ons on the abf100 base (dual abort), each tested alone before combining."""
+    return [v19x("abfbm15", "abf100 + def_break_lag aim -1,500", abort_fast_foe(100), brk(aim=-1500)),
+            v19x("abfdu10", "abf100 + unload-extend (aim -1,000) when defensive but unthreatened (> 3 kft)",
+                 abort_fast_foe(100), def_unload(-1000)),
+            v19x("abfhs", "abf100 + straight head-on (HCA >= 165, 3-6.5 kft) pure stable", abort_fast_foe(100),
+                 ho_pure(stable=True))]
+
+
+def ext_cooldown(wait=20.0):
+    """make the extension abort sticky WITHOUT moving V19's detection point (390 KCAS / 150 fps / 5.5 kft): wrap
+    ext_escape in a cooldown, so once the extension ends (the abort fired, or the reversal took over) it cannot
+    restart for `wait` s. The detection point is what separates attacker types - a speed-capped (~465 KCAS) attacker
+    has fallen below 150 fps closure by the time we reach 390, an afterburner one has not (a36f100's early detection
+    lost prime x2 / tactician on the lab battery) - while the 0.3 s chatter after the abort is the defect."""
+    def fn(t):
+        i = idx(t, "ext_escape")
+        t["selector"][i] = {"cooldown": {"name": "ext_escape_cd", "wait_s": wait, "child": t["selector"][i]}}
+    return fn
+
+
+def gen_v20m():
+    return [v19x("ecd10", "ext_escape cooldown 10 s (V19 abort point kept)", ext_cooldown(10.0)),
+            v19x("ecd20", "ext_escape cooldown 20 s (V19 abort point kept)", ext_cooldown(20.0)),
+            v19x("ecd30", "ext_escape cooldown 30 s (V19 abort point kept)", ext_cooldown(30.0)),
+            v19x("abfcd20", "abf100 + ext_escape cooldown 20 s", abort_fast_foe(100), ext_cooldown(20.0))]
 
 
 if __name__ == "__main__":

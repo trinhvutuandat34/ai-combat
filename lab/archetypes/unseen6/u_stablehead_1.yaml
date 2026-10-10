@@ -1,0 +1,70 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261050, family stablehead) - FINAL evaluation only, never tune on it.
+agent_name: UnseenStablehead1
+doctrine:
+  fighting_kts_lo: 335
+  corner_kcas_lo: 422
+  lv_above_ft: 648
+  g_min: 1.27
+  energy_backoff_floor: 0.47
+  initial_pull_aspect_deg: 107
+  fighting_kts_hi: 375
+  corner_kcas_hi: 440
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 4000
+      lookahead_s: 1.5
+  - action:
+      pursuit: pure
+      g_burst: 0.97
+      aim_above_ft: 4000
+      name: recover_deck
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 45
+  - action:
+      pursuit: pure
+      g_burst: 0.85
+      g_full_ata_deg: 27
+      aim_above_ft: 300
+      track_rng_ft: 3000
+      track_ata_deg: 20
+      name: gun
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 147
+  - action:
+      pursuit: pure
+      g_burst: 0.63
+      name: headon
+      mode: stable
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 154
+  - condition:
+      name: merged
+      range_ft: 7800
+  - action:
+      pursuit: lag
+      g_burst: 0.62
+      g_full_ata_deg: 45
+      aim_above_ft: 1000
+      name: defend
+      lag_dist_ft: 2200
+- sequence:
+  - condition:
+      name: one_circle
+  - action:
+      pursuit: pure
+      g_burst: 0.84
+      g_full_ata_deg: 49
+      name: circle
+- action:
+    name: chase
+    pursuit: pure
+    g_burst: 0.59
