@@ -22,7 +22,7 @@ import collections
 import random
 import statistics as S
 
-import freshrows
+import freshrows  # also puts lab/ on sys.path for league
 
 
 def stem(p):
@@ -48,21 +48,22 @@ def win_time(r):
 
 
 def live(a, d):
-    """live-game result of the pair (a = my attack game, d = my defense game): W / L / T."""
-    mw = (a["tag"] == "W") + (d["tag"] == "W")
-    ow = (a["tag"] == "L") + (d["tag"] == "L")
-    if mw != ow:
-        return "W" if mw > ow else "L"
-    mt = min([win_time(x) for x in (a, d) if x["tag"] == "W"] or [1e9])
-    ot = min([win_time(x) for x in (a, d) if x["tag"] == "L"] or [1e9])
-    if mt != ot:
-        return "W" if mt < ot else "L"
-    hp = sum(x["hp_me"] - x["hp_opp"] for x in (a, d))
-    if hp:
-        return "W" if hp > 0 else "L"
-    wz = sum(x.get("wez_me", 0) - x.get("wez_opp", 0) for x in (a, d))
-    return "W" if wz > 0 else "L" if wz < 0 else "T"
-
+    """live-game result of the pair (a = my attack game, d = my defense game): W / L / T. Keys (rulebook 8, 5):
+    wins -> faster won game (timeout win = 300 s) -> summed HP diff (league.live_game, 1e-9 tolerance) ->
+    tiebreak 1 longer cumulative aim (WEZ) time -> tiebreak 2 lower mean ATA over the game -> T (tiebreak 3, the
+    stage-1 seed position, is outside a single pair)."""
+    import league
+    res = league.live_game(a, d)[0]
+    if res:
+        return "W" if res > 0 else "L"
+    wz = sum(x.get("wez_me", 0.0) - x.get("wez_opp", 0.0) for x in (a, d))
+    if abs(wz) > 1e-9:
+        return "W" if wz > 0 else "L"
+    if all("ata_me" in x and "ata_opp" in x for x in (a, d)):
+        da = sum(x["ata_me"] - x["ata_opp"] for x in (a, d)) / 2
+        if abs(da) > 1e-9:
+            return "W" if da < 0 else "L"
+    return "T"
 
 def pts(r):
     return {"W": 3, "D": 1}.get(r["tag"], 0)

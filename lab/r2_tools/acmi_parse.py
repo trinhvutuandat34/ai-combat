@@ -2,7 +2,9 @@
 
   python lab/r2_tools/acmi_parse.py FILE.acmi [--every 0.5] [--t0 0 --t1 300] [--segments] [--hits]
 
-Units (lab/timeline.py): T altitude metres, CAS m/s, Distance feet. Blue = our jet (CallSign BlackMamba).
+Units (lab/timeline.py): T altitude metres, CAS m/s, Distance feet. Rows label OUR jet "Blue" and the opponent "Red"
+whatever their colours: our jet is the one whose CallSign is --callsign (default BlackMamba, the training centre's
+name for our team); if no object carries that call sign, the Blue-coloured jet is taken as ours.
 Replays are for our own study only (rulebook 11) - never publish them or the parsed output.
 """
 import argparse
@@ -13,9 +15,20 @@ M_FT, MS_KT = 3.28084, 1.94384
 FIELDS = ("CAS", "Distance", "ATA", "AA", "HCA", "ClosureRate", "Health", "Nz", "Gtarget", "Throttle", "AB")
 
 
-def load(path):
-    """-> (meta, frames) with frames = [(t, {'Blue': state, 'Red': state})], state carried forward."""
+def own_color(path, callsign="BlackMamba"):
+    """colour of the jet flying `callsign` ('Blue' / 'Red'), or 'Blue' when no object carries it."""
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if f"CallSign={callsign}" in line:
+                return "Red" if "Color=Red" in line else "Blue"
+    return "Blue"
+
+
+def load(path, callsign="BlackMamba"):
+    """-> (meta, frames) with frames = [(t, {'Blue': OUR state, 'Red': OPPONENT state})], state carried forward."""
     ids, cur, frames, t, meta = {}, {"Blue": {}, "Red": {}}, [], 0.0, {}
+    mine = own_color(path, callsign)
+    other = "Red" if mine == "Blue" else "Blue"
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             line = line.rstrip("\n")
@@ -31,9 +44,9 @@ def load(path):
                 meta["result"] = line.split("|", 1)[1]
                 continue
             oid, _, rest = line.partition(",")
-            if "Color=Blue" in rest and "Blue" not in ids:
+            if f"Color={mine}" in rest and "Blue" not in ids:
                 ids["Blue"] = oid
-            elif "Color=Red" in rest and "Red" not in ids:
+            elif f"Color={other}" in rest and "Red" not in ids:
                 ids["Red"] = oid
             side = "Blue" if oid == ids.get("Blue") else "Red" if oid == ids.get("Red") else None
             if not side:
@@ -118,8 +131,9 @@ def main():
     ap.add_argument("--segments", action="store_true")
     ap.add_argument("--hits", action="store_true")
     ap.add_argument("--rows", action="store_true")
+    ap.add_argument("--callsign", default="BlackMamba", help="our jet's call sign (labelled Blue in the output)")
     a = ap.parse_args()
-    meta, frames = load(a.path)
+    meta, frames = load(a.path, a.callsign)
     print(meta.get("scenario"), meta.get("seed"), meta.get("result"), f"end {frames[-1][0]:.1f}s")
     if a.segments:
         for t0, t1, n in segments(frames):
@@ -136,10 +150,10 @@ def main():
                 nxt = t + a.every
 
 
-def summary(path):
+def summary(path, callsign="BlackMamba"):
     """One line per game: result, end time, HP, hits (dealt/taken, shooter ATA), min altitudes, top nodes."""
     import collections
-    meta, frames = load(path)
+    meta, frames = load(path, callsign)
     occ = collections.Counter()
     for (t0, _), (t1, st) in zip(frames, frames[1:]):
         occ[st["Blue"].get("node", "?")] += t1 - t0
