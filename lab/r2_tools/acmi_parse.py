@@ -10,18 +10,34 @@ Replays are for our own study only (rulebook 11) - never publish them or the par
 import argparse
 import math
 import re
+import sys
 
 M_FT, MS_KT = 3.28084, 1.94384
 FIELDS = ("CAS", "Distance", "ATA", "AA", "HCA", "ClosureRate", "Health", "Nz", "Gtarget", "Throttle", "AB")
 
 
 def own_color(path, callsign="BlackMamba"):
-    """colour of the jet flying `callsign` ('Blue' / 'Red'), or 'Blue' when no object carries it."""
+    """colour of the jet whose CallSign is exactly `callsign` ('Blue' / 'Red'). Properties are collected per object
+    id across records (Color and CallSign may arrive in separate updates), as lab/league_scan.read() does. When no
+    object carries the call sign the Blue jet is taken as ours and a warning goes to stderr."""
+    call, color = {}, {}
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
-            if f"CallSign={callsign}" in line:
-                return "Red" if "Color=Red" in line else "Blue"
-    return "Blue"
+            if line.startswith(("#", "0,", "-")) or ("CallSign=" not in line and "Color=" not in line):
+                continue
+            oid, _, rest = line.rstrip("\n").partition(",")
+            for prop in rest.split(","):
+                k, _, v = prop.partition("=")
+                if k == "CallSign":
+                    call[oid] = v
+                elif k == "Color":
+                    color.setdefault(oid, v)
+    mine = [o for o, cs in call.items() if cs == callsign and color.get(o) in ("Blue", "Red")]
+    if not mine:
+        print(f"acmi_parse: no aircraft with CallSign={callsign!r} in {path}; taking the Blue jet as ours",
+              file=sys.stderr)
+        return "Blue"
+    return color[mine[0]]
 
 
 def load(path, callsign="BlackMamba"):

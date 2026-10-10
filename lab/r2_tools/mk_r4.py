@@ -606,7 +606,7 @@ def build_all():
              k9("z3", dive_aim=-4000, dive_kcas=500)]
     made += [k10("y30"), k10("z4", dive_aim=-2500), k10("z5", dive_aim=-4000), k10("y31", low_floor=8000, low_aim=2000)]
     made += gen26() + gen_h() + gen28() + gen29() + gen_h2() + gen_g() + gen_hs() + gen_rv() + gen_dvh() + gen_rs() + gen_rs3()
-    made += gen_v19a() + gen_v20a() + gen_v20b() + gen_v20c() + gen_v20d() + gen_v20e() + gen_v20f() + gen_v20g() + gen_v20h() + gen_v20i() + gen_v20j() + gen_v20k() + gen_v20l() + gen_v20m()
+    made += gen_v19a() + gen_v20a() + gen_v20b() + gen_v20c() + gen_v20d() + gen_v20e() + gen_v20f() + gen_v20g() + gen_v20h() + gen_v20i() + gen_v20j() + gen_v20k() + gen_v20l() + gen_v20m() + gen_v21a()
     return made
 
 
@@ -1361,6 +1361,30 @@ def gen_v20m():
             v19x("ecd20", "ext_escape cooldown 20 s (V19 abort point kept)", ext_cooldown(20.0)),
             v19x("ecd30", "ext_escape cooldown 30 s (V19 abort point kept)", ext_cooldown(30.0)),
             v19x("abfcd20", "abf100 + ext_escape cooldown 20 s", abort_fast_foe(100), ext_cooldown(20.0))]
+
+
+V20 = os.path.join(ROOT, "my_agents", "SUBMIT_apex_v20.yaml")
+
+
+def v20x(name, note, *fns):
+    """ApexV20 + transforms (each fn edits the tree in place)."""
+    t = yaml.safe_load(open(V20, encoding="utf-8"))
+    for fn in fns:
+        fn(t)
+    t["agent_name"] = "R4_" + name
+    os.makedirs(OUT, exist_ok=True)
+    p = os.path.join(OUT, name + ".yaml")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(f"# ApexV20 variant {name}: {note}\n")
+        yaml.safe_dump(t, f, sort_keys=False)
+    from aircombat.engine.factory import load_policy
+    load_policy(p)
+    return p
+
+
+def gen_v21a():
+    """V21 (finals league = neutral_duel) candidates on the ApexV20 base: precise straight head-on approach."""
+    return [v20x("v21hs", "ApexV20 + straight head-on (HCA >= 165, 3-6.5 kft) pure stable", ho_pure(stable=True))]
 
 
 if __name__ == "__main__":

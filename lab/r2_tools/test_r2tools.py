@@ -28,6 +28,26 @@ def main():
     assert live(g("W", ata_me=8.0, ata_opp=12.0), lost(ata_me=12.0, ata_opp=12.0)) == "W"  # tiebreak 2: lower ATA
     assert live(g("W"), lost()) == "T"                                          # every key equal
     print("r2score.live: OK")
+    acmi_own_jet()
+
+
+def acmi_own_jet():
+    """acmi_parse.own_color: exact call sign, properties split across records, prefix collision, missing call sign."""
+    import tempfile
+    import acmi_parse
+    body = ("FileType=text/acmi/tacview\n#0.00\n"
+            "100,Color=Blue,Name=F-16\n"                    # colour and call sign in separate records
+            "200,Color=Red,Name=F-16\n"
+            "100,CallSign=BlackMambaReserve\n"              # prefix collision: must NOT be taken as BlackMamba
+            "200,CallSign=BlackMamba\n")
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "t.acmi")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(body)
+        assert acmi_parse.own_color(p, "BlackMamba") == "Red"
+        assert acmi_parse.own_color(p, "BlackMambaReserve") == "Blue"
+        assert acmi_parse.own_color(p, "Nobody") == "Blue"          # not found: Blue, with a stderr warning
+    print("acmi_parse.own_color: OK")
 
 
 if __name__ == "__main__":

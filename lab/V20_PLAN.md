@@ -1,6 +1,7 @@
 # ApexV20 — analysis of the real ApexV19 training-centre replays and V20 plan
 
-Status: DRAFT 2026-10-09 (screens running). Replays: `D:\새 폴더\acmi16` (40 unique files; the 4th upload batch
+Status: COMPLETE 2026-10-10 — gate PASSED (§10), ApexV20 = ecd20 committed (`my_agents/SUBMIT_apex_v20.yaml`); upload
+steps in §9. Started 2026-10-09. Replays: `D:\새 폴더\acmi16` (40 unique files; the 4th upload batch
 duplicated batch 3 byte-for-byte and was dropped). Parsed rows: `lab/results/real_apexv19.json`. Tick parser:
 `lab/r2_tools/acmi_parse.py` (`--segments --hits --rows`). Replays are for our own study only (rulebook §11) — no
 stand-in is fitted to them; every candidate below is a generic rule tested on lab populations.
