@@ -238,3 +238,115 @@ Eligibility: battery 117 39-0-1 HP +68.7, no W→L (V19 117 +67.4) ✔; FINAL6 z
 
 FINAL7 by family: rundown 64 → 80 W (16 → 0 L), early 44 → 46, snip 58 → 60, every other family identical.
 Rows are hash-checked (lab/r2_tools/freshrows.py: candidate, opponent and environment hashes match the current files).
+
+## 11. Real ApexV20 battery (uploaded 2026-10-10, match 14:55) and the V21 screen
+
+Replays `D:\새 폴더\acmi17` (40 unique; one upload duplicated as `_1`). Server engine is now `3a06796` (V19's
+replays: `0261a86`), but 39/40 games are identical to real V19 tick for tick, so the environment did not move.
+**Real ApexV20 = 96 pts 32-0-8, HP +47.7/game (V19 96, +48.3).** The only changed game: red_rl perch_defense
+s296029404 — V19 L 93.9 s (−74.3), V20 **L 14.4 s (−100)**, diverging at 6.3 s. s1213749940 is identical (L 10.6 s:
+one ext_escape → def_break_lag switch, no chatter, so the cooldown never acts there).
+
+Mechanism (acmi_parse rows): with the cooldown the lag break is held; red_rl climbs with us at ATA 4–7° and the break
+goes nose-high (pitch +28°, 390 → 271 kt, 17.3 → 18.8 kft) — tier-0.75 hits from 11.3 s, dead at 14.4 s. V19's
+0.3 s chatter between extend and break had turned the same break nose-low (pitch −60°, 375–390 kt), red_rl's ATA rose
+to 10–12° (tier 0.5) and V19 survived the attack on 23 HP.
+
+The lab missed it: on the real seeds (`lab/cells/rlreal_tc.txt`, training-centre geometry, 24 RL-grade members)
+V19 16-8 / V20 17-7 on s296029404 and 13-11 / 13-11 on s1213749940; offense 48-0 both. The members' ATA drifts to
+10–15° in the 3–5 kft band where red_rl held 4–7° (their gun node starts at 3,000 ft). → tight-tracking family
+`mk_rlfam.py --tight` (gun node from 3.5–5 kft, g_full_ata 20–25°, aim ±200 ft, cap 480–540): `rltt_dev` (seed
+20261011, dev) and `rltt_val` (20261012, VALIDATION ONLY).
+
+### 11.1 Candidates (ApexV20 base, `mk_r4.gen_v21b`)
+
+| cand | change |
+|---|---|
+| w_bm15 | def_break_lag aim −1,500 |
+| w_bm30 | def_break_lag aim −3,000 |
+| w_ffbm15 | nose-low break (aim −1,500) only vs an attacker ≥ 60 kt faster, V20 break otherwise |
+| w_ffbm30 | nose-low break (aim −3,000) only vs an attacker ≥ 60 kt faster |
+
+### 11.2 Pre-registered selection rule (written 2026-10-10 15:30 KST, before any candidate result)
+
+Base = ApexV20 (ecd20 rows, game-identical). Dev screens: lab battery (40), RL family `rlfam_dev` defense 60 dev
+seeds (perch_dev20 + rldev40), tight family `rltt_dev` defense × perch_dev20, FINAL6 zoo pairs (`r2s6`, spent set).
+1. Eligible: battery ≥ 117 with no W → L vs ApexV20; FINAL6 Δpoints/pair ≥ −0.02; rlfam_dev Δ ≥ 0; rltt_dev Δ > 0.
+2. Pick the eligible candidate with the largest rlfam_dev + rltt_dev Δpoints/game. One candidate only.
+3. Gate on unused data, paired vs ApexV20, both roles: FINAL8 (`r2final8` × `final8_20`) Δpoints/pair ≥ 0;
+   `rltt_val` × `final8_20` Δpoints/pair ≥ 0; neutral_duel 620: wins lost ≤ wins gained + 2; battery ≥ 117.
+4. Pass → ApexV21 = that candidate (upload, then check the real red_rl perch seeds). Fail or nothing eligible →
+   ApexV20 stays the entry. The real-seed cells are reported but never used to select.
+
+### 11.3 Gunnery candidates and combination rule (written 2026-10-10 16:30 KST, before any gunnery result)
+
+FINAL7 defense losses of ApexV20 (83/800) cluster at 72–82 s in head-on gun passes after the reversal (u_examplelike
+14/20 seeds, u_yoyo, u_press, early, u_leadturn). ecd20 vs u_examplelike_2 s1602878637, pass 2: ATA 1.2° at 4.7 kft,
+`approach_lead5` (0.5 s lead) drags it to 13° at window entry — damage is scored on ATA to the target's CURRENT
+position — while the plain-pure opponent holds 8–10°: 62.9 HP taken vs 44.4 dealt, dead at 79.1 s. Candidates
+(`mk_r4.gen_v21c`, ApexV20 base): w_ap150 / w_ap135 (lead only when HCA < 150 / 135, otherwise press_always = pure,
+g_full 20), w_lead2 (lead 0.2 s), w_nolead (no approach_lead5). No `mode: stable` (v21hs lost u_yoyo 18 → 9 W).
+
+Dev screens (FINAL6 and FINAL7 are spent → dev): battery, FINAL6 r2s6 (400 pairs), FINAL7 subset r2final7 ×
+final7_5 (200 pairs), RL family rlfam_dev × perch_dev20 both roles (240 pairs).
+1. Eligible: battery ≥ 117 with no W → L vs ApexV20; RL family Δpoints/pair ≥ −0.02; FINAL6 + FINAL7-subset
+   pooled Δpoints/pair > 0.
+2. Gunnery winner = the eligible candidate with the largest pooled FINAL6 + FINAL7-subset Δpoints/pair.
+3. Combination: break winner (11.2) and gunnery winner both present → V21 = both changes (one build), gated as in
+   11.2 step 3 (FINAL8 + rltt_val + neutral 620 + battery). If it fails, one retry with the single winner whose dev Δ
+   is larger, same gate. Only one winner → gate it alone. Nothing passes → ApexV20 stays.
+
+**11.2 result — RL family 60 dev seeds, defense (720 games, paired vs ApexV20 = ecd20 556-164):** w_bm15 516-204
+(−0.167), w_bm30 523-197 (−0.138), w_ffbm15 546-174 (−0.042), w_ffbm30 536-184 (−0.083) → condition rlfam_dev Δ ≥ 0
+fails for every candidate: **no break winner**; the held lag break of ApexV20 stays. All four are identical to
+ApexV20 on the lab battery (117). Survival in losses rises (30 → 39–43 s) but wins fall: the nose-low break delays
+the kill without converting it.
+
+**11.2 result, tight family `rltt_dev` × perch_dev20, defense (240 games, ApexV20 189-51):** w_bm15 211-29 (+0.275),
+w_bm30 211-29 (+0.275), **w_ffbm15 216-24 (+0.338 [2-way +0.087, +0.637])**, w_ffbm30 213-27 (+0.300). The proxies
+split: nose-low breaks lose vs the lazy-aim family (attacker ATA drifts to 10–15° during our break) and win vs the
+tight-tracking one (and real red_rl held 4–7°). Rule 11.2 stands — no break winner from gen_v21b. FINAL6 step for
+these four was skipped (user-approved stop of chain78 at 19:55; it could not change the outcome).
+
+### 11.4 Live-aim discriminator (written 2026-10-10 19:55 KST, before any result)
+
+`mk_r4.gen_v21d`: nose-low break (aim −1,500) only while an attacker ≥ 60 kt faster holds its nose within 6 / 8 /
+10° of us (`foe_threat` aspect ≥ 174 / 172 / 170): w_tt6, w_tt8, w_tt10; ApexV20's break otherwise.
+1. Eligible: battery ≥ 117 with no W → L vs ApexV20; rlfam_dev (60 seeds) Δ ≥ 0; rltt_dev Δ > 0; then FINAL6 r2s6
+   Δpoints/pair ≥ −0.02 (run for the pick only).
+2. Break winner = the eligible candidate with the largest rlfam_dev + rltt_dev Δpoints/game. If the pick fails the
+   FINAL6 check, the next-largest is checked (at most once more).
+3. The break winner enters the 11.3 step-3 combination with the gunnery winner (or is gated alone).
+
+**Fallback check (chain79):** tight family `rltt_dev` × perch_dev20 defense — ApexV19 175-65 vs ApexV20 189-51
+(V19 −0.175 pts/game, HP −14.3). ApexV20 beats V19 on both RL-grade proxies → it stays the fallback entry; the real
+s296029404 loss is one geometry, not a trend.
+
+**11.3 result (gunnery):** battery — w_ap150 / w_ap135 / w_nolead 111 (adaptive headon s284030679 and tactician
+perch_defense s2198939071 W → L: the 0.5 s lead does pay in some geometries), w_lead2 117 (no W → L). w_lead2
+FINAL6 −0.022 (def flips +6/−9), FINAL7 subset ±0.000 → pooled −0.015 pts/pair over 600 pairs: condition "> 0"
+fails → **no gunnery winner**; approach_lead5 stays. chain80 / chain80b stopped early (user-approved, 21:30 and
+00:12) once their remaining steps could not change the outcome.
+
+**11.4 battery:** w_tt8 117 and w_tt10 117 (no game changed), w_tt6 111 (tactician headon + neutral W → L).
+Tight family dev20 defense: w_tt8 209-31 (+0.250 [2-way +0.025, +0.537]), w_tt10 208-32 (+0.237), w_tt6 205-35.
+
+**11.4 result — RL family 60 dev seeds, defense (720 games, ApexV20 556-164):** w_tt8 541-179 (−0.062 [2-way
+−0.221, +0.108]), w_tt10 536-184 (−0.083), w_tt6 548-172 (−0.033). The first 20 seeds read +0.100 / +0.075 / +0.037;
+the other 40 reversed it. Condition rlfam_dev Δ ≥ 0 fails for all three → **no break winner, no gunnery winner →
+ApexV20 stays the Round-2 entry (rule 11.3 step 3).** FINAL8 and rltt_val stay unused for candidates (chain82a only
+ran the ApexV20 base rows there).
+
+Summary of the V21 search (2026-10-10/11): nose-low breaks trade wins between attacker types — better vs attackers
+that keep their nose within ~8° through our break (tight family +0.20…+0.34 points/game), worse vs ones whose aim
+drifts (−0.03…−0.17); gating by speed (foe_faster) or live aim (foe_threat 6–10°) did not separate them well enough.
+Head-on approach without the 0.5 s lead loses 2 battery games; a 0.2 s lead is neutral. ApexV20 beats V19 on both
+RL-grade proxies (tight family V19 175-65 vs V20 189-51).
+
+Integrity note (Codex review 2026-10-11): chain81 started while chain80b / chain82a were active (its wait pattern
+missed chain80b), so `mk_r4.py --all` and appends to r2_rlfam.jsonl overlapped for ~7 min. Checked afterwards: every
+result file parses, every candidate has its full row count (720 per RL-family candidate), freshrows reports no
+conflicting duplicates. Fixed at the root: candidates are now written atomically (`mk_r4.write_tree`, outputs
+byte-identical), chain81/82b wait on every chain that writes the same files, chain82b runs the reserve sets only
+after `zoocheck.py --base ecd20` passes, and mk_rlfam records gun_rng only for --tight (test_r2tools checks that
+all four families regenerate byte for byte).

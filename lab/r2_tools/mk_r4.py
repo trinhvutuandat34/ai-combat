@@ -35,6 +35,16 @@ def idx(tree, name):
     raise KeyError(name)
 
 
+def write_tree(p, header, t):
+    """write a candidate atomically (temp file + os.replace): chains that overlap both run `mk_r4.py --all`, and a
+    league run must never load a half-written file."""
+    tmp = f"{p}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(header)
+        yaml.safe_dump(t, f, sort_keys=False)
+    os.replace(tmp, p)
+
+
 def build(name, before=None, after=None, branches=(), drop=()):
     """Insert branches before the node named `before` (or after `after`)."""
     t = copy.deepcopy(BASE)
@@ -47,9 +57,7 @@ def build(name, before=None, after=None, branches=(), drop=()):
     t["agent_name"] = f"R4_{name}"
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, name + ".yaml")
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(f"# round-2 candidate {name} (ApexV17 + branches) - scratchpad mk_r4.py\n")
-        yaml.safe_dump(t, f, sort_keys=False)
+    write_tree(p, f"# round-2 candidate {name} (ApexV17 + branches) - scratchpad mk_r4.py\n", t)
     from aircombat.engine.factory import load_policy
     load_policy(p)
     return p
@@ -138,9 +146,7 @@ def build2(name, branches, deck=None, base=None):
     if deck:
         t = yaml.safe_load(open(p, encoding="utf-8"))
         set_deck(t, deck)
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(f"# round-2 candidate {name} - scratchpad mk_r4.py\n")
-            yaml.safe_dump(t, f, sort_keys=False)
+        write_tree(p, f"# round-2 candidate {name} - scratchpad mk_r4.py\n", t)
         from aircombat.engine.factory import load_policy
         load_policy(p)
     return p
@@ -587,9 +593,7 @@ def gen_h():
     for name, fn in (("h1", h1), ("h2", h2), ("h3", h3), ("h4", h4)):
         t = copy.deepcopy(base); fn(t); t["agent_name"] = "R4_" + name
         p = os.path.join(OUT, name + ".yaml")
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(f"# head-on approach variant {name} of y29\n")
-            yaml.safe_dump(t, f, sort_keys=False)
+        write_tree(p, f"# head-on approach variant {name} of y29\n", t)
         load_policy(p)
         out.append(p)
     return out
@@ -606,7 +610,7 @@ def build_all():
              k9("z3", dive_aim=-4000, dive_kcas=500)]
     made += [k10("y30"), k10("z4", dive_aim=-2500), k10("z5", dive_aim=-4000), k10("y31", low_floor=8000, low_aim=2000)]
     made += gen26() + gen_h() + gen28() + gen29() + gen_h2() + gen_g() + gen_hs() + gen_rv() + gen_dvh() + gen_rs() + gen_rs3()
-    made += gen_v19a() + gen_v20a() + gen_v20b() + gen_v20c() + gen_v20d() + gen_v20e() + gen_v20f() + gen_v20g() + gen_v20h() + gen_v20i() + gen_v20j() + gen_v20k() + gen_v20l() + gen_v20m() + gen_v21a()
+    made += gen_v19a() + gen_v20a() + gen_v20b() + gen_v20c() + gen_v20d() + gen_v20e() + gen_v20f() + gen_v20g() + gen_v20h() + gen_v20i() + gen_v20j() + gen_v20k() + gen_v20l() + gen_v20m() + gen_v21a() + gen_v21b() + gen_v21c() + gen_v21d()
     return made
 
 
@@ -661,9 +665,7 @@ def gen_h2():
         t["selector"][idx(t, "approach_lead5")]["sequence"][-1]["action"]["lead_time_s"] = lead
         t["agent_name"] = "R4_" + name
         p = os.path.join(OUT, name + ".yaml")
-        with open(p, "w", encoding="utf-8") as f:
-            f.write("# head-on approach variant %s of y29 (approach lead %.1f s)\n" % (name, lead))
-            yaml.safe_dump(t, f, sort_keys=False)
+        write_tree(p, "# head-on approach variant %s of y29 (approach lead %.1f s)\n" % (name, lead), t)
         load_policy(p)
         out.append(p)
     return out
@@ -690,9 +692,7 @@ def gen_g():
                 a["lead_time_s"] = ap
         t["agent_name"] = "R4_" + name
         p = os.path.join(OUT, name + ".yaml")
-        with open(p, "w", encoding="utf-8") as f:
-            f.write("# gunnery variant %s of y29 (gun_track lead %s, approach %s)\n" % (name, gt_lead, ap))
-            yaml.safe_dump(t, f, sort_keys=False)
+        write_tree(p, "# gunnery variant %s of y29 (gun_track lead %s, approach %s)\n" % (name, gt_lead, ap), t)
         load_policy(p)
         out.append(p)
     return out
@@ -719,9 +719,7 @@ def gen_hs():
                                                   name="gun_stable_ho"))]
         t["agent_name"] = "R4_" + name
         p = os.path.join(OUT, name + ".yaml")
-        with open(p, "w", encoding="utf-8") as f:
-            f.write("# straight-head-on stable variant %s of y29 (HCA >= %d%s)\n" % (name, hca, ", stable gun" if gun else ""))
-            yaml.safe_dump(t, f, sort_keys=False)
+        write_tree(p, "# straight-head-on stable variant %s of y29 (HCA >= %d%s)\n" % (name, hca, ", stable gun" if gun else ""), t)
         load_policy(p)
         out.append(p)
     return out
@@ -756,9 +754,7 @@ def gen_dvh():
             a["lead_time_s"] = ap
         t["agent_name"] = "R4_" + name
         p = os.path.join(OUT, name + ".yaml")
-        with open(p, "w", encoding="utf-8") as f:
-            f.write("# dv3 + approach %s (%s)\n" % (ap, name))
-            yaml.safe_dump(t, f, sort_keys=False)
+        write_tree(p, "# dv3 + approach %s (%s)\n" % (ap, name), t)
         load_policy(p)
         out.append(p)
     return out
@@ -854,9 +850,7 @@ def v18x(name, note, *fns):
     t["agent_name"] = "R4_" + name
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, name + ".yaml")
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(f"# ApexV18 variant {name}: {note}\n")
-        yaml.safe_dump(t, f, sort_keys=False)
+    write_tree(p, f"# ApexV18 variant {name}: {note}\n", t)
     from aircombat.engine.factory import load_policy
     load_policy(p)
     return p
@@ -988,9 +982,7 @@ def v19x(name, note, *fns):
     t["agent_name"] = "R4_" + name
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, name + ".yaml")
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(f"# ApexV19 variant {name}: {note}\n")
-        yaml.safe_dump(t, f, sort_keys=False)
+    write_tree(p, f"# ApexV19 variant {name}: {note}\n", t)
     from aircombat.engine.factory import load_policy
     load_policy(p)
     return p
@@ -1374,9 +1366,7 @@ def v20x(name, note, *fns):
     t["agent_name"] = "R4_" + name
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, name + ".yaml")
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(f"# ApexV20 variant {name}: {note}\n")
-        yaml.safe_dump(t, f, sort_keys=False)
+    write_tree(p, f"# ApexV20 variant {name}: {note}\n", t)
     from aircombat.engine.factory import load_policy
     load_policy(p)
     return p
@@ -1385,6 +1375,70 @@ def v20x(name, note, *fns):
 def gen_v21a():
     """V21 (finals league = neutral_duel) candidates on the ApexV20 base: precise straight head-on approach."""
     return [v20x("v21hs", "ApexV20 + straight head-on (HCA >= 165, 3-6.5 kft) pure stable", ho_pure(stable=True))]
+
+
+def fast_low_break(ff=60, aim=-3000):
+    """nose-low break only vs a much faster attacker (foe_faster >= `ff` kt): a copy of def_break_lag in front of it
+    with aim `aim`. Real ApexV20 vs red_rl perch_defense s296029404 (acmi17, 10-10): the cooldown held the lag break,
+    red_rl climbed with us at ATA 4-7 deg and the break went nose-high (+28 deg, 390 -> 271 kt) - dead at 14.4 s;
+    V19's chatter had turned the same break nose-low (-60 deg, 375-390 kt, red ATA 10-12) and survived the attack.
+    V19-base nose-low breaks (vbm15/vbm30) helped vs the RL family but were never tried with the held break."""
+    def fn(t):
+        i = idx(t, "def_break_lag")
+        n = copy.deepcopy(t["selector"][i])
+        sq = n["sequence"]
+        sq.insert(len(sq) - 1, C("foe_faster", min_kt=ff))
+        sq[-1]["action"]["aim_above_ft"] = aim
+        sq[-1]["action"]["name"] = "def_break_fast"
+        t["selector"].insert(i, n)
+    return fn
+
+
+def gen_v21b():
+    """R2 candidates on the ApexV20 base: nose-low break (alone, and only vs a much faster attacker)."""
+    return [v20x("w_bm15", "ApexV20 + def_break_lag aim -1,500", brk(aim=-1500)),
+            v20x("w_bm30", "ApexV20 + def_break_lag aim -3,000", brk(aim=-3000)),
+            v20x("w_ffbm15", "ApexV20 + nose-low break (aim -1,500) vs an attacker >= 60 kt faster", fast_low_break(60, -1500)),
+            v20x("w_ffbm30", "ApexV20 + nose-low break (aim -3,000) vs an attacker >= 60 kt faster", fast_low_break(60, -3000))]
+
+
+def tight_low_break(ata=8, ff=60, aim=-1500):
+    """nose-low break only while a much faster attacker (foe_faster >= `ff`) holds its nose within `ata` deg of us
+    (foe_threat aspect >= 180 - ata). gen_v21b split the proxies: vs the lazy-aim RL family (attacker ATA drifts to
+    10-15 deg during our break) nose-low breaks lose (w_ffbm15 -0.042 pts/game, 720 games), vs the tight-tracking
+    family they win (w_ffbm15 +0.338 [2-way +0.087, +0.637], 240 games); real red_rl held 4-7 deg through ApexV20's
+    break (acmi17 s296029404). The attacker's live aim decides which break keeps us alive."""
+    def fn(t):
+        fast_low_break(ff, aim)(t)
+        sq = t["selector"][idx(t, "def_break_fast")]["sequence"]
+        sq.insert(len(sq) - 1, C("foe_threat", aspect_deg=180 - ata))
+    return fn
+
+
+def gen_v21d():
+    return [v20x("w_tt6", "ApexV20 + nose-low break (-1,500) vs a >= 60 kt faster attacker aiming within 6 deg", tight_low_break(6)),
+            v20x("w_tt8", "ApexV20 + nose-low break (-1,500) vs a >= 60 kt faster attacker aiming within 8 deg", tight_low_break(8)),
+            v20x("w_tt10", "ApexV20 + nose-low break (-1,500) vs a >= 60 kt faster attacker aiming within 10 deg", tight_low_break(10))]
+
+
+def lead_time(sec):
+    """approach_lead5 lead time (V15-V20: 0.5 s)."""
+    def fn(t):
+        find_action(t, "approach_lead5")["lead_time_s"] = sec
+    return fn
+
+
+def gen_v21c():
+    """R2 gunnery on the ApexV20 base. FINAL7 defense losses (83/800) cluster at 72-82 s in head-on gun passes after
+    the reversal (u_examplelike_2 14/20 seeds): ecd20 vs u_examplelike_2 s1602878637 pass 2 - ATA 1.2 deg at 4.7 kft,
+    approach_lead5 (0.5 s lead) drags it to 13 deg at window entry (damage uses ATA to the CURRENT position) while
+    the plain-pure opponent holds 8-10 deg: 62.9 HP taken vs 44.4 dealt. Skipping the lead falls through to
+    press_always (pure, g_full 20). v21hs (pure STABLE at HCA >= 165) lost u_yoyo 18 -> 9 W, so no stable mode here."""
+    return [v20x("w_ap150", "ApexV20 + approach_lead5 only on oblique passes (HCA < 150)", approach_pure_ho(150)),
+            v20x("w_ap135", "ApexV20 + approach_lead5 only on oblique passes (HCA < 135)", approach_pure_ho(135)),
+            v20x("w_lead2", "ApexV20 + approach lead 0.2 s", lead_time(0.2)),
+            v20x("w_nolead", "ApexV20 without approach_lead5 (pure press through the approach)",
+                 lambda t: t["selector"].pop(idx(t, "approach_lead5")))]
 
 
 if __name__ == "__main__":

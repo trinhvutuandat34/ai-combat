@@ -29,6 +29,27 @@ def main():
     assert live(g("W"), lost()) == "T"                                          # every key equal
     print("r2score.live: OK")
     acmi_own_jet()
+    rlfam_identity()
+
+
+def rlfam_identity():
+    """mk_rlfam regenerates every committed family byte for byte (results are keyed by opponent file hash)."""
+    import subprocess
+    import tempfile
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    fams = (("rlfam_dev", "20261009", []), ("rlfam_val", "20261010", []),
+            ("rltt_dev", "20261011", ["--tight"]), ("rltt_val", "20261012", ["--tight"]))
+    with tempfile.TemporaryDirectory(dir=os.path.join(root, "lab")) as d:    # same drive: mk_rlfam uses relpath
+        for fam, seed, extra in fams:
+            out = os.path.join(d, fam)
+            subprocess.run([sys.executable, os.path.join(root, "lab", "r2_tools", "mk_rlfam.py"), "--seed", seed,
+                            "--n", "12", "--out", out, *extra], cwd=root, check=True, capture_output=True)
+            for name in sorted(os.listdir(out)):
+                if name.endswith(".yaml"):
+                    with open(os.path.join(out, name), "rb") as a, \
+                            open(os.path.join(root, "lab", "archetypes", fam, name), "rb") as b:
+                        assert a.read() == b.read(), f"{fam}/{name} differs from the committed file"
+    print("mk_rlfam byte identity: OK")
 
 
 def acmi_own_jet():
