@@ -1,5 +1,7 @@
 # Release-gate BASE rows (lab/V20_PLAN.md 11.2 step 3): ApexV20 (ecd20) on FINAL8 (r2final8 x final8_20, both roles) and
 # the tight validation family (rltt_val x final8_20, both roles). Base only - no candidate is run or looked at here.
+$labLock = New-Object System.Threading.Mutex($false, "aicombat_lab_results")   # one chain writes lab/results at a time
+try { [void]$labLock.WaitOne() } catch [System.Threading.AbandonedMutexException] { }   # a killed holder still hands it over
 Set-Location "D:\ai-combat-sdk2"
 $py = "D:\ai-combat-sdk2\.venv\Scripts\python.exe"
 $s = "my_agents/_sweep/r4"

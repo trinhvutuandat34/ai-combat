@@ -610,7 +610,7 @@ def build_all():
              k9("z3", dive_aim=-4000, dive_kcas=500)]
     made += [k10("y30"), k10("z4", dive_aim=-2500), k10("z5", dive_aim=-4000), k10("y31", low_floor=8000, low_aim=2000)]
     made += gen26() + gen_h() + gen28() + gen29() + gen_h2() + gen_g() + gen_hs() + gen_rv() + gen_dvh() + gen_rs() + gen_rs3()
-    made += gen_v19a() + gen_v20a() + gen_v20b() + gen_v20c() + gen_v20d() + gen_v20e() + gen_v20f() + gen_v20g() + gen_v20h() + gen_v20i() + gen_v20j() + gen_v20k() + gen_v20l() + gen_v20m() + gen_v21a() + gen_v21b() + gen_v21c() + gen_v21d()
+    made += gen_v19a() + gen_v20a() + gen_v20b() + gen_v20c() + gen_v20d() + gen_v20e() + gen_v20f() + gen_v20g() + gen_v20h() + gen_v20i() + gen_v20j() + gen_v20k() + gen_v20l() + gen_v20m() + gen_v21a() + gen_v21b() + gen_v21c() + gen_v21d() + gen_v21e()
     return made
 
 
@@ -1419,6 +1419,31 @@ def gen_v21d():
     return [v20x("w_tt6", "ApexV20 + nose-low break (-1,500) vs a >= 60 kt faster attacker aiming within 6 deg", tight_low_break(6)),
             v20x("w_tt8", "ApexV20 + nose-low break (-1,500) vs a >= 60 kt faster attacker aiming within 8 deg", tight_low_break(8)),
             v20x("w_tt10", "ApexV20 + nose-low break (-1,500) vs a >= 60 kt faster attacker aiming within 10 deg", tight_low_break(10))]
+
+
+def ho_gun(**act):
+    """head-on gun phase only: a gun node in front of gun_track for passes (is_head_on 120, in_gun_envelope 3000 ft
+    / 30 deg) with the given pure-pursuit settings. FINAL7 defense trade losses (u_examplelike / u_yoyo / u_press:
+    both jets damaged, dead at 72-82 s) are decided in the second head-on pass - u_press_1 s3507593345 pass 1 our
+    window ATA 10.3 vs its 4.4 deg with plain pure (g_burst 0.6, track_ata 20) against our gun_track (g_burst 1.0,
+    track_ata 30). The approach (approach_lead5) is untouched: dropping its lead lost two battery games (11.3)."""
+    def fn(t):
+        a = dict(pursuit="pure", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=0, track_rng_ft=3000, track_ata_deg=30)
+        a.update(act)
+        a = {k: v for k, v in a.items() if v is not None}      # None drops a default key
+        a["name"] = "gun_headon"
+        j = idx(t, "gun_track")
+        t["selector"][j:j] = [seq(C("in_gun_envelope", range_ft=3000, ata_deg=30), C("is_head_on", hca_deg=120),
+                                  action=a)]
+    return fn
+
+
+def gen_v21e():
+    return [v20x("h_g6", "ApexV20 + head-on gun phase g_burst 0.6", ho_gun(g_burst=0.6)),
+            v20x("h_ta20", "ApexV20 + head-on gun phase track_ata 20", ho_gun(track_ata_deg=20)),
+            v20x("h_stab", "ApexV20 + head-on gun phase pure stable", ho_gun(mode="stable", g_full_ata_deg=None,
+                                                                           track_rng_ft=None, track_ata_deg=None)),
+            v20x("h_gf35", "ApexV20 + head-on gun phase g_full_ata 35", ho_gun(g_full_ata_deg=35))]
 
 
 def lead_time(sec):

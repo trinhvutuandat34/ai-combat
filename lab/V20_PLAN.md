@@ -1,6 +1,6 @@
 # ApexV20 — analysis of the real ApexV19 training-centre replays and V20 plan
 
-Status: COMPLETE 2026-10-10 — gate PASSED (§10), ApexV20 = ecd20 committed (`my_agents/SUBMIT_apex_v20.yaml`); upload
+Status: COMPLETE — ApexV20 (§10) is the Round-2 entry; the V21 search (§11, 2026-10-10/11) found no candidate that passed; upload
 steps in §9. Started 2026-10-09. Replays: `D:\새 폴더\acmi16` (40 unique files; the 4th upload batch
 duplicated batch 3 byte-for-byte and was dropped). Parsed rows: `lab/results/real_apexv19.json`. Tick parser:
 `lab/r2_tools/acmi_parse.py` (`--segments --hits --rows`). Replays are for our own study only (rulebook §11) — no
@@ -350,3 +350,42 @@ conflicting duplicates. Fixed at the root: candidates are now written atomically
 byte-identical), chain81/82b wait on every chain that writes the same files, chain82b runs the reserve sets only
 after `zoocheck.py --base ecd20` passes, and mk_rlfam records gun_rng only for --tight (test_r2tools checks that
 all four families regenerate byte for byte).
+
+### 11.5 Head-on gun phase (written 2026-10-11 08:00 KST, before any result)
+
+Trade losses on defense (u_examplelike / u_yoyo / u_press: both jets damaged, dead at 72–82 s) are decided in the
+second head-on gun pass; in the window the plain-pure opponents hold 4–9° where gun_track (g_burst 1.0, track_ata
+30) holds 10–13°. `mk_r4.gen_v21e`, ApexV20 base, a `gun_headon` node in front of gun_track only for passes
+(is_head_on 120 inside 3,000 ft / 30°), approach untouched: h_g6 (g_burst 0.6), h_ta20 (track_ata 20), h_stab (pure
+stable), h_gf35 (g_full_ata 35).
+1. Eligible: `battcheck.py` PASS (≥ 117, no ApexV20 win lost) — candidates failing it are dropped before the other
+   screens; RL family rlfam_dev × perch_dev20 both roles Δpoints/pair ≥ −0.02; FINAL6 r2s6 + FINAL7 subset pooled
+   Δpoints/pair > 0.
+2. Winner = the eligible candidate with the largest pooled FINAL6 + FINAL7-subset Δ.
+3. Gate: `chain82b.ps1 -cand <winner>` — FINAL6 zoocheck, base completeness, FINAL8 + rltt_val + neutral 620 +
+   battery, verdict by `gatecheck.py` (FINAL8 / rltt_val Δ ≥ 0, neutral lost ≤ gained + 2, battery). PASS → ApexV21
+   upload candidate; FAIL → ApexV20 stays. No other candidate goes to the reserve sets.
+
+**11.5 result:** battery — h_g6 117, h_ta20 117 (no ApexV20 win lost), h_stab 108 (3 W → L), h_gf35 114 (tactician
+perch_defense W → L). FINAL6 400 pairs: h_g6 +0.015 [+0.000, +0.045] (def flips +2/−0), h_ta20 ±0.000 (+2/−2).
+FINAL7 subset 200 pairs: both +0.030 (+2/−0). Pooled: **h_g6 +0.020**, h_ta20 +0.010. RL family dev20 both roles:
+h_g6 −0.012 (one def flip, ≥ −0.02 ✔), h_ta20 ±0.000. → **winner h_g6** (gun_headon: pure, g_burst 0.6, inside 3,000 ft
+on head-on passes) → gate `chain82b.ps1 -cand h_g6`. Expected effect is small (+4/−1 flips in 840 dev pairs).
+
+**11.5 gate (`chain82b.ps1 -cand h_g6`, 2026-10-11 10:49–12:10, reserve sets used once):** FINAL6 zoocheck +0.015 ✔;
+base rows complete ✔; FINAL8 (800 pairs) −0.004 [−0.022, +0.011], def flips +1/−2 ✘; rltt_val (240 pairs) ±0.000
+(identical) ✔; neutral_duel 620: wins gained 0, lost 11 ✘; battery 117 ✔ → **GATE FAIL — ApexV20 stays the Round-2
+entry.** The lighter head-on gun pull costs neutral merges.
+
+ApexV20 on the fresh FINAL8 (never tuned on): 5.314 points/pair, offense 800-0 (median kill 20.6 s), defense
+617-99-84X (84 no-contacts: bugout 44, runner 40), live pairs 796-4; tight validation family 5.037 points/pair,
+offense 240-0, defense 163-77.
+
+**Status 2026-10-11 12:15: V21 search closed. Entry = ApexV20 (my_agents/SUBMIT_apex_v20.yaml, uploaded 10-10, battery
+passed). FINAL8 is now spent.**
+
+Tooling (Codex review 2026-10-11): batteries now run through `lab/r2_tools/battery.py`, which stamps the agent /
+opponent / cells hashes and the environment fingerprint next to the arena.py result; `battcheck.py` accepts a result
+only if that stamp still matches, its games are exactly the 40 battery cells, and it recomputes the points. ApexV20's
+base battery was re-run stamped: 117 39-0-1 HP +68.7 (identical). The h_g6 gate verdict above predates the stamp; it
+failed on FINAL8 and neutral regardless. Chains 81-83 and 82a/82b share one lab mutex (one writer of lab/results).

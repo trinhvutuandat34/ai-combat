@@ -30,6 +30,38 @@ def main():
     print("r2score.live: OK")
     acmi_own_jet()
     rlfam_identity()
+    battery_provenance()
+
+
+def battery_provenance():
+    """battcheck: a current, complete result passes; a stale agent hash or a 39-game result (still 117 points) fails."""
+    import json
+    import tempfile
+    import battcheck
+    import battery
+    cells = sorted(battery.read_battery())
+    tag = lambda c: "L" if c == cells[0] else "W"                       # 39 W + 1 L = 117 points
+
+    def write(d, name, agent, games, prov_edit=None):
+        prov = battery.stamp(agent)
+        if prov_edit:
+            prov.update(prov_edit)
+        rows = [dict(opponent=o, scenario=sc, seed=s, tag=tag((o, sc, s))) for o, sc, s in games]
+        with open(os.path.join(d, f"b340d_{name}.json"), "w", encoding="utf-8") as f:
+            json.dump(dict(agent=agent, rows=rows), f)
+        with open(os.path.join(d, f"b340d_{name}.prov.json"), "w", encoding="utf-8") as f:
+            json.dump(prov, f)
+
+    base, cand = "my_agents/_sweep/r4/ecd20.yaml", "my_agents/_sweep/r4/w_tt8.yaml"
+    with tempfile.TemporaryDirectory() as d:
+        write(d, "ecd20", base, cells)
+        write(d, "w_tt8", cand, cells)
+        assert battcheck.check("w_tt8", "ecd20", rdir=d)[:2] == (True, 117)
+        write(d, "w_tt8", cand, cells, prov_edit=dict(agent_hash="0" * 16))        # result of an older file
+        assert not battcheck.check("w_tt8", "ecd20", rdir=d)[0]
+        write(d, "w_tt8", cand, [c for c in cells if c != cells[0]])                # 39 games, all W = 117
+        assert not battcheck.check("w_tt8", "ecd20", rdir=d)[0]
+    print("battcheck provenance: OK")
 
 
 def rlfam_identity():
