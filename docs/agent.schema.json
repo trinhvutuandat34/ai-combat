@@ -163,7 +163,8 @@
             "foe_climbing",
             "foe_diving",
             "foe_banked",
-            "foe_faster"
+            "foe_faster",
+            "elapsed"
           ],
           "description": "기본 임계값으로 사용"
         },
@@ -656,6 +657,25 @@
             "name"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "const": "elapsed",
+              "description": "경기 경과 시간이 min_s 초 이상(허용 0~300). 트리 자체 시계(20 Hz 누적)라 경계에서 한 tick(0.05 s) 늦게 참이 될 수 있다 — min_s 60 은 60.05 초에 참."
+            },
+            "min_s": {
+              "type": "number",
+              "default": 60.0,
+              "minimum": 0.0,
+              "maximum": 300.0
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -879,7 +899,8 @@
                 "foe_climbing",
                 "foe_diving",
                 "foe_banked",
-                "foe_faster"
+                "foe_faster",
+                "elapsed"
               ],
               "description": "기본 임계값으로 사용"
             },
@@ -1366,6 +1387,25 @@
                 "min_kt": {
                   "type": "number",
                   "default": 25.0
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "const": "elapsed",
+                  "description": "경기 경과 시간이 min_s 초 이상(허용 0~300). 트리 자체 시계(20 Hz 누적)라 경계에서 한 tick(0.05 s) 늦게 참이 될 수 있다 — min_s 60 은 60.05 초에 참."
+                },
+                "min_s": {
+                  "type": "number",
+                  "default": 60.0,
+                  "minimum": 0.0,
+                  "maximum": 300.0
                 }
               },
               "required": [

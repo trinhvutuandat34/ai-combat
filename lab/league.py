@@ -151,7 +151,7 @@ def _job(job):
     try:
         import aircombat.engine.match as engine_match
         from aircombat.engine.factory import load_policy, make_pilot
-        from aircombat.engine.scenarios import initial_conditions
+        from aircombat.engine.scenarios import initial_conditions, wez_profile
         # Match.run() renders a debrief PNG after every game; that matplotlib pass cost ~10x the simulation itself
         # and littered the temp folder. The metrics come from the ACMI, so skip it.
         engine_match.auto_debrief = lambda *args, **kwargs: None
@@ -167,7 +167,8 @@ def _job(job):
             # log_hz only sets the ACMI frame rate: 20 Hz gave the identical result and pass metrics as the
             # default 120 Hz (checked 2026-09-29) at a sixth of the file size.
             res = engine_match.Match(mk("Blue", blue, ic["blue"]), mk("Red", red, ic["red"]), duration_s=300.0,
-                                     acmi_path=acmi, progress=False, wall_limit_s=1.0e6, log_hz=20.0).run()
+                                     acmi_path=acmi, progress=False, wall_limit_s=1.0e6, log_hz=20.0,
+                                     wez=wez_profile(scenario)).run()
         wall = time.time() - t0
         tag, pts, hp_me, hp_opp = arena.score(res.condition, res.winner, res.hp_blue, res.hp_red, side)
         sc = None

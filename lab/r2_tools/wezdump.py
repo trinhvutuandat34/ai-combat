@@ -18,14 +18,15 @@ def main():
     a = ap.parse_args()
     import aircombat.engine.match as M
     from aircombat.engine.factory import load_policy, make_pilot
-    from aircombat.engine.scenarios import initial_conditions
+    from aircombat.engine.scenarios import initial_conditions, wez_profile
     M.auto_debrief = lambda *x, **k: None
     ic = initial_conditions(a.scenario, seed=a.seed)
     blue = make_pilot("Blue", ic["blue"], *load_policy(os.path.join(ROOT, a.blue)))
     red = make_pilot("Red", ic["red"], *load_policy(os.path.join(ROOT, a.red)))
     acmi = os.path.join(tempfile.gettempdir(), f"wezdump_{os.getpid()}.acmi")
     with contextlib.redirect_stdout(io.StringIO()):
-        res = M.Match(blue, red, duration_s=300.0, acmi_path=acmi, progress=False, wall_limit_s=1e6, log_hz=4.0).run()
+        res = M.Match(blue, red, duration_s=300.0, acmi_path=acmi, progress=False, wall_limit_s=1e6, log_hz=4.0,
+                      wez=wez_profile(a.scenario)).run()
     t, cur, rows = 0.0, {}, []
     for line in open(acmi, encoding="utf-8", errors="replace"):
         line = line.rstrip("\n")

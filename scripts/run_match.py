@@ -31,7 +31,7 @@ if not os.path.isfile(os.path.join(_ROOT, "metadata.json")):
 from aircombat.engine.factory import load_policy, make_pilot
 from aircombat.engine.opponents.scripted import ScriptedOpponent
 from aircombat.engine.match import Match, OVERTIME_S
-from aircombat.engine.scenarios import SCENARIOS, initial_conditions
+from aircombat.engine.scenarios import SCENARIOS, initial_conditions, wez_profile
 
 KST = datetime.timezone(datetime.timedelta(hours=9))   # V1 replays 파일명 규약과 동일
 # --view 가 여는 웹 리플레이 뷰어 — 고른 파일은 업로드되지 않고 브라우저 안에서만 읽힌다.
@@ -63,6 +63,12 @@ class _Tee:
     def flush(self):
         for st in self.streams:
             st.flush()
+
+
+def _acmi_comments(args) -> str:
+    """ACMI 헤더 Comments — 서버 리플레이(bridge)와 같은 키. 웹 리플레이 뷰어가 wez= 로
+    버터플라이의 원뿔 개방 시각을 그린다."""
+    return f"scenario={args.scenario};seed={args.seed};wez={wez_profile(args.scenario)}"
 
 
 def _make_pilot(color: str, yaml_path: str, ic_side: dict):
@@ -102,7 +108,8 @@ def run_roster(args) -> int:
         if acmi:
             os.makedirs(args.acmi_dir, exist_ok=True)
         m = Match(blue, red, duration_s=args.duration, acmi_path=acmi,
-                  log_hz=120.0, wall_limit_s=3600.0)
+                  log_hz=120.0, wall_limit_s=3600.0, wez=wez_profile(args.scenario),
+                  acmi_comments=_acmi_comments(args))
         res = m.run()
         hp_me = res.hp_blue if side == "blue" else res.hp_red
         hp_op = res.hp_red if side == "blue" else res.hp_blue
@@ -124,9 +131,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--duration", type=float, default=300.0)   # 룰북 교전 시간 (D1)
     ap.add_argument("--overtime", action="store_true",
-                    help="오버타임 연습 모드 — 정규 시간에 승자가 없으면 120초 연장. "
-                         "OT 에서는 WEZ 가 완화되고(6,000ft/45°) 조건 in_overtime 이 참이 된다. "
-                         "대회에서는 현장 단판(준결승·결승)에만 적용된다.")
+                    help="오버타임 실험(연구용) — 대회에서는 2026-10 폐지되어 어떤 경기에도 "
+                         "적용되지 않는다(룰북 §5). 켜면 정규 시간에 승자가 없을 때 120초를 "
+                         "연장하고, OT 에서는 WEZ 가 완화되며(6,000ft/45°) 조건 in_overtime 이 참이 된다.")
     ap.add_argument("--blue", default="config/tactics.yaml",
                     help="Blue 전술 트리 YAML")
     ap.add_argument("--red", default="scripted:turn",
@@ -205,8 +212,9 @@ def main() -> int:
 
     match = Match(blue, red, duration_s=args.duration, acmi_path=args.acmi, log_hz=120.0,
                   progress=sys.stderr.isatty(),   # 리다이렉트 시 \r 스팸 방지
-                  live=live,
-                  overtime_s=OVERTIME_S if args.overtime else 0.0)
+                  live=live, acmi_comments=_acmi_comments(args),
+                  overtime_s=OVERTIME_S if args.overtime else 0.0,
+                  wez=wez_profile(args.scenario))
     
     print(f"\n매치 시작: {args.scenario}  {args.blue} vs {args.red}  ({args.duration:.0f}s)")
     try:

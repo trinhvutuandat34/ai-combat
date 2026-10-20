@@ -83,7 +83,7 @@ def cmd_kwargs(s):
 def play(genome, opp, seed, scenario="perch_offense", side="red", fallback=FALLBACK, duration=300.0):
     import aircombat.engine.match as M
     from aircombat.engine.factory import load_policy, make_pilot
-    from aircombat.engine.scenarios import initial_conditions
+    from aircombat.engine.scenarios import initial_conditions, wez_profile
     from aircombat.tactics.context import TacticCommand
     from aircombat.guidance.doctrine import Doctrine
     M.auto_debrief = lambda *a, **k: None
@@ -116,7 +116,8 @@ def play(genome, opp, seed, scenario="perch_offense", side="red", fallback=FALLB
     them = make_pilot("Red" if side == "blue" else "Blue", ic[other], op_pol, op_doc)
     blue, red = (me, them) if side == "blue" else (them, me)
     with contextlib.redirect_stdout(io.StringIO()):
-        res = M.Match(blue, red, duration_s=duration, acmi_path=None, wall_limit_s=1e6).run()
+        res = M.Match(blue, red, duration_s=duration, acmi_path=None, wall_limit_s=1e6,
+                      wez=wez_profile(scenario)).run()
     import arena
     tag, pts, hp_me, hp_opp = arena.score(res.condition, res.winner, res.hp_blue, res.hp_red, side)
     return dict(tag=tag, cond=res.condition, t=res.time_s, hp_me=hp_me, hp_opp=hp_opp, t_open=t,

@@ -36,6 +36,7 @@
 | `foe_diving` | `min_fps=50` | 적이 강하 중 — 하드덱으로 몰거나 재강하 정점을 잡을 국면 판정. 임계는 강하율 [fps]. |
 | `foe_banked` | `min_deg=45` | 적이 뱅크 중 = 선회 중 — 선회 진입 시점 판정(뱅크가 선회율보다 먼저 선다). 부호 없는 판정이다. 좌·우 구분이 필요하면 one_circle/two_circle 을 쓸 것. |
 | `foe_faster` | `min_kt=25` | 적이 나보다 빠름 [KCAS 차] — 속도만의 비교. energy_advantage 는 고도까지 포함한 비에너지 비교라 "적이 높지만 느린" 상황을 구분하지 못한다. 순수 속도 우열이 필요할 때 쓴다. |
+| `elapsed` | `min_s=60` | 경기 경과 시간이 min_s 초 이상(허용 0~300). 트리 자체 시계(20 Hz 누적)라 경계에서 한 tick(0.05 s) 늦게 참이 될 수 있다 — min_s 60 은 60.05 초에 참. |
 
 ### 조건 쓰는 법 (예제)
 
@@ -250,7 +251,7 @@ selector:
 | `vel_ata_deg` | 내 속도벡터→적 각도. 0°=비행경로가 적을 향함 (기수 기준은 ata_deg) |
 | `vel_aa_deg` | 적 속도벡터→나 각도. 180°=적 비행경로가 나를 향함 (기수 기준은 aspect_deg) |
 | `overtime` | 오버타임 구간인가 (조건 in_overtime). 2026-10 오버타임 폐지로 **항상 False** — 기존 제출물이 검증에서 떨어지지 않도록 조건 이름만 남겨 두었다 |
-| `t_s` | 트리 자체 시계 [s] (Commit/Cooldown 용) |
+| `t_s` | 트리 자체 시계 [s] (Commit/Cooldown·조건 elapsed 용) |
 | `dt_s` | 트리 tick 간격 [s] (20Hz) |
 
 ## 교리(Doctrine) 파라미터

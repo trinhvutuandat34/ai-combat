@@ -6,3 +6,19 @@
 # unchanged, so results cannot differ:
 a69413d6f0237ad2 078c7c63b779a046  # = v3.9.0 before the arena.py guard
 a69413d6f0237ad2 6d5b170571637b7f  # = v3.8.0
+# SDK v3.9.1 (engine 3a06796, 2026-10-14) vs v3.9.0 (engine 0261a86): lab/r2_tools/envregr.py - battery ApexV20/ecd20
+# (b340d_ecd20 vs b340d_ecd20_v391) 40/40, neutral_duel 620 (r2_neutral ecd20 vs regr_v391_neutral) 620/620, perch
+# defense rf_dev x r2real4 (calib_rf vs regr_v391_perch) 144/144 games identical (tag, condition, HP, end time).
+# Codex: the binaries differ only in PE/debug build timestamps.
+9a68957372b596a9 a69413d6f0237ad2  # v3.9.1 == v3.9.0
+9a68957372b596a9 078c7c63b779a046  # == v3.9.0 before the arena.py guard
+9a68957372b596a9 6d5b170571637b7f  # == v3.8.0
+# SDK v3.10.0 (engine b1928d4c, 2026-10-20) vs v3.9.1 (engine 3a06796): lab/r2_tools/chain102.ps1 + envregr.py - battery
+# ApexV20/ecd20 (b340d_ecd20_v391 vs _v3100) 40/40, neutral_duel 620 (regr_v391_neutral vs regr_v3100_neutral) 620/620,
+# perch defense rf_dev x r2real4 (regr_v391_perch vs regr_v3100_perch) 144/144 games identical (tag, condition, HP, end
+# time). The new fingerprint also covers lab/arena.py passing wez=wez_profile(scenario) ('standard' outside butterfly).
+# Old fingerprints never ran butterfly (the scenario is new in v3.10.0), so no butterfly row can be mis-declared fresh.
+e109b2e5eb04b8fc 9a68957372b596a9  # v3.10.0 == v3.9.1
+e109b2e5eb04b8fc a69413d6f0237ad2  # == v3.9.0
+e109b2e5eb04b8fc 078c7c63b779a046  # == v3.9.0 before the arena.py guard
+e109b2e5eb04b8fc 6d5b170571637b7f  # == v3.8.0

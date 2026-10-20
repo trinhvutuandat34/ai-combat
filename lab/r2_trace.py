@@ -63,7 +63,7 @@ def main():
     a = ap.parse_args()
     import aircombat.engine.match as M
     from aircombat.engine.factory import load_policy, make_pilot
-    from aircombat.engine.scenarios import initial_conditions
+    from aircombat.engine.scenarios import initial_conditions, wez_profile
     import arena
     M.auto_debrief = lambda *x, **k: None
     ic = initial_conditions(a.scenario, seed=a.seed)
@@ -72,7 +72,7 @@ def main():
     acmi = os.path.join(tempfile.gettempdir(), f"r2_trace_{os.getpid()}.acmi")
     with contextlib.redirect_stdout(io.StringIO()):
         res = M.Match(blue, red, duration_s=300.0, acmi_path=acmi, progress=False, wall_limit_s=1e6,
-                      log_hz=4.0).run()
+                      log_hz=4.0, wez=wez_profile(a.scenario)).run()
     for t, objs in parse(acmi, a.every):
         ids = sorted(objs)
         rng = objs[ids[0]].get("Distance", "nan")

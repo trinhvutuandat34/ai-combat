@@ -75,7 +75,7 @@ def _run(job):
         sys.path.insert(0, ROOT)
         from aircombat.engine.factory import load_policy, make_pilot
         from aircombat.engine.match import Match
-        from aircombat.engine.scenarios import initial_conditions
+        from aircombat.engine.scenarios import initial_conditions, wez_profile
 
         ic = initial_conditions(scenario, seed=seed)
         blue_yaml, red_yaml = ((agent, opponent) if my_side == "blue"
@@ -98,7 +98,7 @@ def _run(job):
                           # Default is 120s. One 300s match takes ~91s solo and much
                           # longer under parallel load - the default guard would fire
                           # and silently score the match a draw.
-                          wall_limit_s=1.0e6)
+                          wall_limit_s=1.0e6, wez=wez_profile(scenario))
             res = match.run()
         wall = time.time() - t0
     except Exception as exc:              # a tree that throws is a real result: DQ

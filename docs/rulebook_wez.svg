@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" role="img" aria-label="Gun WEZ 판정 구역 — 기수축에서 30도(반각 30도, 꼭지각 60도) 원뿔 안, 500에서 3,000 피트. ATA 2·10·20·30도 계단별 피해율 50·37.5·25·12.5 HP/s">
+<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8b95a5" stroke-width="1.2" opacity=".55"/></pattern></defs>
+<rect x=".5" y=".5" width="639" height="429" rx="8" fill="#10141b" stroke="#2a313c"/>
+<text x="20" y="30" fill="#d7dde6" font-size="16" font-weight="700">Gun WEZ — 위에서 본 판정 구역</text>
+<text x="20" y="50" fill="#8b95a5" font-size="12">원뿔 단면 · 반각 30° × 2 = 꼭지각 60° · 실제 축척</text>
+<path d="M108.6 216.0L391.8 225.9A340.0 340.0 0 0 0 391.8 202.1L108.6 212.0A56.7 56.7 0 0 1 108.6 216.0Z" fill="#e8a33d" fill-opacity="0.82"/>
+<path d="M108.6 212.0L391.8 202.1A340.0 340.0 0 0 0 386.8 155.0L107.8 204.2A56.7 56.7 0 0 1 108.6 212.0Z" fill="#e8a33d" fill-opacity="0.64"/>
+<path d="M107.8 223.8L386.8 273.0A340.0 340.0 0 0 0 391.8 225.9L108.6 216.0A56.7 56.7 0 0 1 107.8 223.8Z" fill="#e8a33d" fill-opacity="0.64"/>
+<path d="M107.8 204.2L386.8 155.0A340.0 340.0 0 0 0 371.5 97.7L105.2 194.6A56.7 56.7 0 0 1 107.8 204.2Z" fill="#e8a33d" fill-opacity="0.47"/>
+<path d="M105.2 233.4L371.5 330.3A340.0 340.0 0 0 0 386.8 273.0L107.8 223.8A56.7 56.7 0 0 1 105.2 233.4Z" fill="#e8a33d" fill-opacity="0.47"/>
+<path d="M105.2 194.6L371.5 97.7A340.0 340.0 0 0 0 346.4 44.0L101.1 185.7A56.7 56.7 0 0 1 105.2 194.6Z" fill="#e8a33d" fill-opacity="0.29"/>
+<path d="M101.1 242.3L346.4 384.0A340.0 340.0 0 0 0 371.5 330.3L105.2 233.4A56.7 56.7 0 0 1 101.1 242.3Z" fill="#e8a33d" fill-opacity="0.29"/>
+<path d="M52.0 214.0L346.4 384.0A340.0 340.0 0 0 0 346.4 44.0L52.0 214.0A0.0 0.0 0 0 1 52.0 214.0Z" fill="none" stroke="#e8a33d" stroke-width="1.2" stroke-opacity=".9"/>
+<path d="M52.0 214.0L101.1 242.3A56.7 56.7 0 0 0 101.1 185.7L52.0 214.0A0.0 0.0 0 0 1 52.0 214.0Z" fill="url(#h)" stroke="#8b95a5" stroke-width="1"/>
+<line x1="52" y1="214" x2="392.0" y2="214.0" stroke="#d7dde6" stroke-width="1" stroke-dasharray="5 4" opacity=".7"/>
+<text x="262" y="208" fill="#d7dde6" font-size="12">기수축 (ATA 0°)</text>
+<path d="M152.0 214.0A100 100 0 0 0 138.6 164.0" fill="none" stroke="#d7dde6" stroke-width="1.2"/>
+<text x="162.1" y="188.5" fill="#d7dde6" font-size="12" font-weight="700" text-anchor="middle">30°</text>
+<path d="M152.0 214.0A100 100 0 0 1 138.6 264.0" fill="none" stroke="#d7dde6" stroke-width="1.2"/>
+<text x="162.1" y="247.5" fill="#d7dde6" font-size="12" font-weight="700" text-anchor="middle">30°</text>
+<path d="M52 214l-26 -9l5 9l-5 9z" fill="#4d8df5"/>
+<line x1="52" y1="214" x2="254.0" y2="242.4" stroke="#f0605e" stroke-width="1.4"/>
+<circle cx="254.0" cy="242.4" r="5" fill="#f0605e"/>
+<text x="263.0" y="246.4" fill="#d7dde6" font-size="12">적</text>
+<path d="M202.0 214.0A150 150 0 0 1 200.5 234.9" fill="none" stroke="#d7dde6" stroke-width="1.4"/>
+<text x="208.0" y="229.0" fill="#d7dde6" font-size="12" font-weight="700">ATA</text>
+<line x1="101.1" y1="242.3" x2="97.6" y2="248.4" stroke="#8b95a5"/>
+<text x="91.1" y="263.7" fill="#8b95a5" font-size="12" text-anchor="middle">500 ft</text>
+<line x1="346.4" y1="384.0" x2="342.9" y2="390.1" stroke="#8b95a5"/>
+<text x="336.4" y="405.3" fill="#8b95a5" font-size="12" text-anchor="middle">3,000 ft</text>
+<text x="408" y="40" fill="#8b95a5" font-size="12">ATA</text>
+<text x="478" y="40" fill="#8b95a5" font-size="12">피해율</text>
+<text x="568" y="40" fill="#8b95a5" font-size="12">격추까지</text>
+<polyline points="391.9,208.1 402,203" fill="none" stroke="#8b95a5" stroke-width=".8"/>
+<text x="408" y="207" fill="#d7dde6" font-size="14">&lt; 2°</text>
+<text x="478" y="207" fill="#e8a33d" font-size="14" font-weight="700">50 HP/s</text>
+<text x="568" y="207" fill="#d7dde6" font-size="14">2.0 초</text>
+<polyline points="390.1,178.5 402,172" fill="none" stroke="#8b95a5" stroke-width=".8"/>
+<text x="408" y="176" fill="#d7dde6" font-size="14">&lt; 10°</text>
+<text x="478" y="176" fill="#e8a33d" font-size="14" font-weight="700">37.5 HP/s</text>
+<text x="568" y="176" fill="#d7dde6" font-size="14">2.7 초</text>
+<polyline points="380.4,126.0 402,118" fill="none" stroke="#8b95a5" stroke-width=".8"/>
+<text x="408" y="122" fill="#d7dde6" font-size="14">&lt; 20°</text>
+<text x="478" y="122" fill="#e8a33d" font-size="14" font-weight="700">25 HP/s</text>
+<text x="568" y="122" fill="#d7dde6" font-size="14">4.0 초</text>
+<polyline points="360.1,70.3 402,66" fill="none" stroke="#8b95a5" stroke-width=".8"/>
+<text x="408" y="70" fill="#d7dde6" font-size="14">&lt; 30°</text>
+<text x="478" y="70" fill="#e8a33d" font-size="14" font-weight="700">12.5 HP/s</text>
+<text x="568" y="70" fill="#d7dde6" font-size="14">8.0 초</text>
+<text x="408" y="262" fill="#d7dde6" font-size="13">거리계수 없음 — 500~3,000 ft 안은</text>
+<text x="408" y="280" fill="#d7dde6" font-size="13">거리와 무관하게 같은 피해</text>
+<rect x="408" y="316" width="12" height="12" fill="url(#h)" stroke="#8b95a5"/>
+<text x="426" y="326" fill="#d7dde6" font-size="13">피해 0</text>
+<text x="408" y="346" fill="#8b95a5" font-size="12">500 ft 미만(과접근) · 3,000 ft 초과</text>
+<text x="408" y="362" fill="#8b95a5" font-size="12">ATA 30° 이상(원뿔 밖)</text>
+<text x="408" y="396" fill="#8b95a5" font-size="12">격추까지 = 그 계단에서 100 HP 를</text>
+<text x="408" y="412" fill="#8b95a5" font-size="12">연속 조준으로 깎는 데 걸리는 시간</text>
+</svg>
