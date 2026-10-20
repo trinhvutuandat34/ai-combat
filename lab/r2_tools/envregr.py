@@ -54,8 +54,28 @@ def main():
     missing = len(set(old) ^ set(new))
     if missing:
         print(f"  {missing} games only on one side")
-    return 0 if not diff and not missing and common else 1
+    # arena.py scores a crashed game as condition "error" with fixed values: two identical crashes prove nothing.
+    errors = [k for k in common if "error" in (old[k]["condition"], new[k]["condition"])]
+    for k in errors:
+        print("  ERROR", k, old[k]["condition"], "->", new[k]["condition"])
+    return 0 if not diff and not missing and not errors and common else 1
+
+
+def _selftest():
+    import os, tempfile
+    row = dict(opponent="o.yaml", seed=1, side="blue", tag="L", hp_me=0.0, hp_opp=100.0, time_s=0.0)
+    for cond, want in (("health_zero", 0), ("error", 1)):
+        d = tempfile.mkdtemp()
+        paths = [os.path.join(d, f"{i}.json") for i in (0, 1)]
+        for p in paths:
+            json.dump({"rows": [dict(row, condition=cond)]}, open(p, "w"))
+        sys.argv = ["envregr", "--battery", *paths]
+        assert main() == want, cond
+    print("selftest ok")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if sys.argv[1:] == ["--selftest"]:
+        _selftest()
+    else:
+        sys.exit(main())
