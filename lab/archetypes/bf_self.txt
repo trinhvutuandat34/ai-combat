@@ -1,0 +1,6 @@
+# butterfly SELF-PLAY pool (lab/R3_BF_PLAN.md loop): frozen copies of each cycle's leaders; cycle 1 = 2026-10-21 screen leaders
+lab/archetypes/bf_self/c1_r3_oc0.yaml  # SELF_C1
+lab/archetypes/bf_self/c1_bf_t_ab.yaml  # SELF_C1
+lab/archetypes/bf_self/c1_bfc_oc_lo.yaml  # SELF_C1
+lab/archetypes/bf_self/c1_bf_hs150.yaml  # SELF_C1
+lab/archetypes/bf_self/c2_bfc_oc_lo_hs.yaml  # SELF_C2

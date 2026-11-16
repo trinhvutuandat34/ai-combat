@@ -1,0 +1,10 @@
+# SDK sample agents + battery stand-ins: proxy for teams built from the starter kit (report-only check, R4 11-08)
+examples/starter.yaml
+examples/energy_fighter.yaml
+examples/textbook_headon.yaml
+examples/doctrine_regulator.yaml
+examples/red_basic.yaml
+lab/reds/red_adaptive_like.yaml
+lab/reds/red_prime_like.yaml
+lab/reds/red_tactician_like_v8.yaml
+lab/reds/red_tracker_like.yaml

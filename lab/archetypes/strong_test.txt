@@ -1,0 +1,9 @@
+# STRONG-LIKE gate only (behaviour screen 2026-10-26: foe nose first at re-entry in >= 3 of 4 scrim-seed games vs ApexV23's branch; real R1 strong teams 25/28): strong_test
+lab/archetypes/advS_pool/adv_24.yaml  # STRONGLIKE
+lab/archetypes/advS_pool/adv_35.yaml  # STRONGLIKE
+lab/archetypes/advS_pool/adv_42.yaml  # STRONGLIKE
+lab/archetypes/bfS_pool/bf_21.yaml  # STRONGLIKE
+lab/archetypes/bfS_pool/bf_72.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_35.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_57.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_67.yaml  # STRONGLIKE

@@ -1,0 +1,19 @@
+# UNSEEN opponents for the FINAL run only (lab/unseen.py seed 20261100); group label UNSEEN
+lab/archetypes/unseen10/u_press_1.yaml  # UNSEEN
+lab/archetypes/unseen10/u_press_2.yaml  # UNSEEN
+lab/archetypes/unseen10/u_press_3.yaml  # UNSEEN
+lab/archetypes/unseen10/u_leadturn_1.yaml  # UNSEEN
+lab/archetypes/unseen10/u_leadturn_2.yaml  # UNSEEN
+lab/archetypes/unseen10/u_leadturn_3.yaml  # UNSEEN
+lab/archetypes/unseen10/u_lagenergy_1.yaml  # UNSEEN
+lab/archetypes/unseen10/u_lagenergy_2.yaml  # UNSEEN
+lab/archetypes/unseen10/u_lagenergy_3.yaml  # UNSEEN
+lab/archetypes/unseen10/u_stablehead_1.yaml  # UNSEEN
+lab/archetypes/unseen10/u_stablehead_2.yaml  # UNSEEN
+lab/archetypes/unseen10/u_stablehead_3.yaml  # UNSEEN
+lab/archetypes/unseen10/u_yoyo_1.yaml  # UNSEEN
+lab/archetypes/unseen10/u_yoyo_2.yaml  # UNSEEN
+lab/archetypes/unseen10/u_yoyo_3.yaml  # UNSEEN
+lab/archetypes/unseen10/u_examplelike_1.yaml  # UNSEEN
+lab/archetypes/unseen10/u_examplelike_2.yaml  # UNSEEN
+lab/archetypes/unseen10/u_examplelike_3.yaml  # UNSEEN

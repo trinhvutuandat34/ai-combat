@@ -1,0 +1,123 @@
+# RUN_RF_09_T80_LEVEL: lab/archetypes/rf7_v/rf_09.yaml + extend after the first merge until 80 s, aim 0 ft above
+agent_name: RUN_RF_09_T80_LEVEL
+selector:
+- sequence:
+  - commit:
+      name: run_merged
+      duration_s: 300.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+        - condition:
+            name: merged
+            range_ft: 800
+        - action:
+            pursuit: pure
+            name: run_flag
+  - inverter:
+      condition:
+        name: elapsed
+        min_s: 80.0
+  - action:
+      pursuit: extend
+      aim_above_ft: 0
+      name: run_away
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 2550
+      lookahead_s: 2.8
+  - action:
+      pursuit: pure
+      g_burst: 0.8
+      aim_above_ft: 4000
+      name: deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 200
+  - action:
+      pursuit: lag
+      lag_dist_ft: 1500
+      aim_above_ft: -1500
+      g_burst: 0.0
+      name: stall
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3200
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 120
+  - condition:
+      name: merged
+      range_ft: 6100
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 32
+      aim_above_ft: 300
+      name: ho_aimoff
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 120
+  - condition:
+      name: nose_far
+      ata_deg: 120
+  - condition:
+      name: merged
+      range_ft: 14300
+  - action:
+      pursuit: extend
+      aim_above_ft: 100
+      name: def_extend
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 60
+  - condition:
+      name: overshoot_risk
+      closure_fps: 150
+      range_ft: 2000
+  - action:
+      pursuit: lag
+      mode: control_zone
+      cz_range_ft: 2000
+      lag_dist_ft: 1500
+      aim_above_ft: 0
+      name: ovs
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 90
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - inverter:
+      condition:
+        name: above_fighting_speed
+        kcas: 600
+  - action:
+      pursuit: rundown
+      g_burst: 1.0
+      g_full_ata_deg: 32
+      aim_above_ft: -50
+      name: ab_chase
+- action:
+    pursuit: pure
+    g_burst: 1.0
+    g_full_ata_deg: 32
+    aim_above_ft: -50
+    name: press

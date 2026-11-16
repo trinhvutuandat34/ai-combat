@@ -1,0 +1,25 @@
+# adversarial pure trackers (lab/r2_tools/mk_bfadv.py --seed 20261191); group = ADV_GUN_TURNIN_POST
+lab/archetypes/split_dev/adv_01.yaml  # SPLIT_STABLE_HIGH_CLIMB
+lab/archetypes/split_dev/adv_02.yaml  # SPLIT_STABLE_AB_NONE
+lab/archetypes/split_dev/adv_03.yaml  # SPLIT_STABLE_DIRECT_SLICE
+lab/archetypes/split_dev/adv_04.yaml  # SPLIT_TRACK_LOW_SLICE
+lab/archetypes/split_dev/adv_05.yaml  # SPLIT_TRACK_HIGH_SLICE
+lab/archetypes/split_dev/adv_06.yaml  # SPLIT_TRACK_LOW_LEAD
+lab/archetypes/split_dev/adv_07.yaml  # SPLIT_STABLE_HIGH_LEAD
+lab/archetypes/split_dev/adv_08.yaml  # SPLIT_STABLE_DIRECT_NONE
+lab/archetypes/split_dev/adv_09.yaml  # SPLIT_TRACK_LOW_NONE
+lab/archetypes/split_dev/adv_10.yaml  # SPLIT_STABLE_DIRECT_LEAD
+lab/archetypes/split_dev/adv_11.yaml  # SPLIT_TRACK_AB_SLICE
+lab/archetypes/split_dev/adv_12.yaml  # SPLIT_TRACK_LOW_CLIMB
+lab/archetypes/split_dev/adv_13.yaml  # SPLIT_TRACK_LOW_NONE
+lab/archetypes/split_dev/adv_14.yaml  # SPLIT_TRACK_AB_CLIMB
+lab/archetypes/split_dev/adv_15.yaml  # SPLIT_TRACK_DIRECT_CLIMB
+lab/archetypes/split_dev/adv_16.yaml  # SPLIT_TRACK_AB_SLICE
+lab/archetypes/split_dev/adv_17.yaml  # SPLIT_STABLE_AB_CLIMB
+lab/archetypes/split_dev/adv_18.yaml  # SPLIT_STABLE_DIRECT_CLIMB
+lab/archetypes/split_dev/adv_19.yaml  # SPLIT_STABLE_AB_NONE
+lab/archetypes/split_dev/adv_20.yaml  # SPLIT_STABLE_HIGH_SLICE
+lab/archetypes/split_dev/adv_21.yaml  # SPLIT_STABLE_HIGH_LEAD
+lab/archetypes/split_dev/adv_22.yaml  # SPLIT_TRACK_LOW_LEAD
+lab/archetypes/split_dev/adv_23.yaml  # SPLIT_TRACK_HIGH_NONE
+lab/archetypes/split_dev/adv_24.yaml  # SPLIT_STABLE_DIRECT_LEAD

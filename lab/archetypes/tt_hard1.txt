@@ -1,0 +1,17 @@
+# hardest 16 of lab/archetypes/tt_evo1.txt for bb_tim3k (pick_hard.py, mean points then HP diff)
+lab/archetypes/tt_evo1/tt_44.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_evo1/tt_25.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/tt_evo1/tt_08.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_evo1/tt_04.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_evo1/tt_41.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/tt_evo1/tt_39.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/tt_evo1/tt_07.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_evo1/tt_01.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/tt_evo1/tt_02.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/tt_evo1/tt_28.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_evo1/tt_26.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/tt_evo1/tt_10.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_evo1/tt_12.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_evo1/tt_31.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_evo1/tt_22.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/tt_evo1/tt_05.yaml  # TT_PURE_RAISED_LEVEL

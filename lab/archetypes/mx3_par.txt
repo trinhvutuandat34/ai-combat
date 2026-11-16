@@ -1,0 +1,12 @@
+# gen-4 mutation parents (11-08): the delay / nose-low opener family (opponents that also delay -> mirror risk) + c14 +
+# the mx2 c0 killers. mutate.py doctrine-only children; trees kept.
+my_agents/_sweep/r4/c23_dl2dn.yaml
+my_agents/_sweep/r4/c22_dl2a.yaml
+my_agents/_sweep/r4/c22_dl4a.yaml
+my_agents/_sweep/r4/c22_dl3f.yaml
+my_agents/_sweep/r4/c22_dn25c0.yaml
+my_agents/_sweep/r4/c14_s45fb10.yaml
+lab/archetypes/mx2/mx_03.yaml
+lab/archetypes/mx2/mx_04.yaml
+lab/archetypes/mx2/mx_08.yaml
+lab/archetypes/mx2/mx_12.yaml

@@ -1,0 +1,17 @@
+# hardest 16 of lab/archetypes/mx3.txt for c23_dl2dn (pick_hard.py, mean points then HP diff)
+lab/archetypes/mx3/mx_12.yaml  # MX_C22_DL4A
+lab/archetypes/mx3/mx_09.yaml  # MX_C22_DL4A
+lab/archetypes/mx3/mx_03.yaml  # MX_C23_DL2DN
+lab/archetypes/mx3/mx_06.yaml  # MX_C22_DL2A
+lab/archetypes/mx3/mx_04.yaml  # MX_C23_DL2DN
+lab/archetypes/mx3/mx_17.yaml  # MX_C22_DN25C0
+lab/archetypes/mx3/mx_15.yaml  # MX_C22_DL3F
+lab/archetypes/mx3/mx_07.yaml  # MX_C22_DL2A
+lab/archetypes/mx3/mx_20.yaml  # MX_C22_DN25C0
+lab/archetypes/mx3/mx_05.yaml  # MX_C22_DL2A
+lab/archetypes/mx3/mx_14.yaml  # MX_C22_DL3F
+lab/archetypes/mx3/mx_10.yaml  # MX_C22_DL4A
+lab/archetypes/mx3/mx_23.yaml  # MX_C14_S45FB10
+lab/archetypes/mx3/mx_37.yaml  # MX_MX_12
+lab/archetypes/mx3/mx_21.yaml  # MX_C14_S45FB10
+lab/archetypes/mx3/mx_28.yaml  # MX_MX_03

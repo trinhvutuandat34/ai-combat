@@ -1,0 +1,17 @@
+# leader mutants of lab/archetypes/bf_self/c2_bfc_oc_lo_hs.yaml (lab/r2_tools/mk_bfmut.py --seed 20261132 --p 0.25); group = MUT
+lab/archetypes/mut1_val/mut_01.yaml  # MUT
+lab/archetypes/mut1_val/mut_02.yaml  # MUT
+lab/archetypes/mut1_val/mut_03.yaml  # MUT
+lab/archetypes/mut1_val/mut_04.yaml  # MUT
+lab/archetypes/mut1_val/mut_05.yaml  # MUT
+lab/archetypes/mut1_val/mut_06.yaml  # MUT
+lab/archetypes/mut1_val/mut_07.yaml  # MUT
+lab/archetypes/mut1_val/mut_08.yaml  # MUT
+lab/archetypes/mut1_val/mut_09.yaml  # MUT
+lab/archetypes/mut1_val/mut_10.yaml  # MUT
+lab/archetypes/mut1_val/mut_11.yaml  # MUT
+lab/archetypes/mut1_val/mut_12.yaml  # MUT
+lab/archetypes/mut1_val/mut_13.yaml  # MUT
+lab/archetypes/mut1_val/mut_14.yaml  # MUT
+lab/archetypes/mut1_val/mut_15.yaml  # MUT
+lab/archetypes/mut1_val/mut_16.yaml  # MUT

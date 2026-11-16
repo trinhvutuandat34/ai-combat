@@ -1,0 +1,12 @@
+# R3 STRONG ladder: our neutral lineage (closest proxy to real top teams) + phase-1 precise variants
+my_agents/SUBMIT_apex_v13.yaml  # STRONG
+my_agents/SUBMIT_apex_v14.yaml  # STRONG
+my_agents/SUBMIT_apex_v15.yaml  # STRONG
+my_agents/SUBMIT_apex_v17.yaml  # STRONG
+my_agents/SUBMIT_apex_v18.yaml  # STRONG
+my_agents/SUBMIT_apex_v19.yaml  # STRONG
+my_agents/SUBMIT_apex_v20.yaml  # STRONG
+my_agents/apex_v321_baseline_blackmamba.yaml  # STRONG
+lab/archetypes/r3_strong/v14_precise.yaml  # STRONG_P1
+lab/archetypes/r3_strong/v15_precise.yaml  # STRONG_P1
+lab/archetypes/r3_strong/v20_precise.yaml  # STRONG_P1

@@ -1,0 +1,9 @@
+# STRONG-LIKE validation only (behaviour screen 2026-10-26: foe nose first at re-entry in >= 3 of 4 scrim-seed games vs ApexV23's branch; real R1 strong teams 25/28): strong_val
+lab/archetypes/advS_pool/adv_18.yaml  # STRONGLIKE
+lab/archetypes/advS_pool/adv_32.yaml  # STRONGLIKE
+lab/archetypes/advS_pool/adv_41.yaml  # STRONGLIKE
+lab/archetypes/bfS_pool/bf_18.yaml  # STRONGLIKE
+lab/archetypes/bfS_pool/bf_50.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_17.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_40.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_59.yaml  # STRONGLIKE

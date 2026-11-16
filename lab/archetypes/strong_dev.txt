@@ -1,0 +1,10 @@
+# STRONG-LIKE training (behaviour screen 2026-10-26: foe nose first at re-entry in >= 3 of 4 scrim-seed games vs ApexV23's branch; real R1 strong teams 25/28): strong_dev
+lab/archetypes/advS_pool/adv_03.yaml  # STRONGLIKE
+lab/archetypes/advS_pool/adv_28.yaml  # STRONGLIKE
+lab/archetypes/advS_pool/adv_38.yaml  # STRONGLIKE
+lab/archetypes/bfS_pool/bf_05.yaml  # STRONGLIKE
+lab/archetypes/bfS_pool/bf_25.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_14.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_36.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_58.yaml  # STRONGLIKE
+lab/archetypes/rfS_pool/rf_68.yaml  # STRONGLIKE

@@ -1,0 +1,10 @@
+# R4 cycle-12 head-on-precise self-play pool (11-06): our checkpoints with and without the doctrine initial-pull band,
+#   the lab foe with the best pass-1 aim vs c7_r4nlf8 (b2b_evo1 bb_24, default doctrine), and ApexV23
+my_agents/_sweep/r4/c7_r4nlf8.yaml  # SELF_C7NLF8
+my_agents/_sweep/r4/c7_r45nl.yaml  # SELF_BAND45
+my_agents/_sweep/r4/c6_r4.yaml  # SELF_C6R4
+my_agents/_sweep/r4/c6_r45.yaml  # SELF_BAND45
+my_agents/_sweep/r4/c12_s45.yaml  # SELF_BAND45
+my_agents/_sweep/r4/c12_s45a150g6.yaml  # SELF_BAND45
+lab/archetypes/b2b_evo1/bb_24.yaml  # B2B_DEFAULT_BAND
+my_agents/SUBMIT_apex_v23.yaml  # V23

@@ -1,0 +1,18 @@
+# R4 candidate variants (rejected and held) as opponents, 11-08 cross-candidate audit (lab/R4_PLAN.md):
+# mirror-family pool for the arms race; report-only regression check, never a nomination pool.
+my_agents/_sweep/r4/c14_s45fb10.yaml  # REJ_C14_S45FB10
+my_agents/_sweep/r4/c24_c3nd.yaml  # REJ_C24_C3ND
+my_agents/_sweep/r4/c24_dl1lo.yaml  # REJ_C24_DL1LO
+my_agents/_sweep/r4/c24_dg5.yaml  # REJ_C24_DG5
+my_agents/_sweep/r4/c25_jkdn.yaml  # REJ_C25_JKDN
+my_agents/_sweep/r4/c25_jkup.yaml  # REJ_C25_JKUP
+my_agents/_sweep/r4/c26_hyy.yaml  # REJ_C26_HYY
+my_agents/_sweep/r4/c26_lyy.yaml  # REJ_C26_LYY
+my_agents/_sweep/r4/c27_otp.yaml  # REJ_C27_OTP
+my_agents/_sweep/r4/c27_slc.yaml  # REJ_C27_SLC
+my_agents/_sweep/r4/c27_gdl.yaml  # REJ_C27_GDL
+my_agents/_sweep/r4/c27_sus.yaml  # REJ_C27_SUS
+my_agents/_sweep/r4/c28_rfx.yaml  # REJ_C28_RFX
+my_agents/_sweep/r4/c28_rfx4.yaml  # REJ_C28_RFX4
+my_agents/_sweep/r4/c28_ip6.yaml  # REJ_C28_IP6
+my_agents/SUBMIT_apex_v23.yaml  # REJ_APEX_V23

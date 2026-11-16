@@ -1,0 +1,89 @@
+# RUN_ADV_10_T80_LEVEL: lab/archetypes/adv7_v/adv_10.yaml + extend after the first merge until 80 s, aim 0 ft above
+agent_name: RUN_ADV_10_T80_LEVEL
+selector:
+- sequence:
+  - commit:
+      name: run_merged
+      duration_s: 300.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+        - condition:
+            name: merged
+            range_ft: 800
+        - action:
+            pursuit: pure
+            name: run_flag
+  - inverter:
+      condition:
+        name: elapsed
+        min_s: 80.0
+  - action:
+      pursuit: extend
+      aim_above_ft: 0
+      name: run_away
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 3000
+      lookahead_s: 3.4
+  - action:
+      pursuit: pure
+      g_burst: 0.8
+      aim_above_ft: 4000
+      name: deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 200
+  - action:
+      pursuit: lag
+      lag_dist_ft: 1500
+      aim_above_ft: -1500
+      g_burst: 0.0
+      name: stall
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      mode: stable
+      g_burst: 1.0
+      aim_above_ft: 0
+      name: gun_stable
+- sequence:
+  - inverter:
+      condition:
+        name: elapsed
+        min_s: 20
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 6000
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: -950
+      name: turnin
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 135
+  - condition:
+      name: merged
+      range_ft: 8200
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 34
+      aim_above_ft: 0
+      name: rush
+- action:
+    pursuit: pure
+    g_burst: 1.0
+    g_full_ata_deg: 34
+    aim_above_ft: 0
+    name: press

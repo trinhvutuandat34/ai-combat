@@ -1,0 +1,7 @@
+# mx2 c0 killers (16-0 vs c14 in c0), all-cell intransitivity test
+lab/archetypes/mx2/mx_02.yaml  # K02
+lab/archetypes/mx2/mx_03.yaml  # K03
+lab/archetypes/mx2/mx_04.yaml  # K04
+lab/archetypes/mx2/mx_08.yaml  # K08
+lab/archetypes/mx2/mx_10.yaml  # K10
+lab/archetypes/mx2/mx_12.yaml  # K12

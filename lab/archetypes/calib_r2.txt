@@ -1,0 +1,64 @@
+lab/archetypes/rlfam_dev/rlf_01.yaml  # RLFAM extend gun=track cap=520
+lab/archetypes/rlfam_dev/rlf_02.yaml  # RLFAM zoom gun=track cap=528
+lab/archetypes/rlfam_dev/rlf_03.yaml  # RLFAM extend gun=stable cap=490
+lab/archetypes/rlfam_dev/rlf_04.yaml  # RLFAM zoom gun=track cap=517
+lab/archetypes/rlfam_dev/rlf_05.yaml  # RLFAM zoom gun=track cap=502
+lab/archetypes/rlfam_dev/rlf_06.yaml  # RLFAM zoom gun=stable cap=529
+lab/archetypes/rlfam_dev/rlf_07.yaml  # RLFAM zoom gun=stable cap=529
+lab/archetypes/rlfam_dev/rlf_08.yaml  # RLFAM zoom gun=track cap=511
+lab/archetypes/rlfam_dev/rlf_09.yaml  # RLFAM zoom gun=stable cap=501
+lab/archetypes/rlfam_dev/rlf_10.yaml  # RLFAM zoom gun=stable cap=503
+lab/archetypes/rlfam_dev/rlf_11.yaml  # RLFAM zoom gun=stable cap=493
+lab/archetypes/rlfam_dev/rlf_12.yaml  # RLFAM extend gun=track cap=480
+lab/archetypes/rltt_dev/rlf_01.yaml  # RLFAM zoom gun=track cap=497
+lab/archetypes/rltt_dev/rlf_02.yaml  # RLFAM extend gun=stable cap=538
+lab/archetypes/rltt_dev/rlf_03.yaml  # RLFAM break gun=stable cap=490
+lab/archetypes/rltt_dev/rlf_04.yaml  # RLFAM break gun=stable cap=532
+lab/archetypes/rltt_dev/rlf_05.yaml  # RLFAM break gun=stable cap=484
+lab/archetypes/rltt_dev/rlf_06.yaml  # RLFAM break gun=stable cap=519
+lab/archetypes/rltt_dev/rlf_07.yaml  # RLFAM extend gun=stable cap=516
+lab/archetypes/rltt_dev/rlf_08.yaml  # RLFAM break gun=stable cap=493
+lab/archetypes/rltt_dev/rlf_09.yaml  # RLFAM zoom gun=track cap=532
+lab/archetypes/rltt_dev/rlf_10.yaml  # RLFAM extend gun=stable cap=522
+lab/archetypes/rltt_dev/rlf_11.yaml  # RLFAM extend gun=stable cap=528
+lab/archetypes/rltt_dev/rlf_12.yaml  # RLFAM zoom gun=track cap=537
+lab/archetypes/unseen8/u_press_1.yaml  # OLD
+lab/archetypes/unseen8/u_press_2.yaml  # OLD
+lab/archetypes/unseen8/u_press_3.yaml  # OLD
+lab/archetypes/unseen8/u_leadturn_1.yaml  # OLD
+lab/archetypes/unseen8/u_leadturn_2.yaml  # OLD
+lab/archetypes/unseen8/u_leadturn_3.yaml  # OLD
+lab/archetypes/unseen8/u_lagenergy_1.yaml  # OLD
+lab/archetypes/unseen8/u_lagenergy_2.yaml  # OLD
+lab/archetypes/unseen8/u_lagenergy_3.yaml  # OLD
+lab/archetypes/unseen8/u_stablehead_1.yaml  # OLD
+lab/archetypes/unseen8/u_stablehead_2.yaml  # OLD
+lab/archetypes/unseen8/u_stablehead_3.yaml  # OLD
+lab/archetypes/unseen8/u_yoyo_1.yaml  # OLD
+lab/archetypes/unseen8/u_yoyo_2.yaml  # OLD
+lab/archetypes/unseen8/u_yoyo_3.yaml  # OLD
+lab/archetypes/unseen8/u_examplelike_1.yaml  # OLD
+lab/archetypes/unseen8/u_examplelike_2.yaml  # OLD
+lab/archetypes/unseen8/u_examplelike_3.yaml  # OLD
+lab/archetypes/r2final8/u_press_1__rundown.yaml  # ADOPT_RUNDOWN
+lab/archetypes/r2final8/u_press_2__early.yaml  # ADOPT_EARLY
+lab/archetypes/r2final8/u_press_3__rundown.yaml  # ADOPT_RUNDOWN
+lab/archetypes/r2final8/u_leadturn_1__bugout.yaml  # ADOPT_BUGOUT
+lab/archetypes/r2final8/u_leadturn_2__early.yaml  # ADOPT_EARLY
+lab/archetypes/r2final8/u_leadturn_3__bugout.yaml  # ADOPT_BUGOUT
+lab/archetypes/r2final8/u_lagenergy_1__extre.yaml  # ADOPT_EXTRE
+lab/archetypes/r2final8/u_lagenergy_2__bugout.yaml  # ADOPT_BUGOUT
+lab/archetypes/r2final8/u_lagenergy_3__extre.yaml  # ADOPT_EXTRE
+lab/archetypes/r2final8/u_stablehead_1__early.yaml  # ADOPT_EARLY
+lab/archetypes/r2final8/u_stablehead_2__extre.yaml  # ADOPT_EXTRE
+lab/archetypes/r2final8/u_stablehead_3__snip.yaml  # ADOPT_SNIP
+lab/archetypes/r2final8/u_yoyo_1__early.yaml  # ADOPT_EARLY
+lab/archetypes/r2final8/u_yoyo_2__extre.yaml  # ADOPT_EXTRE
+lab/archetypes/r2final8/u_yoyo_3__snip.yaml  # ADOPT_SNIP
+lab/archetypes/r2final8/u_examplelike_1__bugout.yaml  # ADOPT_BUGOUT
+lab/archetypes/r2final8/u_examplelike_2__rundown.yaml  # ADOPT_RUNDOWN
+lab/archetypes/r2final8/u_examplelike_3__rundown.yaml  # ADOPT_RUNDOWN
+lab/archetypes/r2final8/zoo_runner_1.yaml  # RUNNER
+lab/archetypes/r2final8/zoo_runner_2.yaml  # RUNNER
+lab/archetypes/r2final8/zoo_runner_3.yaml  # RUNNER
+lab/archetypes/r2final8/zoo_runner_4.yaml  # RUNNER

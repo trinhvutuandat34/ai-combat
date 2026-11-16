@@ -1,0 +1,25 @@
+# adversarial pure trackers (lab/r2_tools/mk_bfadv.py --seed 20261123); group = ADV_GUN_TURNIN_POST
+lab/archetypes/adv_test/adv_01.yaml  # ADV_STABLE_HIGH_CLIMB
+lab/archetypes/adv_test/adv_02.yaml  # ADV_STABLE_DIRECT_CLIMB
+lab/archetypes/adv_test/adv_03.yaml  # ADV_STABLE_HIGH_CLIMB
+lab/archetypes/adv_test/adv_04.yaml  # ADV_STABLE_AB_LEAD
+lab/archetypes/adv_test/adv_05.yaml  # ADV_TRACK_DIRECT_LEAD
+lab/archetypes/adv_test/adv_06.yaml  # ADV_STABLE_HIGH_CLIMB
+lab/archetypes/adv_test/adv_07.yaml  # ADV_STABLE_DIRECT_NONE
+lab/archetypes/adv_test/adv_08.yaml  # ADV_TRACK_AB_NONE
+lab/archetypes/adv_test/adv_09.yaml  # ADV_TRACK_LOW_SLICE
+lab/archetypes/adv_test/adv_10.yaml  # ADV_TRACK_LOW_CLIMB
+lab/archetypes/adv_test/adv_11.yaml  # ADV_STABLE_HIGH_SLICE
+lab/archetypes/adv_test/adv_12.yaml  # ADV_TRACK_LOW_CLIMB
+lab/archetypes/adv_test/adv_13.yaml  # ADV_TRACK_DIRECT_LEAD
+lab/archetypes/adv_test/adv_14.yaml  # ADV_STABLE_AB_LEAD
+lab/archetypes/adv_test/adv_15.yaml  # ADV_STABLE_LOW_SLICE
+lab/archetypes/adv_test/adv_16.yaml  # ADV_TRACK_HIGH_SLICE
+lab/archetypes/adv_test/adv_17.yaml  # ADV_TRACK_AB_NONE
+lab/archetypes/adv_test/adv_18.yaml  # ADV_TRACK_AB_LEAD
+lab/archetypes/adv_test/adv_19.yaml  # ADV_STABLE_DIRECT_SLICE
+lab/archetypes/adv_test/adv_20.yaml  # ADV_TRACK_DIRECT_NONE
+lab/archetypes/adv_test/adv_21.yaml  # ADV_STABLE_AB_LEAD
+lab/archetypes/adv_test/adv_22.yaml  # ADV_STABLE_LOW_NONE
+lab/archetypes/adv_test/adv_23.yaml  # ADV_TRACK_HIGH_NONE
+lab/archetypes/adv_test/adv_24.yaml  # ADV_TRACK_LOW_SLICE

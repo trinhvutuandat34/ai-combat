@@ -1,0 +1,21 @@
+# gap family mix (mk_bfgap.py --seed 20261262); group = FAM_STYLE_BASE
+lab/archetypes/gapf_test/abt_01.yaml  # ABT_DOWN_ADV
+lab/archetypes/gapf_test/abt_02.yaml  # ABT_DOWN_RF
+lab/archetypes/gapf_test/abt_03.yaml  # ABT_LEVEL_RF
+lab/archetypes/gapf_test/vreact_04.yaml  # VREACT_OPPOSITE_RF
+lab/archetypes/gapf_test/abt_05.yaml  # ABT_OBLIQUE_ADV
+lab/archetypes/gapf_test/drag_06.yaml  # DRAG_SLICE_RF
+lab/archetypes/gapf_test/abv_07.yaml  # ABV_HI_TI_RF
+lab/archetypes/gapf_test/roll_08.yaml  # ROLL_FLAT_RF
+lab/archetypes/gapf_test/vreact_09.yaml  # VREACT_OPPOSITE_RF
+lab/archetypes/gapf_test/roll_10.yaml  # ROLL_UP_RF
+lab/archetypes/gapf_test/roll_11.yaml  # ROLL_FLAT_RF
+lab/archetypes/gapf_test/abv_12.yaml  # ABV_HI_TI_ADV
+lab/archetypes/gapf_test/vreact_13.yaml  # VREACT_OPPOSITE_ADV
+lab/archetypes/gapf_test/drag_14.yaml  # DRAG_SLICE_ADV
+lab/archetypes/gapf_test/drag_15.yaml  # DRAG_SPLIT_ADV
+lab/archetypes/gapf_test/roll_16.yaml  # ROLL_DOWN_RF
+lab/archetypes/gapf_test/abv_17.yaml  # ABV_GUN_ADV
+lab/archetypes/gapf_test/vreact_18.yaml  # VREACT_OPPOSITE_ADV
+lab/archetypes/gapf_test/drag_19.yaml  # DRAG_SPLIT_ADV
+lab/archetypes/gapf_test/abv_20.yaml  # ABV_GUN_ADV

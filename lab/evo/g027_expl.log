@@ -1,0 +1,6 @@
+(ignoring 3246 stale rows - YAML, engine, config or scanner changed since - and 0 legacy rows without provenance)
+64 games to run (0 of 64 already in D:\ai-combat-sdk2\lab\results\evo.jsonl)
+  25/64  86s
+  50/64  166s
+champ_g027                       165 pts  55-0-9  HP +53.80  K 54  viol 0
+  [EXPL      ]  55-9   HP  +53.8 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0

@@ -1,0 +1,11 @@
+# lab opponents whose nose is first at the re-entry in >= 3 of 4 calibration games (scrim seeds) - the real strong teams' skill (R1: 25/28)
+lab/archetypes/adv_dev/adv_01.yaml  # STRONGLIKE
+lab/archetypes/bf_dev/bf_09.yaml  # STRONGLIKE
+lab/archetypes/bf_dev/bf_22.yaml  # STRONGLIKE
+lab/archetypes/bf_dev/bf_36.yaml  # STRONGLIKE
+lab/archetypes/rf_dev/rf_03.yaml  # STRONGLIKE
+lab/archetypes/rf_dev/rf_04.yaml  # STRONGLIKE
+lab/archetypes/rf_dev/rf_15.yaml  # STRONGLIKE
+lab/archetypes/rf_dev/rf_18.yaml  # STRONGLIKE
+lab/archetypes/rf_dev/rf_24.yaml  # STRONGLIKE
+lab/archetypes/rf_dev/rf_34.yaml  # STRONGLIKE

@@ -1,0 +1,15 @@
+0 games to run (910 of 910 already in D:\ai-combat-sdk2\lab\results\evo.jsonl)
+champ_basev20_ti_aimm1500_ti_r   349 pts  116-1-13  HP +68.65  K 112  viol 0
+  [BASE      ] 116-14  HP  +68.7 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g001_m0                          333 pts  111-0-19  HP +64.59  K 106  viol 0  vs base: dHP/game -4.06  wins gained 8  wins lost 13  on 130
+  [BASE      ] 111-19  HP  +64.6 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g001_m1                          348 pts  116-0-14  HP +67.37  K 113  viol 2  vs base: dHP/game -1.28  wins gained 7  wins lost 7  on 130
+  [BASE      ] 116-14  HP  +67.4 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g001_m2                          348 pts  116-0-14  HP +71.77  K 113  viol 0  vs base: dHP/game +3.12  wins gained 6  wins lost 6  on 130
+  [BASE      ] 116-14  HP  +71.8 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g001_m3                          351 pts  117-0-13  HP +62.91  K 112  viol 0  vs base: dHP/game -5.75  wins gained 11  wins lost 10  on 130
+  [BASE      ] 117-13  HP  +62.9 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g001_m4                          351 pts  117-0-13  HP +70.48  K 112  viol 0  vs base: dHP/game +1.83  wins gained 5  wins lost 4  on 130
+  [BASE      ] 117-13  HP  +70.5 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g001_m5                          339 pts  113-0-17  HP +67.85  K 109  viol 0  vs base: dHP/game -0.80  wins gained 3  wins lost 6  on 130
+  [BASE      ] 113-17  HP  +67.9 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0

@@ -1,0 +1,25 @@
+# adversarial pure trackers (lab/r2_tools/mk_bfadv.py --seed 20261183); group = ADV_GUN_TURNIN_POST
+lab/archetypes/slow_test/adv_01.yaml  # SLOW_TRACK_DIRECT_SLICE
+lab/archetypes/slow_test/adv_02.yaml  # SLOW_TRACK_HIGH_NONE
+lab/archetypes/slow_test/adv_03.yaml  # SLOW_TRACK_LOW_SLICE
+lab/archetypes/slow_test/adv_04.yaml  # SLOW_STABLE_LOW_SLICE
+lab/archetypes/slow_test/adv_05.yaml  # SLOW_STABLE_HIGH_LEAD
+lab/archetypes/slow_test/adv_06.yaml  # SLOW_STABLE_AB_LEAD
+lab/archetypes/slow_test/adv_07.yaml  # SLOW_STABLE_HIGH_NONE
+lab/archetypes/slow_test/adv_08.yaml  # SLOW_TRACK_DIRECT_CLIMB
+lab/archetypes/slow_test/adv_09.yaml  # SLOW_STABLE_HIGH_SLICE
+lab/archetypes/slow_test/adv_10.yaml  # SLOW_TRACK_LOW_LEAD
+lab/archetypes/slow_test/adv_11.yaml  # SLOW_STABLE_LOW_CLIMB
+lab/archetypes/slow_test/adv_12.yaml  # SLOW_TRACK_DIRECT_SLICE
+lab/archetypes/slow_test/adv_13.yaml  # SLOW_TRACK_DIRECT_CLIMB
+lab/archetypes/slow_test/adv_14.yaml  # SLOW_TRACK_DIRECT_NONE
+lab/archetypes/slow_test/adv_15.yaml  # SLOW_TRACK_AB_CLIMB
+lab/archetypes/slow_test/adv_16.yaml  # SLOW_STABLE_LOW_NONE
+lab/archetypes/slow_test/adv_17.yaml  # SLOW_STABLE_AB_NONE
+lab/archetypes/slow_test/adv_18.yaml  # SLOW_TRACK_HIGH_CLIMB
+lab/archetypes/slow_test/adv_19.yaml  # SLOW_TRACK_LOW_NONE
+lab/archetypes/slow_test/adv_20.yaml  # SLOW_STABLE_AB_CLIMB
+lab/archetypes/slow_test/adv_21.yaml  # SLOW_STABLE_HIGH_LEAD
+lab/archetypes/slow_test/adv_22.yaml  # SLOW_TRACK_DIRECT_SLICE
+lab/archetypes/slow_test/adv_23.yaml  # SLOW_STABLE_AB_LEAD
+lab/archetypes/slow_test/adv_24.yaml  # SLOW_STABLE_AB_LEAD
