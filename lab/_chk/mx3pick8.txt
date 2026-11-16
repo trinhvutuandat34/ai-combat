@@ -1,0 +1,9 @@
+# mx3 pick seeds (pick_hard vs c23_dl2dn); random 20261108, 2 per cell, not in any lab/_chk or lab/seeds file
+1131429003
+2877687488
+1276494065
+3388984578
+3911405383
+2870376041
+1824074320
+353548686

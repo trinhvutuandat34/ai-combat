@@ -1,0 +1,5 @@
+# chain189 candidates (stems in my_agents/_sweep/r4), read at run time; edit before r4vb1.done
+c29_otpm
+c29_hyym
+c29_rfx3
+c29_jc3

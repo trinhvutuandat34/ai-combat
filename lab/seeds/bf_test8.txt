@@ -1,0 +1,9 @@
+# butterfly ONE-SHOT release gate only: random.Random(20261024).randint(0, 2**32-1), verified unused in lab/seeds (2026-10-21)
+2528633012  # alt 18546 ft, 448 KCAS, gap 8584 ft
+3118414722  # alt 19564 ft, 430 KCAS, gap 11547 ft
+80655113  # alt 16705 ft, 438 KCAS, gap 11456 ft
+3298534094  # alt 15214 ft, 434 KCAS, gap 9675 ft
+2399380267  # alt 19863 ft, 422 KCAS, gap 11311 ft
+3918523556  # alt 17682 ft, 424 KCAS, gap 6482 ft
+748343292  # alt 16910 ft, 439 KCAS, gap 9765 ft
+1147528836  # alt 17622 ft, 425 KCAS, gap 7109 ft

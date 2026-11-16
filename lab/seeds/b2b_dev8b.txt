@@ -1,0 +1,9 @@
+# back_to_back cycle-7 dev seeds (fresh, disjoint from dev4/dev8/val8/test8): 2 per energy cell (seed % 4), Random(20261106); cell pairs
+379423096  # cell 0
+573735356  # cell 0
+2786169489  # cell 1
+2652283893  # cell 1
+207578374  # cell 2
+3649396854  # cell 2
+32798083  # cell 3
+1743082207  # cell 3

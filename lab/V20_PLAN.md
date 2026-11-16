@@ -389,3 +389,57 @@ opponent / cells hashes and the environment fingerprint next to the arena.py res
 only if that stamp still matches, its games are exactly the 40 battery cells, and it recomputes the points. ApexV20's
 base battery was re-run stamped: 117 39-0-1 HP +68.7 (identical). The h_g6 gate verdict above predates the stamp; it
 failed on FINAL8 and neutral regardless. Chains 81-83 and 82a/82b share one lab mutex (one writer of lab/results).
+
+## 12. Defense no-contacts vs bugout attackers (written 2026-10-11 21:50 KST, before any candidate result)
+
+FINAL8 ApexV20 defense non-wins include 84 no-contacts (double loss, 0 points): 40 vs pure runners (unreachable) and
+**44 vs `bugout` attackers** (u_leadturn_3 17/20, u_lagenergy_2 10/20, u_examplelike_1 10/20, u_leadturn_1 7/20).
+A bugout extends while our nose is within 60° (aspect 120) or 45° (135) of it and range > 2.7–4.5 kft, so after
+our 16-kft reversal it runs, and `rd_chase` sits 7–9 kft behind at an equal ~770 KCAS for the rest of the game
+(u_leadturn_1 s448587364: reversal pass reached 3.9 kft at ATA 20°, then 235 s of chase). Any damage turns the
+timeout into an HP-lead result, so one hit converts X (0 points) to W (3).
+
+Candidates (`mk_r4.gen_v21f`, ApexV20 base): bait turn = committed `extend` for 3 / 6 / 10 s (bt3 / bt6 / bt10,
+re-entry blocked 25 s) in front of `rd_chase`, only while behind_foe 60, range > 6 kft, closing < 50 fps, the foe at
+most 30 kt slower and we are above fighting speed (a chase that cannot close). Single-game check s448587364: bt10's
+turn reached ATA 83°, the bugout's base tree turned back in, the second chase closed 10 → 3.1 kft by 300 s (still X).
+Added 21:58, before any screen result: `gen_v21g` bl10 / bz10 = bt10 with the extend aimed −1,000 ft / 0 (bt10's turn
+climbed +33°, 700 → 460 kt). Single-game check s448587364: bl10 W 172.6 s (no damage taken; the turn still climbed),
+bz10 X. bl10 / bz10 enter the same screens and rules as bt3 / bt6 / bt10.
+
+**bugoutX8 (22:19):** bt3 6 W / 2 L / 36 X, bt6 20 / 11 / 13, **bt10 25 / 11 / 8** (HP +26.1/game; ApexV20 0 W).
+Every L (11 for bt6 and bt10) is our own hard-deck crash at 73–84 s: the bait fired right after the reversal pass,
+low and slow (u_lagenergy_2 s438960009: 5.6 kft, 385 kt, the attacker pulling out of its deck guard faster than us)
+and the extend rolled nose-down through −81°; recover_hard_deck took over at 3.8 kft, too late. Added 22:25 (before
+any result): `gen_v21h` bf10 / bf15 / bf10s = bait only above 550 / 550 / 600 KCAS and with altitude predicted 5 s
+ahead above 5,000 ft (the fruitless chase runs at 600–770 KCAS), extend 10 / 15 / 10 s. Same screens and rules.
+A bt10 eligibility chain (chain85) started 22:21 stopped at its first step (a concurrent `mk_r4 --all` race) before
+producing any result.
+
+**bugoutX8 final (23:14, 352 rows, all parse, 44 per candidate):** bt3 6 W / 2 L / 36 X; bt6 20 / 11 / 13; bt10 25 / 11 /
+8; bl10 29 / 12 / 3; bz10 = bt10 game for game; bf10 27 / 1 / 16 (HP +58.5); **bf15 35 / 1 / 8 (HP +74.5)**; bf10s
+29 / 0 / 15. The speed / altitude gate removes the deck crashes. Rule step 2: bf15 has the most wins, so it is the
+winner if eligible → `chain85.ps1 -cand bf15` (eligibility, then FINAL9 once the ApexV20 base rows are complete);
+`go_bf15.txt` written with it, since the chain only reaches FINAL9 after bf15 passes every eligibility check.
+
+Dev screens (spent sets): `lab/cells/bugoutX8.txt` (the 44 FINAL8 bugout no-contacts), battery, FINAL6 r2s6 (400
+pairs, both roles), RL family rlfam_dev × perch_dev20 both roles (240 pairs).
+1. Eligible: `battcheck.py` PASS (≥ 117, no ApexV20 win lost); bugoutX8 converts ≥ 5 of 44 to W; FINAL6 r2s6
+   Δpoints/pair ≥ 0; RL family Δpoints/pair ≥ −0.02.
+2. Winner = the eligible candidate with the most bugoutX8 wins (tie: larger FINAL6 Δ). One candidate only.
+3. Gate on the fresh **FINAL9** (`unseen9` seed 20261090, `r2final9` 20261091, `final9_20` Random(20261092),
+   generated 21:50, never run), paired vs ApexV20, both roles: Δpoints/pair ≥ 0 and offense wins lost ≤ 1;
+   neutral_duel 620: wins lost ≤ wins gained + 2; battery ≥ 117 (battcheck PASS).
+4. Pass → ApexV21 upload candidate (deadline 10-12 10:00 KST; upload is the user's action). Fail or nothing eligible
+   → ApexV20 stays the entry.
+
+**Section-12 result (chain85, finished before 06:38 2026-10-12):** eligibility PASS — battery 117, no ApexV20 win lost;
+FINAL6 r2s6 +0.135 pts/pair (400 pairs); RL family dev20 ±0.000 (240 pairs, offense wins lost 0). **GATE FAIL on
+FINAL9** (800 pairs, paired vs ApexV20): −0.008 pts/pair (rule ≥ 0); offense identical (799-1 both); neutral_duel 620
+identical (gained 0 / lost 0); battery 117. Defense V20 652-78-1D-69X → bf15 650-133-1D-16X: **53 runner no-contacts
+became our own hard-deck losses** (zoo_runner_1 20, _4 18, _2 15 — 0 points either way, but −100 HP each), runner_3
+1 W→L; bugout/extre X→W +5, W→X 4, W→L 1. FINAL9's bugouts rarely produced V20 no-contacts, so the lever had little
+to convert, and the bait's 15-s extend while chasing descending runners at 700+ kt still ends in the deck (the 5-s
+altitude look-ahead gate at bait start does not cover the whole commit). **ApexV20 stays the Round-2 entry.**
+FINAL9 is spent. Lesson: a bait / break-off must keep altitude for its whole duration (or not commit), and runners
+must be in the screen set, not only in the gate.

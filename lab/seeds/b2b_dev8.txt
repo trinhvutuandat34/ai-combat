@@ -1,0 +1,9 @@
+# back_to_back stage-2 dev seeds: 2 seeds per energy cell (seed % 4), Random(20261105); order = cell pairs so alternating sides give each cell blue AND red
+3386846616  # cell 0 alt 15299 ft 433 KCAS
+648655268  # cell 0 alt 16520 ft 447 KCAS
+4259977325  # cell 1 alt 15559 ft 305 KCAS
+422035165  # cell 1 alt 19163 ft 310 KCAS
+552830878  # cell 2 alt 8776 ft 450 KCAS
+2926707226  # cell 2 alt 6972 ft 437 KCAS
+3437062131  # cell 3 alt 6449 ft 284 KCAS
+1761674983  # cell 3 alt 8368 ft 316 KCAS

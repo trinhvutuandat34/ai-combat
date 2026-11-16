@@ -1,0 +1,61 @@
+640 games to run (0 of 640 already in lab/_chk/e2low.jsonl)
+  25/640  263s
+  50/640  428s
+  75/640  657s
+  100/640  850s
+  125/640  1069s
+  150/640  1285s
+  175/640  1508s
+  200/640  1746s
+  225/640  1944s
+  250/640  2209s
+  275/640  2436s
+  300/640  2650s
+  325/640  2863s
+  350/640  3081s
+  375/640  3332s
+  400/640  3555s
+  425/640  3742s
+  450/640  3979s
+  475/640  4189s
+  500/640  4309s
+  525/640  4396s
+  550/640  4481s
+  575/640  4562s
+  600/640  4617s
+  625/640  4683s
+c7_r4nlf8                        342 pts  114-0-14  HP +45.88  K 114  viol 13
+  [TT_LEAD_NONE_LEVEL]  30-2   HP  +45.9 | entry   7.7/ 18.3 (-10.5)  min   6.0/ 16.9  won  86%  p1  -2.1 p2 -53.3  defK 0
+  [TT_LEAD_RAISED_LEVEL]  27-5   HP  +43.8 | entry   7.3/ 18.7 (-11.4)  min   5.5/ 17.1  won  90%  p1  -2.4 p2 -48.4  defK 0
+  [TT_PURE_NONE_LEVEL]  29-3   HP  +51.7 | entry   8.1/ 22.0 (-13.9)  min   6.4/ 20.6  won  97%  p1  -2.7 p2 -34.6  defK 0
+  [TT_PURE_RAISED_LEVEL]  28-4   HP  +42.0 | entry   7.8/ 20.5 (-12.7)  min   5.9/ 18.7  won  95%  p1  -2.2 p2 -30.9  defK 0
+  all: HO passes  215  entry ATA   7.8 vs  20.0 (diff -12.2)  min   6.0 vs  18.4  <=10  93%/ 45%  <=2   7%/  1%  won  92%  p1  -2.3 p2 -42.0  dEs  +562  defkills 0
+  all: nodes gun_track:11938/5436  rd_gun:196/0  ho_pure:93/93  recover_hard_deck:122/0  stall_guard:27/0  approach_lead5:17/0  press_always:6/0  rd_chase:3/0
+c10_gl5                          341 pts  113-2-13  HP +45.08  K 113  viol 11  vs base: dHP/game -0.81  wins gained 0  wins lost 1  on 128
+  [TT_LEAD_NONE_LEVEL]  30-2   HP  +45.2 | entry   7.8/ 16.7 ( -8.9)  min   6.2/ 14.7  won  83%  p1  -2.1 p2 -48.6  defK 0
+  [TT_LEAD_RAISED_LEVEL]  27-5   HP  +43.8 | entry   8.1/ 20.5 (-12.4)  min   6.6/ 18.2  won  89%  p1  -2.4 p2 -40.7  defK 1
+  [TT_PURE_NONE_LEVEL]  28-4   HP  +50.1 | entry   7.8/ 19.6 (-11.8)  min   6.3/ 17.5  won  91%  p1  -2.7 p2 -42.0  defK 0
+  [TT_PURE_RAISED_LEVEL]  28-4   HP  +41.2 | entry   7.9/ 19.3 (-11.5)  min   6.1/ 16.9  won  87%  p1  -2.2 p2 -41.2  defK 0
+  all: HO passes  208  entry ATA   7.9 vs  19.1 (diff -11.2)  min   6.3 vs  16.9  <=10  93%/ 47%  <=2   1%/  1%  won  88%  p1  -2.3 p2 -43.3  dEs  +597  defkills 1
+  all: nodes gun_track:12150/5545  ho_pure:48/93  rd_gun:108/0  recover_hard_deck:45/0  press_always:7/30  approach_lead5:18/0  rd_chase:3/0
+c10_hgl5                         340 pts  113-1-14  HP +39.56  K 113  viol 12  vs base: dHP/game -6.33  wins gained 3  wins lost 4  on 128
+  [TT_LEAD_NONE_LEVEL]  29-3   HP  +36.1 | entry   6.9/ 16.0 ( -9.1)  min   5.1/ 13.4  won  82%  p1  -3.1 p2 -42.9  defK 0
+  [TT_LEAD_RAISED_LEVEL]  28-4   HP  +40.6 | entry   8.0/ 19.4 (-11.5)  min   6.1/ 16.5  won  87%  p1  -3.4 p2 -34.2  defK 2
+  [TT_PURE_NONE_LEVEL]  28-4   HP  +44.6 | entry   7.5/ 18.6 (-11.1)  min   5.9/ 16.0  won  85%  p1  -3.7 p2 -33.4  defK 0
+  [TT_PURE_RAISED_LEVEL]  28-4   HP  +36.9 | entry   6.5/ 17.3 (-10.8)  min   4.9/ 14.5  won  80%  p1  -3.1 p2 -40.5  defK 0
+  all: HO passes  209  entry ATA   7.2 vs  17.9 (diff -10.6)  min   5.5 vs  15.2  <=10  94%/ 51%  <=2   1%/  1%  won  84%  p1  -3.3 p2 -37.7  dEs  +510  defkills 2
+  all: nodes gun_track:12181/6177  ho_pure:54/81  press_always:8/116  rd_gun:81/0  recover_hard_deck:32/12  approach_lead5:19/4
+c10_gm15                         342 pts  114-0-14  HP +45.88  K 114  viol 13  vs base: dHP/game +0.00  wins gained 0  wins lost 0  on 128
+  [TT_LEAD_NONE_LEVEL]  30-2   HP  +45.9 | entry   7.8/ 18.2 (-10.5)  min   6.0/ 16.9  won  88%  p1  -2.1 p2 -52.7  defK 0
+  [TT_LEAD_RAISED_LEVEL]  27-5   HP  +43.8 | entry   7.3/ 18.7 (-11.4)  min   5.5/ 17.1  won  90%  p1  -2.4 p2 -48.2  defK 0
+  [TT_PURE_NONE_LEVEL]  29-3   HP  +51.7 | entry   8.1/ 22.0 (-13.9)  min   6.4/ 20.6  won  97%  p1  -2.7 p2 -34.6  defK 0
+  [TT_PURE_RAISED_LEVEL]  28-4   HP  +42.0 | entry   7.8/ 20.5 (-12.7)  min   5.9/ 18.7  won  95%  p1  -2.2 p2 -30.9  defK 0
+  all: HO passes  215  entry ATA   7.8 vs  19.9 (diff -12.2)  min   5.9 vs  18.4  <=10  93%/ 45%  <=2   8%/  1%  won  93%  p1  -2.3 p2 -41.8  dEs  +561  defkills 0
+  all: nodes gun_track:11926/5436  rd_gun:209/0  ho_pure:93/93  recover_hard_deck:122/0  stall_guard:27/0  approach_lead5:17/0  press_always:5/0  rd_chase:3/0
+c10_dpgl5                        362 pts  120-2-6  HP +51.80  K 118  viol 4  vs base: dHP/game +5.91  wins gained 13  wins lost 7  on 128
+  [TT_LEAD_NONE_LEVEL]  30-2   HP  +47.0 | entry   8.4/ 19.8 (-11.4)  min   6.9/ 17.4  won  82%  p1  -2.1 p2 -27.4  defK 0
+  [TT_LEAD_RAISED_LEVEL]  30-2   HP  +52.9 | entry   7.4/ 17.5 (-10.1)  min   5.8/ 15.5  won  89%  p1  -2.4 p2 -23.0  defK 0
+  [TT_PURE_NONE_LEVEL]  31-1   HP  +59.4 | entry   8.3/ 20.2 (-11.9)  min   6.6/ 18.1  won  91%  p1  -2.7 p2 -19.8  defK 0
+  [TT_PURE_RAISED_LEVEL]  29-3   HP  +47.9 | entry   7.8/ 19.7 (-11.9)  min   6.0/ 18.1  won  89%  p1  -2.2 p2 -21.6  defK 0
+  all: HO passes  252  entry ATA   8.0 vs  19.3 (diff -11.3)  min   6.4 vs  17.3  <=10  97%/ 42%  <=2   2%/  2%  won  88%  p1  -2.3 p2 -23.0  dEs  +839  defkills 0
+  all: nodes gun_track:11901/5742  recover_hard_deck:540/0  ho_pure:88/96  rd_gun:32/0  approach_lead5:17/0  headon_stable_low:11/0  press_always:7/0  rd_chase:0/0

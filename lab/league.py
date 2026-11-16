@@ -50,6 +50,10 @@ def env_fingerprint():
     import league_scan
     h = hashlib.sha1(f"scan={league_scan.SCAN_VERSION};league={LEAGUE_VERSION}".encode())
     paths = [os.path.join(ROOT, "lab", "arena.py")]
+    wez = os.environ.get("AICOMBAT_WEZ_SCHEDULE", "")
+    if wez:     # lab-only time-varying gun cone (lab/wezsched.py); unset = the official engine, old hashes unchanged
+        h.update(f";wez={wez}".encode())
+        paths.append(os.path.join(ROOT, "lab", "wezsched.py"))
     for d in FINGERPRINT_DIRS:
         for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, d)):
             dirnames[:] = [x for x in dirnames if x != "__pycache__"]
@@ -140,6 +144,8 @@ def _job(job):
     import arena
     import league_scan
     ident = dict(cand=cand, cand_hash=cand_hash, opponent=opp, opp_hash=opp_hash, seed=seed, side=side, env_hash=env)
+    if os.environ.get("AICOMBAT_WEZ_SCHEDULE"):
+        ident["wez"] = os.environ["AICOMBAT_WEZ_SCHEDULE"]
     if scenario != "neutral_duel":
         ident["scenario"] = scenario   # rows without the field are neutral_duel (all rows before 2026-09-30)
     os.makedirs(TMP, exist_ok=True)
@@ -155,7 +161,16 @@ def _job(job):
         # Match.run() renders a debrief PNG after every game; that matplotlib pass cost ~10x the simulation itself
         # and littered the temp folder. The metrics come from the ACMI, so skip it.
         engine_match.auto_debrief = lambda *args, **kwargs: None
-        ic = initial_conditions(scenario, seed=seed)
+        import wezsched
+        wezsched.install(engine_match)    # no-op unless AICOMBAT_WEZ_SCHEDULE is set (then it is in `env`)
+        # butterfly_low (lab stress test only, 2026-10-26): the butterfly start 8,000 ft lower, so fights reach the deck
+        # (real scrims: deck fights / a hard-deck loss the normal lab start almost never produces)
+        base = "butterfly" if scenario == "butterfly_low" else scenario
+        ic = initial_conditions(base, seed=seed)
+        if scenario == "butterfly_low":
+            for s in ic.values():
+                s["alt"] -= 8000.0
+                s["pos"] = (s["pos"][0], s["pos"][1], -s["alt"])
         blue, red = (cand_snap, opp_snap) if side == "blue" else (opp_snap, cand_snap)
 
         def mk(color, path, s):
@@ -168,7 +183,7 @@ def _job(job):
             # default 120 Hz (checked 2026-09-29) at a sixth of the file size.
             res = engine_match.Match(mk("Blue", blue, ic["blue"]), mk("Red", red, ic["red"]), duration_s=300.0,
                                      acmi_path=acmi, progress=False, wall_limit_s=1.0e6, log_hz=20.0,
-                                     wez=wez_profile(scenario)).run()
+                                     wez=wez_profile(base)).run()
         wall = time.time() - t0
         tag, pts, hp_me, hp_opp = arena.score(res.condition, res.winner, res.hp_blue, res.hp_red, side)
         sc = None

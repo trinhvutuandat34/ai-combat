@@ -1,0 +1,5 @@
+# R3 screen seeds: the 4 real R1 neutral_duel seeds
+137392283  # R1
+2212468480  # R1
+2309352802  # R1
+3889939294  # R1

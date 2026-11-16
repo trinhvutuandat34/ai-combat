@@ -1,0 +1,7 @@
+# butterfly cycle-5+ VALIDATION only: random.Random(20261025).randint(0, 2**32-1), verified unused in lab/seeds (2026-10-22)
+1821732005  # alt 18270 ft, 431 KCAS
+3351864502  # alt 18733 ft, 439 KCAS
+3775632221  # alt 15218 ft, 422 KCAS
+3883480181  # alt 15930 ft, 434 KCAS
+580143580  # alt 19893 ft, 442 KCAS
+1456075399  # alt 19258 ft, 445 KCAS

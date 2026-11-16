@@ -31,6 +31,7 @@ def main():
     acmi_own_jet()
     rlfam_identity()
     battery_provenance()
+    panel_coverage()
 
 
 def battery_provenance():
@@ -101,6 +102,23 @@ def acmi_own_jet():
         assert acmi_parse.own_color(p, "BlackMambaReserve") == "Blue"
         assert acmi_parse.own_color(p, "Nobody") == "Blue"          # not found: Blue, with a stderr warning
     print("acmi_parse.own_color: OK")
+
+
+def panel_coverage():
+    """rulev2 / fm1score verdicts need the complete registered panel (Codex review of the R4 lab commit)."""
+    from rulev2 import cover_error
+    opps, seeds = {"a", "b"}, {1, 2}
+    full = {(o, s, "blue" if s == 1 else "red"): {} for o in opps for s in seeds}
+    assert cover_error(full, dict(full), opps, seeds, "t") is None
+    part = dict(full); part.pop(("b", 2, "red"))
+    assert "base misses 1 of 4" in cover_error(part, full, opps, seeds, "t")        # missing game in base
+    assert "cand misses 1 of 4" in cover_error(full, part, opps, seeds, "t")        # missing game in candidate
+    assert "cand misses 4 of 4" in cover_error(full, {}, opps, seeds, "t")          # empty candidate
+    swapped = dict(part); swapped[("b", 2, "blue")] = {}
+    assert "unpaired" in cover_error(full, swapped, opps, seeds, "t")               # same seeds, other side
+    one = {("a", 1, "blue"): {}}                                                    # one favourable pair: no verdict
+    assert cover_error(one, dict(one), opps, seeds, "t") is not None
+    print("panel coverage: OK")
 
 
 if __name__ == "__main__":

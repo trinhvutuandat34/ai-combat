@@ -1,0 +1,5 @@
+# R4 cycle 54 FRESH runner-pool seeds (11-16); random 20261126, 1 per cell, in no lab/_chk / lab/seeds file, not scrim seeds
+2038737068  # c0
+1910666153  # c1
+2715547426  # c2
+2882722291  # c3

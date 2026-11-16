@@ -1,0 +1,9 @@
+# R4 mirror-pool seeds (rej4, report-only); random 20261111, 2 per cell, unused; 11-08 reordered so every cell is played from both sides (side = index parity)
+1908776288
+1968272181
+4159992306
+3441081159
+1348277521
+3796174272
+2502877391
+1150508478

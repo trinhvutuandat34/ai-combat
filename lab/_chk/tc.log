@@ -1,0 +1,13 @@
+96 games to run (0 of 96 already in lab/_chk/yo.jsonl)
+Traceback (most recent call last):
+  File "D:\ai-combat-sdk2\lab\league.py", line 525, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\ai-combat-sdk2\lab\league.py", line 503, in main
+    r = fu.result()
+  File "C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

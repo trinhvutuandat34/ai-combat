@@ -1,0 +1,9 @@
+# butterfly cycle-5+ ONE-SHOT gate only: random.Random(20261026).randint(0, 2**32-1), verified unused in lab/seeds (2026-10-22)
+2087570001  # alt 19987 ft, 431 KCAS
+2327672282  # alt 18876 ft, 440 KCAS
+1523278963  # alt 16687 ft, 429 KCAS
+1467013715  # alt 18754 ft, 434 KCAS
+4083313579  # alt 15108 ft, 442 KCAS
+939461875  # alt 19283 ft, 433 KCAS
+2660488036  # alt 18998 ft, 423 KCAS
+4098222939  # alt 16769 ft, 426 KCAS

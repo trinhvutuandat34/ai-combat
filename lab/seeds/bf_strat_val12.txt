@@ -1,0 +1,13 @@
+# butterfly seeds stratified by start (gap x alt, 2 per cell), Random(20261271), drawn 2026-10-27 before any cycle-7 result
+1531272251  # alt 19725 ft, gap 9824 ft, cell (1, 1)
+3293627804  # alt 18819 ft, gap 9888 ft, cell (1, 1)
+2006487085  # alt 18776 ft, gap 7878 ft, cell (0, 1)
+2578496464  # alt 16190 ft, gap 7280 ft, cell (0, 0)
+3793279593  # alt 17405 ft, gap 9809 ft, cell (1, 0)
+2714377059  # alt 19486 ft, gap 7097 ft, cell (0, 1)
+2300363786  # alt 16709 ft, gap 11346 ft, cell (2, 0)
+4032356769  # alt 15801 ft, gap 6560 ft, cell (0, 0)
+254928067  # alt 18596 ft, gap 11009 ft, cell (2, 1)
+2161196030  # alt 16025 ft, gap 8606 ft, cell (1, 0)
+374227001  # alt 17648 ft, gap 11515 ft, cell (2, 1)
+3733998145  # alt 16936 ft, gap 11743 ft, cell (2, 0)

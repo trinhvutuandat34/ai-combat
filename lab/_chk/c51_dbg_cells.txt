@@ -1,0 +1,2 @@
+lab/archetypes/mx8/mx_25.yaml 2779238627 red back_to_back
+lab/archetypes/mx8/mx_05.yaml 1737432990 red back_to_back

@@ -1,0 +1,13 @@
+# fresh c2 seeds, random 77001109 (NOT chosen by altitude; no seed within +-4 of any lab seed file), cycle 35 slice
+1165359886  # c2 7657 ft
+463524090  # c2 6830 ft
+1735098502  # c2 6054 ft
+1480731250  # c2 6166 ft
+413176878  # c2 6070 ft
+3900765922  # c2 6648 ft
+633201466  # c2 8881 ft
+2663401386  # c2 8153 ft
+2595687378  # c2 7227 ft
+462756322  # c2 7957 ft
+2073047794  # c2 7258 ft
+1514255638  # c2 6726 ft

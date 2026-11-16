@@ -1,0 +1,17 @@
+# R4 cycle 45 blind c2 seeds (c2s45.txt, 11-15); random 20261122, 16 fresh c2 starts (+-4): 8 below 6,200 ft + 8 at or above, order lo lo hi hi (each band 4 blue / 4 red by index parity)
+2926546742  # c2 6068 ft
+1021512014  # c2 6003 ft
+2690584858  # c2 7715 ft
+268024658  # c2 7665 ft
+786012746  # c2 6161 ft
+21533630  # c2 6139 ft
+3453914450  # c2 7068 ft
+1875824926  # c2 7737 ft
+1373520694  # c2 6154 ft
+2644588182  # c2 6008 ft
+2138478070  # c2 6851 ft
+2114125574  # c2 7531 ft
+396749398  # c2 6104 ft
+1240538510  # c2 6048 ft
+1123212294  # c2 7407 ft
+3461143058  # c2 7353 ft

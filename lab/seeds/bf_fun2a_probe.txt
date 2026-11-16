@@ -1,0 +1,3 @@
+# 2 funnel training seeds
+1637115724  # alt 15954 ft, 425 KCAS, gap 10569 ft, psi 43/313
+2762119458  # alt 16674 ft, 448 KCAS, gap 9192 ft, psi 198/108

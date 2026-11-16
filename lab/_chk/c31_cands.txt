@@ -1,0 +1,4 @@
+# chain191 candidates (stems in my_agents/_sweep/r4) besides c23_dl2dn, read at run time; edit before r4c30.done
+c31_jk22
+c32_ll45
+c34_fix45

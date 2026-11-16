@@ -1,0 +1,9 @@
+# back_to_back VALIDATION seeds (screen winners only): 2 seeds per energy cell (seed % 4), Random(20261103); order = cell pairs so alternating sides give each cell blue AND red
+833950484  # cell 0 alt 17460 ft 426 KCAS
+2924310496  # cell 0 alt 16334 ft 434 KCAS
+384141609  # cell 1 alt 16191 ft 300 KCAS
+696322873  # cell 1 alt 17646 ft 281 KCAS
+616724242  # cell 2 alt 8779 ft 432 KCAS
+700341538  # cell 2 alt 7157 ft 434 KCAS
+2643121687  # cell 3 alt 6218 ft 299 KCAS
+3504765831  # cell 3 alt 7012 ft 286 KCAS

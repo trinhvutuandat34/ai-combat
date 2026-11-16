@@ -1,0 +1,5 @@
+# Random(20261020).randint(1, 2**32-1), verified unused vs lab/seeds/* (2026-10-14) - R3 provisional
+3325333495
+1974473295
+3200399781
+2799618710
