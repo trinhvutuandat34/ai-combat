@@ -118,6 +118,10 @@ def panel_coverage():
     assert "unpaired" in cover_error(full, swapped, opps, seeds, "t")               # same seeds, other side
     one = {("a", 1, "blue"): {}}                                                    # one favourable pair: no verdict
     assert cover_error(one, dict(one), opps, seeds, "t") is not None
+    import fm1score                                   # M1: exact opponent x seed x side schedule
+    assert fm1score.schedule({"a"}, [5, 6], False) == {("a", 5, "blue"), ("a", 6, "red")}
+    both = fm1score.schedule({"a"}, [5], True)
+    assert both == {("a", 5, "blue"), ("a", 5, "red")}   # a panel holding only the blue games is half of it
     print("panel coverage: OK")
 
 

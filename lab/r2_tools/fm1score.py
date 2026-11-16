@@ -4,8 +4,9 @@ Per group: W-D-L, points / game, HP diff, kills, undecided (timeout), no-damage 
 that start before 60 s (timed WEZ: only < 10 deg counts then), median win time; paired diff with a bootstrap 95 % CI
 over opponents. FLAG = the CI of the points diff or of the HP diff lies entirely below 0.
 Rows: current artifacts only (freshrows: candidate / opponent / environment hashes as on disk now). A flag or verdict
-is printed only for a COMPLETE file: base and cand both cover every opponent of --opps (default vbroad7) x seed of
-lab/_chk/<results stem>.txt (the M1 seed files), and the same games; otherwise the file is reported PARTIAL."""
+is printed only for a COMPLETE file: base and cand both hold every game of the registered M1 schedule = every
+opponent of --opps (default vbroad7) x seed of lab/_chk/<results stem>.txt x side (league.plan: neutral alternates
+blue / red by seed index, the other M1 files ran --both); only those games are scored, else the file is PARTIAL."""
 import collections
 import os
 import random
@@ -13,7 +14,7 @@ import statistics as st
 import sys
 
 import freshrows
-from rulev2 import cover_error, opps as read_set
+from rulev2 import opps as read_set
 
 args = sys.argv[1:]
 opt = lambda k, d: args[args.index(k) + 1] if k in args else d
@@ -66,22 +67,40 @@ def group(lab, B, C, ks, complete=True):
           f"win flips +{up}/-{dn}{flag}")
 
 
-opp_set = {o.replace(chr(92), "/") for o in read_set(OPPS)}
-for f in files:
-    D = collections.defaultdict(dict)
-    rows, stale, legacy = freshrows.load([f])
-    for r in rows:
-        D[nm(r)][key(r)] = r
-    B, C = D[BASE], D[CAND]
-    ks = [k for k in C if k in B]
-    seed_file = os.path.join("lab", "_chk", os.path.splitext(os.path.basename(f))[0] + ".txt")
-    err = (cover_error(B, C, opp_set, {int(s) for s in read_set(seed_file)}, f) if os.path.exists(seed_file)
-           else f"{f}: no seed file {seed_file}")
-    print(f"\n===== {f}: pairs {len(ks)} (cand rows {len(C)}, base rows {len(B)}; stale rows dropped {stale}, "
-          f"legacy {legacy}), cand hash {sorted({r['cand_hash'] for r in C.values()})}\n      "
-          + ("COMPLETE" if err is None else "PARTIAL: " + err))
-    group("all", B, C, ks, err is None)
-    for sd in ("blue", "red"):
-        group(f"side {sd}", B, C, [k for k in ks if k[2] == sd], err is None)
-    for g in sorted({k[0].split("/")[-2] for k in ks}):
-        group(g, B, C, [k for k in ks if k[0].split("/")[-2] == g], err is None)
+def schedule(opps, seeds, both):
+    """Exact (opponent, seed, side) keys league.plan plays: both sides, or blue on even / red on odd seed index."""
+    return {(o, s, sd) for o in opps for i, s in enumerate(seeds)
+            for sd in (("blue", "red") if both else ("blue" if i % 2 == 0 else "red",))}
+
+
+def seed_list(path):
+    return [int(l.split("#")[0]) for l in open(path, encoding="utf-8") if l.split("#")[0].strip()]
+
+
+def main():
+    opp_set = {o.replace(chr(92), "/") for o in read_set(OPPS)}
+    for f in files:
+        D = collections.defaultdict(dict)
+        rows, stale, legacy = freshrows.load([f])
+        for r in rows:
+            D[nm(r)][key(r)] = r
+        B, C = D[BASE], D[CAND]
+        stem = os.path.splitext(os.path.basename(f))[0]
+        seed_file = os.path.join("lab", "_chk", stem + ".txt")
+        want = schedule(opp_set, seed_list(seed_file), "neutral" not in stem) if os.path.exists(seed_file) else set()
+        ks = sorted(k for k in want if k in B and k in C)     # registered games only
+        err = (f"no seed file {seed_file}" if not want else None if len(ks) == len(want)
+               else f"{len(want) - len(ks)} of {len(want)} scheduled games missing (base {len(want - B.keys())}, "
+                    f"cand {len(want - C.keys())})")
+        print(f"\n===== {f}: scored {len(ks)} (cand rows {len(C)}, base rows {len(B)}; stale rows dropped {stale}, "
+              f"legacy {legacy}), cand hash {sorted({r['cand_hash'] for r in C.values()})}\n      "
+              +("COMPLETE" if err is None else "PARTIAL: " + err))
+        group("all", B, C, ks, err is None)
+        for sd in ("blue", "red"):
+            group(f"side {sd}", B, C, [k for k in ks if k[2] == sd], err is None)
+        for g in sorted({k[0].split("/")[-2] for k in ks}):
+            group(g, B, C, [k for k in ks if k[0].split("/")[-2] == g], err is None)
+
+
+if __name__ == "__main__":
+    main()
