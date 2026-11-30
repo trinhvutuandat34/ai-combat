@@ -1,0 +1,14 @@
+{
+  "env": "c7f2f552dbe1c590",
+  "rule": "Selected development mechanism probe. Advance only with positive point delta, nonnegative HP margin delta, zero lost wins and no added hard-deck loss.",
+  "hypothesis": "Change only early approach action from pure to 0.3 s lead, retaining existing eligibility and original action at 45 s.",
+  "sha256": {
+    "my_agents/_checkpoints/osfinal.yaml": "5bbb2986910087852f98e68537b549614e21fd4a34ceacf95580f725a8b22a17",
+    "my_agents/_sweep/finals/combo/bfearly75.yaml": "e77fc1e11440a5517d6191ecdf31641c6aa14092b6f1f5a08b5eb784734bf807",
+    "lab/_chk/bfearly75_probe.txt": "4c56d7d099de8682081fbc728d6d60ed647c5448eedbe79bc493170ad27757af",
+    "lab/results/apex_diag_nov29.jsonl": "bbd28600b70125568fa17bf01e89621839b33f02933ce8163344ae51b7757a87",
+    "lab/archetypes/osd_final_adv/adv_02.yaml": "dbcf0736208eb382fd3363dae8efe90cb2015d89dd6406a47f905701b916b4b6",
+    "lab/archetypes/osd_final_adv/adv_03.yaml": "1feaabdc2e75f599c0c266d43f9c4915ecf1638af7ae99585552c3dd659ea263",
+    "my_agents/_sweep/finals/combo/bflead03e.yaml": "7c67fffaa03d6570ed53073b39b77bcead356a8cf3855bd4a5050b740534e2dc"
+  }
+}

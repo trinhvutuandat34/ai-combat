@@ -1,0 +1,21 @@
+{
+  "env": "c7f2f552dbe1c590",
+  "rule": "Fresh development confirmation. 12 new archetypes, 24 paired starts. Require positive points, nonnegative HP delta, no lost wins or added deck/stall/disqualification losses. No release from this panel.",
+  "sha256": {
+    "my_agents/_checkpoints/osfinal.yaml": "5bbb2986910087852f98e68537b549614e21fd4a34ceacf95580f725a8b22a17",
+    "my_agents/_sweep/finals/combo/bflevelstable.yaml": "25441d8b0f54b9d9624e5c16e95c339a533ba797ab2c677690567284efdbefa8",
+    "lab\\_chk\\bflevelstable_fresh.txt": "c8c9dcb17bdbcfd3b865d68918d8b77893d30d791d2b87de26f6feba305bd22d",
+    "lab/archetypes/bflevelstable_fresh_rf/rf_01.yaml": "3c00b0fa0e302153ee6eb625a7c67721586cf21e7258dbc6332bafc7c9e68a54",
+    "lab/archetypes/bflevelstable_fresh_rf/rf_02.yaml": "fb9127f94ebf656eb68a2e89eff81080f9c63fd3d76389565a87401c3b367343",
+    "lab/archetypes/bflevelstable_fresh_rf/rf_03.yaml": "ddb14d3e55956e836e35556d07b5221b1fcf1e9261b500bfdb3e816d4228b84f",
+    "lab/archetypes/bflevelstable_fresh_rf/rf_04.yaml": "d7ceda1012917ea1c1fcfa0c725c6a2c0da8a187e09aed7d9c64b0a04c15a856",
+    "lab/archetypes/bflevelstable_fresh_adv/adv_01.yaml": "294365afca24f8c8f318a83b3649555d762d676b13e831f4d2908a4ff303c348",
+    "lab/archetypes/bflevelstable_fresh_adv/adv_02.yaml": "e3fee4837dc8c446aeeb31b335388e92d7ac8ca955ebdf74820d6b98fa1eb65c",
+    "lab/archetypes/bflevelstable_fresh_adv/adv_03.yaml": "712041925f2ca01c2c66b12000dd1815399fc8c928db71882801ed39def7f7a6",
+    "lab/archetypes/bflevelstable_fresh_adv/adv_04.yaml": "6ab733d0affc79b6724c07364279513a310e45c01a002a4dbc446ce4e95c3743",
+    "lab/archetypes/bflevelstable_fresh_bb/bb_01.yaml": "72312761fe35dcf3ab465c0ef262c94202cf1a77cc2aa4863fc6cde8f146c9ba",
+    "lab/archetypes/bflevelstable_fresh_bb/bb_02.yaml": "6ff499ece086b3dce4dd73475a610c07b3fa3a55649b139cb3128176f1f64a87",
+    "lab/archetypes/bflevelstable_fresh_bb/bb_03.yaml": "93cc48c25396b6c1f8d11b191b09b38bc01f76e59712d2812e46b739c708800b",
+    "lab/archetypes/bflevelstable_fresh_bb/bb_04.yaml": "fdb5ab8cb0f6f22240fdc772c010b3a0843f1123d45a59d4256d8e5722f9e397"
+  }
+}

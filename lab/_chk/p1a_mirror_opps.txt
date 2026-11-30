@@ -1,0 +1,4 @@
+lab/archetypes/a11_exthi.yaml
+lab/archetypes/a12_tilvl.yaml
+lab/archetypes/a12_tiup.yaml
+lab/archetypes/a12_tiup3.yaml

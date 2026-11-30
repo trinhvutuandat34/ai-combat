@@ -1,0 +1,6 @@
+# back_to_back families (lab/r2_tools/mk_b2bfam.py --seed 261129153); group = TURN_ADAPT_MERGE_LATE
+lab/archetypes/osc_final_b2b/bb_01.yaml  # BB_DELAY_NONE_PRECISE_NONE
+lab/archetypes/osc_final_b2b/bb_02.yaml  # BB_DOWN_CELL_TRADE_NONE
+lab/archetypes/osc_final_b2b/bb_03.yaml  # BB_UP_NONE_DENY_PHASED
+lab/archetypes/osc_final_b2b/bb_04.yaml  # BB_LEAD_CELL_TRADE_PHASED
+lab/archetypes/osc_final_b2b/bb_05.yaml  # BB_DIRECT_NONE_PRECISE_NONE

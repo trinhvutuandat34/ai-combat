@@ -1,0 +1,25 @@
+# real-field families (lab/r2_tools/mk_realfam.py --seed 26112411); group = ATTACK_DEFENSE
+lab/archetypes/p2val_rf/rf_01.yaml  # AB_CAP_EXTEND
+lab/archetypes/p2val_rf/rf_02.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_03.yaml  # AB_CAP_EXTEND
+lab/archetypes/p2val_rf/rf_04.yaml  # PRESS_DIVE
+lab/archetypes/p2val_rf/rf_05.yaml  # AB_CAP_EXTEND
+lab/archetypes/p2val_rf/rf_06.yaml  # PRESS_DIVE
+lab/archetypes/p2val_rf/rf_07.yaml  # AB_FULL_DIVE
+lab/archetypes/p2val_rf/rf_08.yaml  # AB_CAP_DIVE
+lab/archetypes/p2val_rf/rf_09.yaml  # AB_FULL_BREAK
+lab/archetypes/p2val_rf/rf_10.yaml  # PRESS_BREAK
+lab/archetypes/p2val_rf/rf_11.yaml  # AB_CAP_BREAK
+lab/archetypes/p2val_rf/rf_12.yaml  # AB_FULL_EXTEND
+lab/archetypes/p2val_rf/rf_13.yaml  # AB_CAP_EXTEND
+lab/archetypes/p2val_rf/rf_14.yaml  # AB_CAP_BREAK
+lab/archetypes/p2val_rf/rf_15.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_16.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_17.yaml  # PRESS_BREAK
+lab/archetypes/p2val_rf/rf_18.yaml  # PRESS_DIVE
+lab/archetypes/p2val_rf/rf_19.yaml  # PRESS_ZOOM
+lab/archetypes/p2val_rf/rf_20.yaml  # PRESS_EXTEND
+lab/archetypes/p2val_rf/rf_21.yaml  # AB_CAP_DIVE
+lab/archetypes/p2val_rf/rf_22.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_23.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_24.yaml  # PRESS_BREAK

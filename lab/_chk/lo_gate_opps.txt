@@ -1,0 +1,13 @@
+# LO gate low-band pool: a13 (RX2 held-out, never played by a candidate) + a15 (LO gate family)
+lab/archetypes/a13/a13_lvl_1500_pure.yaml
+lab/archetypes/a13/a13_lvl_2000_lag.yaml
+lab/archetypes/a13/a13_lvl_2000_lead.yaml
+lab/archetypes/a13/a13_lvl_2700_pure.yaml
+lab/archetypes/a13/a13_hug_1900.yaml
+lab/archetypes/a13/a13_hug_2700.yaml
+lab/archetypes/a15/a15_lvl_1550_lead12.yaml
+lab/archetypes/a15/a15_lvl_1850_lead08.yaml
+lab/archetypes/a15/a15_lvl_2050_pure.yaml
+lab/archetypes/a15/a15_lvl_2250_lag.yaml
+lab/archetypes/a15/a15_lvl_1750_lead.yaml
+lab/archetypes/a15/a15_hug_1700.yaml

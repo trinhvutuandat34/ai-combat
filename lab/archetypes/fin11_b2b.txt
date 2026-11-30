@@ -1,0 +1,17 @@
+# back_to_back families (lab/r2_tools/mk_b2bfam.py --seed 26112806); group = TURN_ADAPT_MERGE_LATE
+lab/archetypes/fin11_b2b/bb_01.yaml  # BB_DOWN_CELL_PRECISE_PHASED
+lab/archetypes/fin11_b2b/bb_02.yaml  # BB_SUSTAIN_NONE_DENY_NONE
+lab/archetypes/fin11_b2b/bb_03.yaml  # BB_DELAY_CELL_DENY_NONE
+lab/archetypes/fin11_b2b/bb_04.yaml  # BB_LEAD_CELL_TRADE_NONE
+lab/archetypes/fin11_b2b/bb_05.yaml  # BB_DOWN_CELL_TRADE_PHASED
+lab/archetypes/fin11_b2b/bb_06.yaml  # BB_LEAD_NONE_TRADE_PHASED
+lab/archetypes/fin11_b2b/bb_07.yaml  # BB_DIRECT_NONE_TRADE_NONE
+lab/archetypes/fin11_b2b/bb_08.yaml  # BB_UP_NONE_DENY_NONE
+lab/archetypes/fin11_b2b/bb_09.yaml  # BB_DIRECT_NONE_TRADE_PHASED
+lab/archetypes/fin11_b2b/bb_10.yaml  # BB_DELAY_NONE_DENY_PHASED
+lab/archetypes/fin11_b2b/bb_11.yaml  # BB_SUSTAIN_CELL_PRECISE_NONE
+lab/archetypes/fin11_b2b/bb_12.yaml  # BB_DOWN_CELL_PRECISE_NONE
+lab/archetypes/fin11_b2b/bb_13.yaml  # BB_LEAD_CELL_PRECISE_PHASED
+lab/archetypes/fin11_b2b/bb_14.yaml  # BB_UP_NONE_TRADE_PHASED
+lab/archetypes/fin11_b2b/bb_15.yaml  # BB_DIRECT_CELL_PRECISE_NONE
+lab/archetypes/fin11_b2b/bb_16.yaml  # BB_UP_NONE_DENY_PHASED

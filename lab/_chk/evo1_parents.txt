@@ -1,0 +1,17 @@
+# EVO1 parents = 16 hardest non-mut SCAN1 opponents for rc3_b2b9 (pick_hard rule over all 10 SCAN1 games each)
+lab/archetypes/scan1_vreact/vreact_06.yaml  # VREACT_OPPOSITE_RF
+lab/archetypes/scan1_bfadv/adv_15.yaml  # ADV_TRACK_AB_CLIMB
+lab/archetypes/scan1_rf/rf_09.yaml  # AB_FULL_DIVE
+lab/archetypes/scan1_rf/rf_17.yaml  # PRESS_BREAK
+lab/archetypes/scan1_rf/rf_19.yaml  # AB_FULL_DIVE
+lab/archetypes/scan1_bfadv/adv_09.yaml  # ADV_TRACK_DIRECT_SLICE
+lab/archetypes/scan1_rl/rlf_03.yaml  # RLFAM zoom gun=stable cap=472
+lab/archetypes/scan1_vreact/vreact_01.yaml  # VREACT_FOLLOW_ADV
+lab/archetypes/scan1_rf/rf_01.yaml  # AB_FULL_BREAK
+lab/archetypes/scan1_bfadv/adv_06.yaml  # ADV_TRACK_LOW_NONE
+lab/archetypes/scan1_rf/rf_06.yaml  # PRESS_EXTEND
+lab/archetypes/scan1_bfadv/adv_12.yaml  # ADV_STABLE_AB_NONE
+lab/archetypes/scan1_rf/rf_03.yaml  # AB_CAP_ZOOM
+lab/archetypes/scan1_vreact/vreact_02.yaml  # VREACT_OPPOSITE_RF
+lab/archetypes/scan1_vreact/vreact_04.yaml  # VREACT_FOLLOW_ADV
+lab/archetypes/scan1_bfadv/adv_16.yaml  # ADV_TRACK_DIRECT_SLICE

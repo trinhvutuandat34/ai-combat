@@ -1,0 +1,9 @@
+# stalemate study proxies (11-20 23:55): level low / mid turners + a vertical follower + a deck hugger (regression)
+lab/archetypes/a8_lowturn_1800.yaml
+lab/archetypes/a8_lowturn_2300.yaml
+lab/archetypes/a9_lvl_3000.yaml
+lab/archetypes/a9_lvl_5000.yaml
+lab/archetypes/a9_lvlpure_2300.yaml
+lab/archetypes/a9_lvllag_2300.yaml
+lab/archetypes/a9_follow_2300.yaml
+lab/archetypes/a6_deckhug_2300.yaml

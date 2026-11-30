@@ -1,0 +1,13 @@
+# turning-tracker family (lab/r2_tools/mk_ttfam.py --seed 26112807); group = TT_TRACK_GMIN_AIM
+lab/archetypes/fin11_tt/tt_01.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/fin11_tt/tt_02.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/fin11_tt/tt_03.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/fin11_tt/tt_04.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/fin11_tt/tt_05.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/fin11_tt/tt_06.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/fin11_tt/tt_07.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/fin11_tt/tt_08.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/fin11_tt/tt_09.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/fin11_tt/tt_10.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/fin11_tt/tt_11.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/fin11_tt/tt_12.yaml  # TT_PURE_NONE_LEVEL

@@ -1,0 +1,12 @@
+lab/archetypes/scan1_rl/rlf_01.yaml  # RLFAM zoom gun=track cap=516
+lab/archetypes/scan1_rl/rlf_02.yaml  # RLFAM zoom gun=stable cap=519
+lab/archetypes/scan1_rl/rlf_03.yaml  # RLFAM zoom gun=stable cap=472
+lab/archetypes/scan1_rl/rlf_04.yaml  # RLFAM break gun=stable cap=471
+lab/archetypes/scan1_rl/rlf_05.yaml  # RLFAM extend gun=track cap=508
+lab/archetypes/scan1_rl/rlf_06.yaml  # RLFAM break gun=stable cap=504
+lab/archetypes/scan1_rl/rlf_07.yaml  # RLFAM break gun=stable cap=498
+lab/archetypes/scan1_rl/rlf_08.yaml  # RLFAM zoom gun=track cap=477
+lab/archetypes/scan1_rl/rlf_09.yaml  # RLFAM break gun=stable cap=516
+lab/archetypes/scan1_rl/rlf_10.yaml  # RLFAM zoom gun=stable cap=508
+lab/archetypes/scan1_rl/rlf_11.yaml  # RLFAM zoom gun=stable cap=502
+lab/archetypes/scan1_rl/rlf_12.yaml  # RLFAM extend gun=stable cap=490

@@ -1,0 +1,9 @@
+# own-tree variant pool m25 (lab/r2_tools/mk_mir.py)
+lab/archetypes/m25/m25_f17.yaml
+lab/archetypes/m25/m25_f20_lo3.yaml
+lab/archetypes/m25/m25_f15_op6.yaml
+lab/archetypes/m25/m25_f18_pa3.yaml
+lab/archetypes/m25/m25_f15_lo3.yaml
+lab/archetypes/m25/m25_f22_ld5.yaml
+lab/archetypes/m25/m25_f16_oc3.yaml
+lab/archetypes/m25/m25_f19_op10.yaml

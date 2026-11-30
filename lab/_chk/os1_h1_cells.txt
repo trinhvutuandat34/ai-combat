@@ -1,0 +1,17 @@
+# OS1 gate HARD1 info cells (rc3_b2b9 hard1s rows)
+lab/archetypes/evo1/mx_11.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_36.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_55.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_56.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_03.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_16.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_09.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_27.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_44.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_12.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_37.yaml 1687848666 red perch_offense
+lab/archetypes/scan1_vreact/vreact_06.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_43.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_39.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_34.yaml 1687848666 red perch_offense
+lab/archetypes/evo1/mx_59.yaml 1687848666 red perch_offense

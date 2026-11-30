@@ -1,0 +1,9 @@
+# PDT GATE held-out low family (lab/r2_tools/mk_a16.py): gate only
+lab/archetypes/a16/a16_hug_2500_a1000_g8.yaml
+lab/archetypes/a16/a16_hug_3000_a1500_g9.yaml
+lab/archetypes/a16/a16_hug_2200_a800_g7.yaml
+lab/archetypes/a16/a16_hug_2800_a1200_g10.yaml
+lab/archetypes/a16/a16_lvl_2600_lead10.yaml
+lab/archetypes/a16/a16_lvl_3000_pure.yaml
+lab/archetypes/a16/a16_lvl_2300_lag.yaml
+lab/archetypes/a16/a16_lvl_2000_lead07.yaml

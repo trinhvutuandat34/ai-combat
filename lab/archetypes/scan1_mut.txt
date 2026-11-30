@@ -1,0 +1,17 @@
+# leader mutants of my_agents/_sweep/finals/rc3/rc3_b2b9.yaml (lab/r2_tools/mk_bfmut.py --seed 26112209 --p 0.25); group = MUT
+lab/archetypes/scan1_mut/mut_01.yaml  # MUT
+lab/archetypes/scan1_mut/mut_02.yaml  # MUT
+lab/archetypes/scan1_mut/mut_03.yaml  # MUT
+lab/archetypes/scan1_mut/mut_04.yaml  # MUT
+lab/archetypes/scan1_mut/mut_05.yaml  # MUT
+lab/archetypes/scan1_mut/mut_06.yaml  # MUT
+lab/archetypes/scan1_mut/mut_07.yaml  # MUT
+lab/archetypes/scan1_mut/mut_08.yaml  # MUT
+lab/archetypes/scan1_mut/mut_09.yaml  # MUT
+lab/archetypes/scan1_mut/mut_10.yaml  # MUT
+lab/archetypes/scan1_mut/mut_11.yaml  # MUT
+lab/archetypes/scan1_mut/mut_12.yaml  # MUT
+lab/archetypes/scan1_mut/mut_13.yaml  # MUT
+lab/archetypes/scan1_mut/mut_14.yaml  # MUT
+lab/archetypes/scan1_mut/mut_15.yaml  # MUT
+lab/archetypes/scan1_mut/mut_16.yaml  # MUT

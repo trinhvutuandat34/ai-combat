@@ -1,0 +1,3 @@
+# FINAL untouched test seeds, neutral_duel, sides alternate (newseeds.py salt 11244 = SCAN2 rule; drawn 11-24 before any FINAL game)
+989896601
+2846747630

@@ -1,0 +1,105 @@
+# P2 / SCAN2 VALIDATION pool (lab/FINALS_PLAN.md 11-24 P2 gate (a)): SCAN2's 8 generators reseeded 26112411-18, 104 opponents, gate only
+lab/archetypes/p2val_rf/rf_01.yaml  # AB_CAP_EXTEND
+lab/archetypes/p2val_rf/rf_02.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_03.yaml  # AB_CAP_EXTEND
+lab/archetypes/p2val_rf/rf_04.yaml  # PRESS_DIVE
+lab/archetypes/p2val_rf/rf_05.yaml  # AB_CAP_EXTEND
+lab/archetypes/p2val_rf/rf_06.yaml  # PRESS_DIVE
+lab/archetypes/p2val_rf/rf_07.yaml  # AB_FULL_DIVE
+lab/archetypes/p2val_rf/rf_08.yaml  # AB_CAP_DIVE
+lab/archetypes/p2val_rf/rf_09.yaml  # AB_FULL_BREAK
+lab/archetypes/p2val_rf/rf_10.yaml  # PRESS_BREAK
+lab/archetypes/p2val_rf/rf_11.yaml  # AB_CAP_BREAK
+lab/archetypes/p2val_rf/rf_12.yaml  # AB_FULL_EXTEND
+lab/archetypes/p2val_rf/rf_13.yaml  # AB_CAP_EXTEND
+lab/archetypes/p2val_rf/rf_14.yaml  # AB_CAP_BREAK
+lab/archetypes/p2val_rf/rf_15.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_16.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_17.yaml  # PRESS_BREAK
+lab/archetypes/p2val_rf/rf_18.yaml  # PRESS_DIVE
+lab/archetypes/p2val_rf/rf_19.yaml  # PRESS_ZOOM
+lab/archetypes/p2val_rf/rf_20.yaml  # PRESS_EXTEND
+lab/archetypes/p2val_rf/rf_21.yaml  # AB_CAP_DIVE
+lab/archetypes/p2val_rf/rf_22.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_23.yaml  # AB_FULL_ZOOM
+lab/archetypes/p2val_rf/rf_24.yaml  # PRESS_BREAK
+lab/archetypes/p2val_bfadv/adv_01.yaml  # ADV_STABLE_LOW_LEAD
+lab/archetypes/p2val_bfadv/adv_02.yaml  # ADV_TRACK_AB_CLIMB
+lab/archetypes/p2val_bfadv/adv_03.yaml  # ADV_STABLE_LOW_LEAD
+lab/archetypes/p2val_bfadv/adv_04.yaml  # ADV_TRACK_DIRECT_LEAD
+lab/archetypes/p2val_bfadv/adv_05.yaml  # ADV_STABLE_DIRECT_LEAD
+lab/archetypes/p2val_bfadv/adv_06.yaml  # ADV_STABLE_LOW_SLICE
+lab/archetypes/p2val_bfadv/adv_07.yaml  # ADV_STABLE_HIGH_NONE
+lab/archetypes/p2val_bfadv/adv_08.yaml  # ADV_TRACK_HIGH_SLICE
+lab/archetypes/p2val_bfadv/adv_09.yaml  # ADV_TRACK_DIRECT_SLICE
+lab/archetypes/p2val_bfadv/adv_10.yaml  # ADV_STABLE_LOW_SLICE
+lab/archetypes/p2val_bfadv/adv_11.yaml  # ADV_TRACK_AB_CLIMB
+lab/archetypes/p2val_bfadv/adv_12.yaml  # ADV_STABLE_HIGH_CLIMB
+lab/archetypes/p2val_bfadv/adv_13.yaml  # ADV_TRACK_AB_NONE
+lab/archetypes/p2val_bfadv/adv_14.yaml  # ADV_TRACK_AB_NONE
+lab/archetypes/p2val_bfadv/adv_15.yaml  # ADV_TRACK_HIGH_CLIMB
+lab/archetypes/p2val_bfadv/adv_16.yaml  # ADV_STABLE_DIRECT_NONE
+lab/archetypes/p2val_abt/abt_01.yaml  # ABT_LEVEL_RF
+lab/archetypes/p2val_abt/abt_02.yaml  # ABT_LEVEL_RF
+lab/archetypes/p2val_abt/abt_03.yaml  # ABT_DOWN_ADV
+lab/archetypes/p2val_abt/abt_04.yaml  # ABT_LEVEL_ADV
+lab/archetypes/p2val_abt/abt_05.yaml  # ABT_DOWN_RF
+lab/archetypes/p2val_abt/abt_06.yaml  # ABT_LEVEL_ADV
+lab/archetypes/p2val_abt/abt_07.yaml  # ABT_LEVEL_RF
+lab/archetypes/p2val_abt/abt_08.yaml  # ABT_DOWN_ADV
+lab/archetypes/p2val_roll/roll_01.yaml  # ROLL_FLAT_ADV
+lab/archetypes/p2val_roll/roll_02.yaml  # ROLL_FLAT_RF
+lab/archetypes/p2val_roll/roll_03.yaml  # ROLL_DOWN_RF
+lab/archetypes/p2val_roll/roll_04.yaml  # ROLL_FLAT_RF
+lab/archetypes/p2val_roll/roll_05.yaml  # ROLL_DOWN_ADV
+lab/archetypes/p2val_roll/roll_06.yaml  # ROLL_DOWN_ADV
+lab/archetypes/p2val_roll/roll_07.yaml  # ROLL_FLAT_RF
+lab/archetypes/p2val_roll/roll_08.yaml  # ROLL_UP_ADV
+lab/archetypes/p2val_vreact/vreact_01.yaml  # VREACT_OPPOSITE_ADV
+lab/archetypes/p2val_vreact/vreact_02.yaml  # VREACT_FOLLOW_RF
+lab/archetypes/p2val_vreact/vreact_03.yaml  # VREACT_FOLLOW_RF
+lab/archetypes/p2val_vreact/vreact_04.yaml  # VREACT_FOLLOW_RF
+lab/archetypes/p2val_vreact/vreact_05.yaml  # VREACT_OPPOSITE_ADV
+lab/archetypes/p2val_vreact/vreact_06.yaml  # VREACT_OPPOSITE_ADV
+lab/archetypes/p2val_vreact/vreact_07.yaml  # VREACT_FOLLOW_RF
+lab/archetypes/p2val_vreact/vreact_08.yaml  # VREACT_FOLLOW_ADV
+lab/archetypes/p2val_b2b/bb_01.yaml  # BB_DOWN_NONE_TRADE_NONE
+lab/archetypes/p2val_b2b/bb_02.yaml  # BB_DOWN_CELL_PRECISE_NONE
+lab/archetypes/p2val_b2b/bb_03.yaml  # BB_UP_CELL_TRADE_NONE
+lab/archetypes/p2val_b2b/bb_04.yaml  # BB_SUSTAIN_CELL_DENY_NONE
+lab/archetypes/p2val_b2b/bb_05.yaml  # BB_DIRECT_NONE_TRADE_PHASED
+lab/archetypes/p2val_b2b/bb_06.yaml  # BB_UP_NONE_PRECISE_PHASED
+lab/archetypes/p2val_b2b/bb_07.yaml  # BB_LEAD_CELL_TRADE_PHASED
+lab/archetypes/p2val_b2b/bb_08.yaml  # BB_DELAY_NONE_PRECISE_NONE
+lab/archetypes/p2val_b2b/bb_09.yaml  # BB_DELAY_CELL_TRADE_NONE
+lab/archetypes/p2val_b2b/bb_10.yaml  # BB_LEAD_NONE_PRECISE_PHASED
+lab/archetypes/p2val_b2b/bb_11.yaml  # BB_LEAD_NONE_DENY_PHASED
+lab/archetypes/p2val_b2b/bb_12.yaml  # BB_UP_NONE_DENY_PHASED
+lab/archetypes/p2val_b2b/bb_13.yaml  # BB_DIRECT_CELL_TRADE_NONE
+lab/archetypes/p2val_b2b/bb_14.yaml  # BB_SUSTAIN_CELL_DENY_NONE
+lab/archetypes/p2val_b2b/bb_15.yaml  # BB_DIRECT_NONE_DENY_PHASED
+lab/archetypes/p2val_b2b/bb_16.yaml  # BB_DOWN_CELL_PRECISE_PHASED
+lab/archetypes/p2val_tt/tt_01.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/p2val_tt/tt_02.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/p2val_tt/tt_03.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/p2val_tt/tt_04.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/p2val_tt/tt_05.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/p2val_tt/tt_06.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/p2val_tt/tt_07.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/p2val_tt/tt_08.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/p2val_tt/tt_09.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/p2val_tt/tt_10.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/p2val_tt/tt_11.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/p2val_tt/tt_12.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/p2val_rl/rlf_01.yaml  # RLFAM zoom gun=track cap=505
+lab/archetypes/p2val_rl/rlf_02.yaml  # RLFAM break gun=track cap=525
+lab/archetypes/p2val_rl/rlf_03.yaml  # RLFAM break gun=stable cap=493
+lab/archetypes/p2val_rl/rlf_04.yaml  # RLFAM zoom gun=track cap=498
+lab/archetypes/p2val_rl/rlf_05.yaml  # RLFAM extend gun=stable cap=499
+lab/archetypes/p2val_rl/rlf_06.yaml  # RLFAM break gun=track cap=505
+lab/archetypes/p2val_rl/rlf_07.yaml  # RLFAM extend gun=track cap=493
+lab/archetypes/p2val_rl/rlf_08.yaml  # RLFAM extend gun=track cap=523
+lab/archetypes/p2val_rl/rlf_09.yaml  # RLFAM extend gun=stable cap=517
+lab/archetypes/p2val_rl/rlf_10.yaml  # RLFAM zoom gun=stable cap=527
+lab/archetypes/p2val_rl/rlf_11.yaml  # RLFAM extend gun=stable cap=499
+lab/archetypes/p2val_rl/rlf_12.yaml  # RLFAM extend gun=stable cap=472

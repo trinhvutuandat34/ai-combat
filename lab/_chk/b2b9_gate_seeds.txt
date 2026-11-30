@@ -1,0 +1,9 @@
+# RC3 b2b-only GATE (11-21 23:40), random 202611215 (newseeds.py, no collision with 1,550 used seeds), drawn before any gate game: back_to_back, first two of each seed % 4 cell in draw order, ordered cell 0,0,1,1,2,2,3,3 so every cell plays one blue (even index) and one red (odd index) seed
+4218314768
+1848390328
+307191257
+4258349761
+3177777430
+3966548918
+1022101259
+1886780239

@@ -24,6 +24,7 @@ def main():
     ap.add_argument("--parents", required=True); ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--per", type=int, default=5); ap.add_argument("--out", required=True)
     ap.add_argument("--genes", type=int, default=3, help="doctrine fields mutated per child")
+    ap.add_argument("--force", choices=sorted(GENES), help="always mutate this field (+ genes-1 random others)")
     a = ap.parse_args()
     from aircombat.engine.factory import load_policy
     rng = random.Random(a.seed)
@@ -35,7 +36,8 @@ def main():
             i += 1
             t = yaml.safe_load(open(os.path.join(ROOT, p), encoding="utf-8"))
             d = dict(t.get("doctrine") or {})
-            genes = rng.sample(sorted(GENES), a.genes)
+            genes = ([a.force] + rng.sample(sorted(set(GENES) - {a.force}), a.genes - 1) if a.force
+                     else rng.sample(sorted(GENES), a.genes))
             for g in genes:
                 d[g] = draw(rng, *GENES[g])
             if d.get("slant_ft_lo", 4000) > d.get("slant_ft_hi", 6000):

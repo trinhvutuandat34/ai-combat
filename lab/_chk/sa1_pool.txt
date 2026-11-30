@@ -1,0 +1,8 @@
+# SA1 strong-aimer pool (rule lab/FINALS_PLAN.md 11-23 18:08; selected on lab/_chk/sa1_s1.txt)
+lab/archetypes/sa1/sa_02.yaml  # PURE_LEAD_LEAD
+lab/archetypes/sa1/sa_23.yaml  # LEAD_LEAD_LEAD
+lab/archetypes/sa1/sa_26.yaml  # PURE_PURE_LEAD
+lab/archetypes/sa1/sa_33.yaml  # LAG_PURE_STABLE
+lab/archetypes/sa1/sa_38.yaml  # LAG_LEAD_LEAD
+lab/archetypes/sa1/sa_41.yaml  # RUNDOWN_PURE_LEAD
+lab/archetypes/sa1/sa_06.yaml  # PURE_PURE_TRACK

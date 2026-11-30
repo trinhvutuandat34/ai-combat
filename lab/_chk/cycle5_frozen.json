@@ -1,0 +1,650 @@
+{
+  "env": "c7f2f552dbe1c590",
+  "sha256": {
+    "D:\\ai-combat-sdk2\\lab\\r2_tools\\cycle5.py": "ab024124e2622e7b7cf11ae5e323b66748a2f4ef51b2e1a8fefac6d7d7703d56",
+    "lab/r2_tools/cycle4.py": "1453b621a524d5286b59b1848296fd26ffd8c889bec32855fa59ef2fa3ca80fe",
+    "lab/r2_tools/cycle3.py": "772c81c856b4c63f436b59484f532e5cac83d5b38926ca8bb5a34659bcd6d12b",
+    "lab/r2_tools/os1.py": "a65965fe98c2a18746525a88e10e3ac405454e1228ad255458bf39d7b38cf314",
+    "lab/r2_tools/battery.py": "db897acb9e1497cc46278f6ff1d8d99c1ced52d0a113dec53f6d617c47fd2961",
+    "lab/league.py": "a9516cea4f937d218d3d113fd2c3ba8c02610beffabc827b727bf7b840571d1d",
+    "metadata.json": "13f859df316470014fbda0af965b43345c7a60818dfd65e43c92f71456ed8a5b",
+    "lab/battery_v340d.txt": "9aae1fb9e2fe502683ef761c1276eb600ef3985dfb166def70892d665e3f1700",
+    "my_agents/_checkpoints/osfinal.yaml": "5bbb2986910087852f98e68537b549614e21fd4a34ceacf95580f725a8b22a17",
+    "my_agents/_checkpoints/osp7b2.yaml": "62a417cc1ea9d87f82338d765cad165273c9d533dffb0a3ae963ea7ae0f19719",
+    "my_agents\\_sweep\\finals\\cycle4\\c4pa_cutlow.yaml": "1932e87bc50afa23bdcd330339c8a66c6d99ab294698d268bf19bf7338c54065",
+    "my_agents\\_sweep\\finals\\cycle4\\c4pa_cuthigh.yaml": "eb4843640ad2026610d58dd2598ef4997a7df8620a3066b7087410d1af7e93ff",
+    "lab\\_chk\\cycle5_final2.txt": "fc83541ca1b1ea4f445d3731065eb3aeb868abbe63bb87e332271f1ac9e52b69",
+    "lab\\_chk\\cycle5_r1.txt": "dd809688eec0ebc44d8ee19c72ebad12f9e3060c6e264e3af6a6fad3d5339867",
+    "lab\\_chk\\cycle5_r2.txt": "7cf87e608613f944d4b01847308e0753b734b4cee388d179f3e5c07fcea7cc83",
+    "lab\\_chk\\cycle5_val.txt": "8b969a4fbb05c4e5e5d72a156d45e7146c960cb51b595615086251187fcba0c1",
+    "lab\\_chk\\cycle5_gate.txt": "1f4d53d9dbc709c8a9e7b007d13badef03b1c205934b7f92c7255471ae5413bc",
+    "lab\\_chk\\cycle5_broad.txt": "342df4089cd48f4a3090af89954599a324e80e5433b0eb27baf73931c19ef02d",
+    "lab\\_chk\\cycle5_battery.txt": "c9e67d0987f855f89122866fd1641c7b801802a29335f7536311c99c02272792",
+    "lab/archetypes/final2_rf/rf_01.yaml": "26d21d038eb11f4d2a792dc42e857bb7809de0c4fb694d501125a53f42ea336d",
+    "lab/archetypes/final2_rf/rf_02.yaml": "f1bad6d89ca70cdb87be69fbb8a102fb6edadf9636b5e4a20616bd0f8e77588e",
+    "lab/archetypes/final2_rf/rf_03.yaml": "e3561f0707c14333e7e837ea5c5482024d674f5ea8398a9f483fd4bd0a74f1d5",
+    "lab/archetypes/final2_rf/rf_04.yaml": "7c10632e19ede822d8414cbf23942f823fadbe0b520e4b8e8f14492a9849be11",
+    "lab/archetypes/final2_rf/rf_05.yaml": "248e0132cd6bba1ec4c4e3481fcf1865e8bb0532550fd7dfa0a33f31c282e303",
+    "lab/archetypes/final2_rf/rf_06.yaml": "e397d7ee5fc59853a82b64c758ce6953caba177efe32678fe08cd163dc715014",
+    "lab/archetypes/final2_adv/adv_01.yaml": "7723b168ec281805b15155891381c0e865551191b8712dfe273c3e017c0e7fc1",
+    "lab/archetypes/final2_adv/adv_02.yaml": "5e0aacfd6afa987d2c3d0d2cf47501a3c6f0dc38b0fa040514befe759c8c13ac",
+    "lab/archetypes/final2_adv/adv_03.yaml": "981ed2764a70a6883d4cd63c065054d9f8f760eec2c32709ad42ce3a21069bb7",
+    "lab/archetypes/final2_adv/adv_04.yaml": "609d1533cfd8032860612ab83481b2df6c7a4ed05abeb128d2cb23ff82abeff1",
+    "lab/archetypes/final2_adv/adv_05.yaml": "6962a834ab7b450df74906ae10cfe0ac3b5c833f9eac42558b9325748f412610",
+    "lab/archetypes/final2_b2b/bb_01.yaml": "21c0f9e67d615b29f27091e7d3ff070c6a3e86fcf6621bd528bf168ce622523c",
+    "lab/archetypes/final2_b2b/bb_02.yaml": "6c693f5e4b5d852dd069986e5d4f025c3e70020df5fa0cead85cd29616ecc1c4",
+    "lab/archetypes/final2_b2b/bb_03.yaml": "7bb758366d5520b78b4a2fa34548af5f1d17ccdfa579006132ca8d52d633bf2a",
+    "lab/archetypes/final2_b2b/bb_04.yaml": "e3c46016c4fb3cdf1b543daad7119b9b49a0c0ae2a5f6b373e43e35d9125fc8a",
+    "lab/archetypes/final2_b2b/bb_05.yaml": "c2bb3c2febd1d1b64d9ece724dd2d40b9d8cef3f066cc7526cc214c24a562ce0",
+    "lab/archetypes/mx12/mx_46.yaml": "109e1e5b79c392fd528bea8095af9c1ec486bfe3dc555aa57378b89fa4b5907d",
+    "lab/archetypes/mx12/mx_42.yaml": "92e674673fee15bf4032d8bd0e1608053dbf6accfd23c9ce302b01b78ccde57f",
+    "lab/archetypes/mx12/mx_21.yaml": "4627f5c9eed65cd05fb419aa8a5bc1e9ce84b12dd7bcf832ba30fa6d2db9eddd",
+    "lab/archetypes/mx12/mx_29.yaml": "98d361a33d2487e2bb304a8b35b4993337ae7d52088148c610144d24094ddbf8",
+    "lab/archetypes/mx12/mx_31.yaml": "fe3c33b818c2bda788959309f6552fa03dada9ecb04ed8b9157c6c20fd67514b",
+    "lab/archetypes/mx12/mx_39.yaml": "1b54e8c1692435c80c896316885b0d873bc0bccd72490af36ed23d3b90075b4a",
+    "lab/archetypes/mx13/mx_35.yaml": "d26449a4bb97cd8ce20001508ddfa94a9d34d2c7f78da53fa670b8899d7b10eb",
+    "lab/archetypes/mx13/mx_04.yaml": "4828e49a2d5876df8e01459069518003d5df836ce57fea46dc194ebd1f95dd9d",
+    "lab/archetypes/mx13/mx_53.yaml": "249fb2026fe8a6722ccb1a8bc55a74ee4ab273d8b536c4da39e52a95cd57361d",
+    "lab/archetypes/mx13/mx_18.yaml": "2ccb1578b5ab78d1c6b60f3819793aa93673b55d6163fbfdf91dbd1131b3fbc9",
+    "lab/archetypes/mx13/mx_11.yaml": "9ec89b4315dd16d1850c89479f461b728d296d5e6f7e5cf575ad631d5496e549",
+    "lab/archetypes/mx13/mx_02.yaml": "47c7abfce35dc4b27794491eecdfa90f0dafa1fc3aeeda7d043cd369ca3ffb8b",
+    "lab/archetypes/sa1/sa_44.yaml": "c0b976064b46bcf2386ba6dc9e82f578c954f565106575272ef162480658b5a3",
+    "lab/archetypes/sa1/sa_18.yaml": "cd6139a052c659ddc434f4892aaffecee6d4fea626ba3c31e27c005a16f00fee",
+    "lab/archetypes/sa1/sa_37.yaml": "0b9f204962e64fe198edd315e11c38f5071a96844065477bebed3792d0bcc9bb",
+    "lab/archetypes/sa1/sa_48.yaml": "1a7551be755953a9bb89dbda61d82d26118a5c4bb23ca3f44e5e74fdd54c87f4",
+    "lab/archetypes/adv_dev/adv_11.yaml": "6afef371f7763d6e8ce902d1fada99f65f1bcfb77bf94d85d97ec8fca3e1d5b2",
+    "lab/archetypes/adv_dev/adv_24.yaml": "4aeb81eebc4e7fcc8ca008431781e14a15905317f9b57dbef6434e411e411cd5",
+    "lab/archetypes/adv_dev/adv_21.yaml": "773b5c4843f749c3c4abdb5d56471033f7f72cf264b9fdf0746d6c3d701f8fd8",
+    "lab/archetypes/adv_dev/adv_17.yaml": "beabfbc4e4fc3a579b524ceedb0d9087038f3fddb89a5b6b68b602ac9195cdfe",
+    "lab/archetypes/rf_dev/rf_21.yaml": "780eaa045138f0bfc39c0f7e22c34a8cde64e64fe8afc31993cd806864464571",
+    "lab/archetypes/rf_dev/rf_18.yaml": "8da5bf22f4d21d5f53c40ec7098553e68f31e50ad9f78fb92442e5da14509944",
+    "lab/archetypes/rf_dev/rf_36.yaml": "c68d8efe3a3c4eac3d48d44f104c1e0dd9486d6c1cf2c26077f87c51e7fb127f",
+    "lab/archetypes/rf_dev/rf_30.yaml": "0af5d1dbc74a7ae581cdf60d5551a4fc91256ca60bc37ed64717f5ae9675c1e3",
+    "lab/archetypes/mx12/mx_04.yaml": "c33313d943af5badba7f01c89e52c0d43cec5f6b8e853d6e48f0bedfc72f4241",
+    "lab/archetypes/mx12/mx_38.yaml": "e1726e2a77e3b45212492793c4ecee50927483e833c58331439716fa82d5f964",
+    "lab/archetypes/mx12/mx_14.yaml": "06e66ee1f5d8ee66ce6fc9e7d9d9036718b1005e2b6a27863e1633eea2389bcb",
+    "lab/archetypes/mx12/mx_02.yaml": "733fc66c57b33aa049eb59086c4cd3a20e6eff19651a6b1434ec457474651c20",
+    "lab/archetypes/mx12/mx_08.yaml": "68132f9d6c7419e7551b4fe816745ac8536757a796725d50d6641d7eb09b84a3",
+    "lab/archetypes/mx12/mx_06.yaml": "73ccd3c9b3d4581f57112dbd5283e21f78b1c3d61b9b35983613fdd896363159",
+    "lab/archetypes/mx13/mx_06.yaml": "a7962dd0992daa4a0bd2b83ad373539b3d62010f7c40fa41bbc5cedb2dd8fd54",
+    "lab/archetypes/mx13/mx_27.yaml": "57f20d40e6f6f4568fd94b1271efea9e06aceaeb8d490995e7776d031f7251ac",
+    "lab/archetypes/mx13/mx_47.yaml": "de7173e8fc43b8ad58113322f41f6204ad50833a5b99f4f7f1ab3cc0c9f5f449",
+    "lab/archetypes/mx13/mx_36.yaml": "c3a9367b84f4d1e92c375fd1e67bafb5036cfc70ef0aea377c175401876af85d",
+    "lab/archetypes/mx13/mx_22.yaml": "32505a4ad7a4075973441d8d4e3325d2e7b4c68b988a8fe81e2cf05c6208b822",
+    "lab/archetypes/mx13/mx_48.yaml": "dac0f3849f46d5b4aaf6c22992dbc9e7dbd329fab11989afabe2a57d5424f413",
+    "lab/archetypes/sa1/sa_34.yaml": "62ac09b2552b57d8ff1afd056ed6f37f6418438b391792c06d6113a57349bdff",
+    "lab/archetypes/sa1/sa_01.yaml": "50cb25a8f2941ce892eff2acd7d22660a9b2e7abd970873806b70c42a6d2e6bb",
+    "lab/archetypes/sa1/sa_29.yaml": "5d28112dfb30affa4551f58319c834ec320f340442ae8f50fd42816d24fc4afa",
+    "lab/archetypes/sa1/sa_27.yaml": "5141a9f48a5151118777e18e5311df01e7ada083266a2583571269cd7cdf4679",
+    "lab/archetypes/adv_dev/adv_12.yaml": "f39b5b29e8bb477fcb39e871ed93d886e2420685d47eb5e2105e6c5e8d72178b",
+    "lab/archetypes/adv_dev/adv_09.yaml": "e9b468a9569fe517470c342ab8225b584263edb83d5cca256db0fdc415703663",
+    "lab/archetypes/adv_dev/adv_14.yaml": "28f9052e74ffc93f356081441859b638e914b1ac1a0d99c166aea6b663264aae",
+    "lab/archetypes/adv_dev/adv_02.yaml": "2bdd5b362c4f78d590e9d177c5590d4d81e2ab8639f79fca610aa23bbb0e7609",
+    "lab/archetypes/rf_dev/rf_34.yaml": "44b2157a1fc93d4f610642e95e4c12a20375abc49af1d81570783fb644574ebb",
+    "lab/archetypes/rf_dev/rf_13.yaml": "748f0631d7576f01c58d38a690b8f6740ef3e9fe62d927461922f2cfc264d070",
+    "lab/archetypes/rf_dev/rf_31.yaml": "9d9370508de91eee32dd438728e4bf327aae94bd34cbb416e7cb772c7593d645",
+    "lab/archetypes/rf_dev/rf_03.yaml": "33a5768e65a2820c68d661445f1da4baa58db37f5c52f8b3ddda923373d72133",
+    "lab/archetypes/adv_val/adv_02.yaml": "89997484412a3510c05bb4c2c93c54cacc550217831fa0548f690830288006f6",
+    "lab/archetypes/adv_val/adv_23.yaml": "f899ca28df15c96e1d093d1c02ad559d4382f7425d24722bed233b3cc5fcfa35",
+    "lab/archetypes/adv_val/adv_15.yaml": "ac016a034365027cd28de5fcdeae674915bf5af8cc6cb29395df0db12b4bd54c",
+    "lab/archetypes/adv_val/adv_09.yaml": "a3db37c8724a41c36e455f5dd94206557234e0e1b2d4c61ad3923cc75c0bd2ef",
+    "lab/archetypes/adv_val/adv_06.yaml": "4865c78bf3d4d01f9c53bab61ffb6d6549943234c174e0ba935f691e163ff72b",
+    "lab/archetypes/adv_val/adv_24.yaml": "64d106d48a8b968efffe898e8e2bd9414c73a16303d4c3f53555f92393470586",
+    "lab/archetypes/adv_val/adv_04.yaml": "0e99e0c8d2dbc1a57a514fa7a423b754dca80baf298dbb4bd093e3c38e2bfb89",
+    "lab/archetypes/adv_val/adv_21.yaml": "bbee8dca60d317c57a227164d32cde5b99ef31936c83cf45bf1789b8ea5c6530",
+    "lab/archetypes/rf_val/rf_36.yaml": "20e97cb9d42c9225df8dfe3d588aec3e31bb81e4977218bf37e62c2899e7f855",
+    "lab/archetypes/rf_val/rf_18.yaml": "4e21fb0990cf102f5917460579d6f1f9db0f65acb3890a9ac8e4056935aec00b",
+    "lab/archetypes/rf_val/rf_03.yaml": "38d1e669ac63703b941b3afd510f7f2fe785de5231e03d61e91361587707f983",
+    "lab/archetypes/rf_val/rf_19.yaml": "3e75c4eaa49ac9101b7b5305ed78f86406fe2df2b935fbec76897fb63aa28100",
+    "lab/archetypes/rf_val/rf_29.yaml": "ea8a0e700f5a8dd501c3afee7b74ddd00a931a42a67d27100f887de33286661a",
+    "lab/archetypes/rf_val/rf_12.yaml": "a9235aea6d9e34196c88d640d1eb2988e5085f797ffb31f5651fa6bafde6ae4b",
+    "lab/archetypes/rf_val/rf_34.yaml": "884f1c17ec62b6d087e5957121179d219413708770c958c7ba707bcf78ec6a88",
+    "lab/archetypes/rf_val/rf_27.yaml": "b6d3d4b714c80bdcb295cbe7cc1823fa674ea61f6a594df0f697f3f894e8ce34",
+    "lab/archetypes/fin10_bfadv/adv_08.yaml": "8d69026afbb0dd2e2d037387a35fa88360ad90aeb6a778933d87d80725709951",
+    "lab/archetypes/fin10_bfadv/adv_16.yaml": "907240f35dffcc03a1970ffac402eaae31b4152f4f6381e988ab0f5a88170ceb",
+    "lab/archetypes/fin10_bfadv/adv_09.yaml": "94373c3535aae41a5b6767a1a855d499eb516a903e6ba05613ae7361e4d6a00b",
+    "lab/archetypes/fin10_bfadv/adv_13.yaml": "d5d6c5e43304af00f9c1c211f7a41faa49171008d24f51441eea0a9d1c9cb7d1",
+    "lab/archetypes/b2b_val/bb_10.yaml": "255897802efdfcc55b488abaff6cd04f1fec09c2c4933a8ea13da91181a87cbd",
+    "lab/archetypes/b2b_val/bb_07.yaml": "28c3efcbd5a84900e78bd250672182ebb91eaaceb88d8638cadae3147d1f7f80",
+    "lab/archetypes/b2b_val/bb_29.yaml": "6136a3d2c3463c3e45f9c295701712cdb8870248b978560b65c3c2e07410d7ab",
+    "lab/archetypes/b2b_val/bb_04.yaml": "a3c6d75d0b91a7a0a11e1276015266b8bee012f80510e1f83bdf8f3a53ba0aab",
+    "lab/archetypes/fin10_rf/rf_16.yaml": "28b3d4e16257715e164b7db85f80c5e371e6243a5a00ee883c14759127994513",
+    "lab/archetypes/fin10_rf/rf_12.yaml": "8a06317241a26fc067e631d17b93cbb6273052559c69fadd83f60ea5e6d8e8ba",
+    "lab/archetypes/fin10_rf/rf_14.yaml": "7bbe0ece6c53188db928355ddc2794b40621e244f1152fd90e494841ffcf8afc",
+    "lab/archetypes/fin10_rf/rf_03.yaml": "9fd0811885f77bf880db022214447b2ba29dd023da50dd7bf7a311f4621f4e9a",
+    "lab/archetypes/mx11/mx_38.yaml": "a018a4eb7e9f35458452647e25272a698d5e0d247078d90734d4b376f8e832ac",
+    "lab/archetypes/mx11/mx_49.yaml": "ec103e01cf54a32649f4b4ac4167d5e8bc6c934f4da9b0313a01d412c7e137cd",
+    "lab/archetypes/mx11/mx_12.yaml": "a5f07c8f8889c181afdcfcfb016c696db4bd7c39abe2bda64d4dee6256c95eae",
+    "lab/archetypes/mx11/mx_37.yaml": "0cf976b8d7d0f3ecf19bcfaae4b29148bdce81e8124bc96a45e8982b5445976a",
+    "lab/archetypes/adv_test/adv_23.yaml": "4e63fb49d93b07fb65e2f7a2a42850530ada27f7a5b9b7e88029bb9374496412",
+    "lab/archetypes/adv_test/adv_16.yaml": "70fc141aeef9f54dec9fb1f3cc82e3393a1ccb371024cdb47ff2132e4b0a9ae4",
+    "lab/archetypes/adv_test/adv_17.yaml": "6bfdd276bfb78da0d8f60fedd1defdc215912feb0bf44eaa207999388074680d",
+    "lab/archetypes/adv_test/adv_15.yaml": "a2a0667b9b7b16e13c08fb7370b225fb9719e788699ffc85f3ffb1c285859bc6",
+    "lab/archetypes/adv_test/adv_07.yaml": "4678adbc62637c538862ed3636636fce75b1bc37308e9f9ebe7d7b240b441961",
+    "lab/archetypes/adv_test/adv_05.yaml": "6e9127a61430563a62e99eb512bbeb3602ea05a1e2db7a4172b8c6d243a21284",
+    "lab/archetypes/adv_test/adv_08.yaml": "5d727f964faff6073b43690f2a4ad295b98f4616289b11b524518e7a7c2902aa",
+    "lab/archetypes/adv_test/adv_02.yaml": "a64073d9322c1e18da7d4f4ed3571d84d4f74e0d90812cb50bc9ce9ef5f9d6d0",
+    "lab/archetypes/rf_test/rf_10.yaml": "1cb5bd9d561ec3be8fee05bd59f78cc09f57653bd8d3cc4e4a8c55e8f65ab4b3",
+    "lab/archetypes/rf_test/rf_20.yaml": "db7fee5adfc313f7d29edec7af80174528da874e17d4ce18d6c40b4a43e72501",
+    "lab/archetypes/rf_test/rf_14.yaml": "6203f861a7c872ac3e1daf4c3926515cf7eeb00eaf2d554438f480382c5b89aa",
+    "lab/archetypes/rf_test/rf_01.yaml": "249e91551560a0f188d423f382af5294e3ecf9d502082950bd34e117c54d9225",
+    "lab/archetypes/rf_test/rf_04.yaml": "89068450b8c90f7593815d200fb2e45d5d2cc66dd3d0f76e33ebc5c34d0888f1",
+    "lab/archetypes/rf_test/rf_12.yaml": "fb26411c051ddc614477bc4313d4e0d185f520a2d958f4ab66fd10b64ff9d49f",
+    "lab/archetypes/rf_test/rf_18.yaml": "c42f9f426d8d8bb0bec8329f56cd8941b6edb56157bc1b8e9a94fb02093fc79e",
+    "lab/archetypes/rf_test/rf_36.yaml": "15e99ba05f4a14e3be86971b1b1094d43ab1df793cca0f3aa3063ee2e9436cb0",
+    "lab/archetypes/fin9_bfadv/adv_15.yaml": "a8a23afbcb8c58ecad2769264df21a84a7f8bb7fd8136fa6be4e3688ee472f7f",
+    "lab/archetypes/fin9_bfadv/adv_04.yaml": "6ab5d27d0af858c85649278e2c2c8c2c5ccb53b6a5acdfb1701cdc4f2a147e1f",
+    "lab/archetypes/fin9_bfadv/adv_14.yaml": "383b2bc949616336ee7b741522a85cd272a232c3b7a7c2be7872fde4bb13f8bb",
+    "lab/archetypes/fin9_bfadv/adv_02.yaml": "8a0474b4ac422edee8703429e185782727e40df01b934afaf20a2246ae86783f",
+    "lab/archetypes/b2b_test/bb_29.yaml": "7991663462a7e682097204e954ff3d074d0475987b6bde90e4c4addfc867456a",
+    "lab/archetypes/b2b_test/bb_18.yaml": "c741072e95f362d31c49216598a5e24cfea80acf20492c23e743c8ad3cfa42a7",
+    "lab/archetypes/b2b_test/bb_01.yaml": "bae3628598551d5ae1174c704dd2d2885f4203bb0b953386d8ab644c5b87a753",
+    "lab/archetypes/b2b_test/bb_30.yaml": "fe41b7d12e0ba080f4cf43c3f151b6c8e35bbd65f548a2a859ac2488dc4013a0",
+    "lab/archetypes/fin9_rf/rf_18.yaml": "78a5bf4c7d4e02f6d71be948d559c9f0331f4b46b90dd4915e13b18ddffa1a7e",
+    "lab/archetypes/fin9_rf/rf_23.yaml": "f773093eceea98cde8e51333d7d0e7aa081641083fd7fbb97d3314f24fa5d49a",
+    "lab/archetypes/fin9_rf/rf_22.yaml": "2c9f00c94636b87a78387e3a93b21cd7bc9645d73a77a393a61a2973cbd4f568",
+    "lab/archetypes/fin9_rf/rf_12.yaml": "260b73170833a3b52f17a91d5fddc50202f0b0ad8192893042d3e755c7ec8416",
+    "lab/archetypes/mx10/mx_20.yaml": "81c59b345545ab691f3cd9f814bc5fc2d544aa98e3698b2923d2b81127b17e83",
+    "lab/archetypes/mx10/mx_05.yaml": "158adba051c9c33a03c3906229e8f30b77442ceeaef45eb5b4bdb8783ea552b7",
+    "lab/archetypes/mx10/mx_01.yaml": "ff6d6ea1f8f1c1337ddaaf590741be945b96ada2edf3b323a14be74d503c3e94",
+    "lab/archetypes/mx10/mx_17.yaml": "ec77b1e0cd333c66a063c0d88c4b73d172169758a718ba5b96dc9c9cce7f8695",
+    "lab/archetypes/adv12_v/adv_20.yaml": "60d305f9db19bea4fa3a7f169fac324a0aa4fdcf9a1a3f1fd72535dda80a9d2b",
+    "lab/archetypes/adv12_v/adv_12.yaml": "9fcd12dd70972bdeabf43b57934396b285f81ea26ef9b113c94e66da774b2406",
+    "lab/archetypes/adv12_v/adv_18.yaml": "c5d19b53ee8952d5b6e7de623f6741b17fdda6cd1de031396cc945d420d707d1",
+    "lab/archetypes/rf12_v/rf_02.yaml": "25feebba7684f22aec76141b0501189b2c9b603685301320de52ed29c6530ce0",
+    "lab/archetypes/rf12_v/rf_22.yaml": "eaea84ffa7d1ae3c354dcea35cb19a0fccbbfa1c0ccdcf0cf341a898329bb09e",
+    "lab/archetypes/rf12_v/rf_04.yaml": "888009d1357131fd43d679c1f996218a70beac2b7331e854e6f945084a10ee30",
+    "lab/archetypes/fin11_b2b/bb_08.yaml": "a897702a5edad8536b2b100d281b4284930df91ba5bf42d51304b61efd293347",
+    "lab/archetypes/fin11_b2b/bb_02.yaml": "b17768595ebd4d8d72c19a3fdc2337b92a71589e5c44c74d9d5ab4152f116262",
+    "lab/archetypes/fin11_rf/rf_20.yaml": "e11d8b2089a5c316998d0c3b8d4d60dbd95aa1ccb894d66e4ea4021f0955addd",
+    "lab/archetypes/fin11_rf/rf_21.yaml": "29c53c926d6b59549c7a73b4bf04f6638b1d7ae003a886746177f124873c2852",
+    "lab/reds/red_tactician_like_v8.yaml": "38d5a071bd378be497733bc82ec497eb1f1ad050901e0a157828f211e1261bd5",
+    "lab/reds/red_phangman_like_v4.yaml": "d67fa380deaa0a84b89cd38a564b22cb7b4d1b9b7a559c1d7374b9ec627b3769",
+    "lab/reds/red_prime_like_v6b.yaml": "421b7a593f7c512bc64f1cf0ddb6c9e20c537397051dbae0925e8e71c0ba5806",
+    "lab/reds/red_adaptive_like_v4.yaml": "aaebe3a77f09452b826a745de0a87283f8e7dbd058bd41177831fb3d906f53a4",
+    "lab/reds/red_tracker_like.yaml": "dbe5ec017cb6e83c8ceed68f3512f2f02b7c84083022a0f007e714310e30746d",
+    "lab/r2_tools/mk_realfam.py": "69953b026b10352b1e31165f77b643b7c33235261de5d4e3d9fe78bfe027302e",
+    "lab/r2_tools/mk_bfadv.py": "cec4404ecbd637874ada5b04ebdc745013b3c3eeae387c05704a3bbf08a72d71",
+    "lab/r2_tools/mk_b2bfam.py": "cf99f35e9a0b4717120a0909168656c8c44915702c7f7a99eceb7a9f50e57f3f"
+  },
+  "stage_opponents": {
+    "r1": [
+      [
+        "lab/archetypes/mx12/mx_46.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_42.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_21.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_29.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_31.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_39.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_35.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_04.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_53.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_18.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_11.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_02.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/sa1/sa_44.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/sa1/sa_18.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/sa1/sa_37.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/sa1/sa_48.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/adv_dev/adv_11.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_dev/adv_24.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_dev/adv_21.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_dev/adv_17.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_dev/rf_21.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_dev/rf_18.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_dev/rf_36.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_dev/rf_30.yaml",
+        "G"
+      ]
+    ],
+    "r2": [
+      [
+        "lab/archetypes/mx12/mx_04.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_38.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_14.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_02.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_08.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx12/mx_06.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_06.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_27.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_47.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_36.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_22.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx13/mx_48.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/sa1/sa_34.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/sa1/sa_01.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/sa1/sa_29.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/sa1/sa_27.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/adv_dev/adv_12.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_dev/adv_09.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_dev/adv_14.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_dev/adv_02.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_dev/rf_34.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_dev/rf_13.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_dev/rf_31.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_dev/rf_03.yaml",
+        "G"
+      ]
+    ],
+    "val": [
+      [
+        "lab/archetypes/adv_val/adv_02.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_val/adv_23.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_val/adv_15.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_val/adv_09.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_val/adv_06.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_val/adv_24.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_val/adv_04.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_val/adv_21.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_val/rf_36.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_val/rf_18.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_val/rf_03.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_val/rf_19.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_val/rf_29.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_val/rf_12.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_val/rf_34.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_val/rf_27.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin10_bfadv/adv_08.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin10_bfadv/adv_16.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin10_bfadv/adv_09.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin10_bfadv/adv_13.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/b2b_val/bb_10.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/b2b_val/bb_07.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/b2b_val/bb_29.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/b2b_val/bb_04.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin10_rf/rf_16.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin10_rf/rf_12.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin10_rf/rf_14.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin10_rf/rf_03.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/mx11/mx_38.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx11/mx_49.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx11/mx_12.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx11/mx_37.yaml",
+        "H"
+      ]
+    ],
+    "gate": [
+      [
+        "lab/archetypes/adv_test/adv_23.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_test/adv_16.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_test/adv_17.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_test/adv_15.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_test/adv_07.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_test/adv_05.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_test/adv_08.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/adv_test/adv_02.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_test/rf_10.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_test/rf_20.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_test/rf_14.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_test/rf_01.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_test/rf_04.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_test/rf_12.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_test/rf_18.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/rf_test/rf_36.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin9_bfadv/adv_15.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin9_bfadv/adv_04.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin9_bfadv/adv_14.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin9_bfadv/adv_02.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/b2b_test/bb_29.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/b2b_test/bb_18.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/b2b_test/bb_01.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/b2b_test/bb_30.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin9_rf/rf_18.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin9_rf/rf_23.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin9_rf/rf_22.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/fin9_rf/rf_12.yaml",
+        "G"
+      ],
+      [
+        "lab/archetypes/mx10/mx_20.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx10/mx_05.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx10/mx_01.yaml",
+        "H"
+      ],
+      [
+        "lab/archetypes/mx10/mx_17.yaml",
+        "H"
+      ]
+    ]
+  },
+  "lineage_diff": [
+    [
+      "/selector/0/sequence/1/selector/16/sequence/4/action/lead_time_s",
+      0.5,
+      0.3
+    ],
+    [
+      "/selector/1/sequence/1/selector/16/sequence/4/action/lead_time_s",
+      0.5,
+      0.3
+    ],
+    [
+      "/selector/2/sequence/1/selector/16/sequence/4/action/lead_time_s",
+      0.5,
+      0.3
+    ],
+    [
+      "/selector/3/sequence/1/selector/16/sequence/4/action/lead_time_s",
+      0.5,
+      0.3
+    ]
+  ]
+}

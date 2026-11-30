@@ -1,0 +1,9 @@
+# XB2 low family a26 (lab/r2_tools/mk_lopool.py)
+lab/archetypes/a26/a26_lvl_1400_lag_g85.yaml
+lab/archetypes/a26/a26_lvl_1700_pure.yaml
+lab/archetypes/a26/a26_lvl_1950_lead06_g9.yaml
+lab/archetypes/a26/a26_lvl_2350_lag.yaml
+lab/archetypes/a26/a26_lvl_2800_lead12_g85.yaml
+lab/archetypes/a26/a26_lvl_1550_pure_g95.yaml
+lab/archetypes/a26/a26_hug_1850_a900_g8.yaml
+lab/archetypes/a26/a26_hug_2550_a1300_g95.yaml

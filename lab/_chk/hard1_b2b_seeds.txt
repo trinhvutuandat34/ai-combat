@@ -1,0 +1,5 @@
+# HARD1 stress seeds (FINALS_PLAN 11-23 02:25, newseeds salt 11236, back_to_back: first seed of each energy cell 0-3 in draw order)
+1827147120
+369256805
+3037037070
+296975983

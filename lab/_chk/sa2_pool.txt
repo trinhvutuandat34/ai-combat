@@ -1,0 +1,5 @@
+# SA2 held-out strong-aimer pool (SA1 rule lab/FINALS_PLAN.md 11-23 18:08, BFB GATE (b); selected on lab/_chk/sa2_s1.txt)
+lab/archetypes/sa2/sa_01.yaml  # LEAD_LEAD_TRACK
+lab/archetypes/sa2/sa_09.yaml  # PURE_LEAD_LEAD
+lab/archetypes/sa2/sa_31.yaml  # LEAD_LEAD_TRACK
+lab/archetypes/sa2/sa_37.yaml  # LEAD_PURE_TRACK

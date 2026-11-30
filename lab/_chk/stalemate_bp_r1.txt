@@ -1,0 +1,16 @@
+lab/archetypes/adv10_v/adv_02.yaml 2900575451 blue perch_offense # G
+lab/archetypes/mx10/mx_03.yaml 3106047090 blue perch_offense # G
+lab/archetypes/mx10/mx_38.yaml 1455383654 blue perch_offense # G
+lab/archetypes/mx10/mx_29.yaml 3706538560 blue perch_offense # G
+lab/archetypes/mx10/mx_08.yaml 3136956457 blue perch_offense # G
+lab/archetypes/adv10_v/adv_14.yaml 2172264466 blue perch_offense # G
+lab/archetypes/mut10_v/mut_02.yaml 3651129725 blue perch_offense # H
+lab/archetypes/mut10_v/mut_04.yaml 3983727381 blue perch_offense # H
+lab/archetypes/mut10_v/mut_14.yaml 3140080629 blue perch_offense # H
+lab/archetypes/mut10_v/mut_06.yaml 607109551 blue perch_offense # H
+lab/archetypes/mut10_v/mut_03.yaml 1337031610 blue perch_offense # H
+lab/archetypes/mut10_v/mut_01.yaml 2933928753 blue perch_offense # H
+my_agents\_sweep\finals\stalemate\smbase.yaml 1210361421 blue perch_offense # H
+my_agents/_checkpoints/osp7b2.yaml 2916612118 blue perch_offense # H
+my_agents/_checkpoints/blo_15.yaml 1987418754 blue perch_offense # H
+my_agents/_checkpoints/osbv02.yaml 3461724673 blue perch_offense # H

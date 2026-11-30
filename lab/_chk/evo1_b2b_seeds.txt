@@ -1,0 +1,5 @@
+# EVO1 back_to_back seeds, one per energy cell 0-3 (FINALS_PLAN 11-23 00:55, newseeds salt 11235)
+3447896200
+3428567273
+1301403662
+3183953683

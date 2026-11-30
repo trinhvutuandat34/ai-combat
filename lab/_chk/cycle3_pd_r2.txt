@@ -1,0 +1,16 @@
+lab/archetypes/mx8/mx_31.yaml 397091119 red perch_offense # G
+lab/archetypes/mx8/mx_10.yaml 2268309329 red perch_offense # G
+lab/archetypes/mx8/mx_22.yaml 4144427112 red perch_offense # G
+lab/archetypes/mx8/mx_48.yaml 2019557070 red perch_offense # G
+lab/archetypes/mx8/mx_28.yaml 3877031168 red perch_offense # G
+lab/archetypes/mx8/mx_37.yaml 1743682680 red perch_offense # G
+lab/archetypes/mx8/mx_04.yaml 518877292 red perch_offense # G
+lab/archetypes/mx8/mx_06.yaml 3154167623 red perch_offense # G
+lab/archetypes/slow_dev/adv_05.yaml 636458178 red perch_offense # H
+lab/archetypes/slow_dev/adv_21.yaml 314606638 red perch_offense # H
+lab/archetypes/slow_dev/adv_22.yaml 528865196 red perch_offense # H
+lab/archetypes/slow_dev/adv_24.yaml 3701692744 red perch_offense # H
+lab/archetypes/a1_noseon_a.yaml 2109070280 red perch_offense # H
+lab/archetypes/slow_dev/adv_17.yaml 3550487881 red perch_offense # H
+lab/archetypes/slow_dev/adv_08.yaml 3297176354 red perch_offense # H
+lab/archetypes/slow_dev/adv_16.yaml 1590962187 red perch_offense # H

@@ -1,0 +1,17 @@
+{
+  "D:/ai-combat-sdk2/lab/r2_tools/osn.py": "46e5e3a6cc2e1cca7630ea3ea6bc250b24dc94defb1c9eca14b9003da25a1b54",
+  "my_agents/_checkpoints/blo_15.yaml": "b07b70d7c3d85f881253d44a3e2c08ce2efdcb59d56fd05901add3391eb0db90",
+  "my_agents/_sweep/finals/osn/osnn01.yaml": "6a2dc24d8876da1afb81a947975b05b0f19c19aa120589960404509716929a2e",
+  "my_agents/_sweep/finals/osn/osnn02.yaml": "44f58f3a97277cb522f40e73dd478155e4f4fb9f40bdfdba436f448e68e23381",
+  "my_agents/_sweep/finals/osn/osnn03.yaml": "773a3ad1058c7bd3065827528b6115cc12d6fc5c97afff007281cef32f7fa56c",
+  "my_agents/_sweep/finals/osn/osnn04.yaml": "161f1cadfe70ddbd46bdc53ccbcf37290e746c90e0c0c4f892b4f5330459e810",
+  "my_agents/_sweep/finals/osn/osnn05.yaml": "fd8ee80a647011c5d4400331cabe0fb251bfb6f5574c8a0f0dd4445b01f0168d",
+  "my_agents/_sweep/finals/osn/osnn06.yaml": "5432ab76f9bf3f76cfcea5fdc17533d01defece59e1a3a21c6343077ea38e8d9",
+  "my_agents/_sweep/finals/osn/osnn07.yaml": "73f4d4fa3ca06b1de24f66715787d78576922c1f53273deab60b5045567f4b10",
+  "my_agents/_sweep/finals/osn/osnn08.yaml": "0fc04269919d8c33f53267bb4a284524286a43570ec4ba6b8fe36be1e4ae6901",
+  "my_agents/_sweep/finals/osn/osnn09.yaml": "e7952dd4e9017596ab15b41d034dcbdcf57966a576bb0aaf598a6101cebf26a6",
+  "my_agents/_sweep/finals/osn/osnn10.yaml": "497d3ba3695d8821f8ec4deba851d7d2162b3f6fac6c602b9a4e27d5544df0bf",
+  "lab/_chk/osn_r1.txt": "939a72fd43cc1255317ff888c56f6225b9954c4cf3faaf6729d74583128bda32",
+  "lab/_chk/osn_r2.txt": "cac166051ced1628d1c46178b72ec87cfd07de625a04e54b0a1cde4d4961d61b",
+  "lab/_chk/osn_val.txt": "0c606e0196e3557324eb85b313128657135dddbbb47f37e9bcfda4f9873eaedb"
+}

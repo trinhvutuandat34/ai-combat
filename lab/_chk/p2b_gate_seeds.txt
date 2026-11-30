@@ -1,0 +1,5 @@
+# P2B GATE (a) p2val, back_to_back seeds, 1 per energy cell, sides alternate (newseeds.py salt 11243, first draws per cell in draw order; drawn 11-24 before the p2b probe read)
+2024185283
+660592885
+3055619454
+600470128

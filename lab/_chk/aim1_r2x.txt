@@ -1,0 +1,17 @@
+# AIM1 R2 genome-opponent cells (derived by aim1score.py r1: R1 top-4 x the aim1_r2g.txt seeds)
+my_agents/_sweep/finals/aim1/aim1_032.yaml 982845533 blue butterfly
+my_agents/_sweep/finals/aim1/aim1_032.yaml 3633002671 red butterfly
+my_agents/_sweep/finals/aim1/aim1_032.yaml 2693238942 blue butterfly
+my_agents/_sweep/finals/aim1/aim1_032.yaml 4128807843 red butterfly
+my_agents/_sweep/finals/aim1/aim1_018.yaml 119295987 blue butterfly
+my_agents/_sweep/finals/aim1/aim1_018.yaml 1393899442 red butterfly
+my_agents/_sweep/finals/aim1/aim1_018.yaml 2947113869 blue butterfly
+my_agents/_sweep/finals/aim1/aim1_018.yaml 264753609 red butterfly
+my_agents/_sweep/finals/aim1/aim1_051.yaml 3088608976 blue butterfly
+my_agents/_sweep/finals/aim1/aim1_051.yaml 2938031900 red butterfly
+my_agents/_sweep/finals/aim1/aim1_051.yaml 2675566954 blue butterfly
+my_agents/_sweep/finals/aim1/aim1_051.yaml 3252442141 red butterfly
+my_agents/_sweep/finals/aim1/aim1_042.yaml 1667324334 blue butterfly
+my_agents/_sweep/finals/aim1/aim1_042.yaml 478399582 red butterfly
+my_agents/_sweep/finals/aim1/aim1_042.yaml 810045401 blue butterfly
+my_agents/_sweep/finals/aim1/aim1_042.yaml 2808357117 red butterfly

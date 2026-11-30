@@ -1,0 +1,4 @@
+lab/archetypes/osd_final_adv/adv_02.yaml 1592420808 blue butterfly
+lab/archetypes/osd_final_adv/adv_02.yaml 1592420808 red butterfly
+lab/archetypes/osd_final_adv/adv_03.yaml 4054176715 blue butterfly
+lab/archetypes/osd_final_adv/adv_03.yaml 4054176715 red butterfly

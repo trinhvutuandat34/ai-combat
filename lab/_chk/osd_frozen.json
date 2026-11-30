@@ -1,0 +1,722 @@
+{
+  "env": "c7f2f552dbe1c590",
+  "sha256": {
+    "D:\\ai-combat-sdk2\\lab\\r2_tools\\osd.py": "c42deaf74c1dfd7a4ab8de5e6ee5641456f05ce74eb6feb71afb3c27453d1b3f",
+    "lab/r2_tools/osd_chain.ps1": "fb83351c0ddda97bf162fd879b25a405c4d86c78d2fbe5cb2a8e104253f51990",
+    "my_agents/_checkpoints/osfinal.yaml": "5bbb2986910087852f98e68537b549614e21fd4a34ceacf95580f725a8b22a17",
+    "lab/r2_tools/os1.py": "a65965fe98c2a18746525a88e10e3ac405454e1228ad255458bf39d7b38cf314",
+    "lab/r2_tools/cycle4.py": "1453b621a524d5286b59b1848296fd26ffd8c889bec32855fa59ef2fa3ca80fe",
+    "lab/league.py": "a9516cea4f937d218d3d113fd2c3ba8c02610beffabc827b727bf7b840571d1d",
+    "lab/r2_tools/battery.py": "db897acb9e1497cc46278f6ff1d8d99c1ced52d0a113dec53f6d617c47fd2961",
+    "lab/r2_tools/cycle3.py": "772c81c856b4c63f436b59484f532e5cac83d5b38926ca8bb5a34659bcd6d12b",
+    "lab/r2_tools/freshrows.py": "77c313a151f503733cd545e394b454e39466b7b6f4d211e4b4b0ce178b75a6ec",
+    "lab/r2_tools/mk_realfam.py": "69953b026b10352b1e31165f77b643b7c33235261de5d4e3d9fe78bfe027302e",
+    "lab/r2_tools/mk_bfadv.py": "cec4404ecbd637874ada5b04ebdc745013b3c3eeae387c05704a3bbf08a72d71",
+    "lab/r2_tools/mk_b2bfam.py": "cf99f35e9a0b4717120a0909168656c8c44915702c7f7a99eceb7a9f50e57f3f",
+    "lab/battery_v340d.txt": "9aae1fb9e2fe502683ef761c1276eb600ef3985dfb166def70892d665e3f1700",
+    "metadata.json": "13f859df316470014fbda0af965b43345c7a60818dfd65e43c92f71456ed8a5b",
+    "my_agents\\_sweep\\finals\\osd\\osdd01.yaml": "ff8a2caa801cebb05bc37422bdf58801d7181e6cca7ae201a31e0e727be67b2b",
+    "my_agents\\_sweep\\finals\\osd\\osdd02.yaml": "84e057ce8de44531367c7862e08f53ba0b3652af900b648c4a370226e9feedc9",
+    "my_agents\\_sweep\\finals\\osd\\osdd03.yaml": "54191e528cc2f5a00e4a4f104f22d08811a3d16abf1dbc2fc28db4580cfeeb35",
+    "my_agents\\_sweep\\finals\\osd\\osdd04.yaml": "8bb13467fe490136af6cd80bc5120546fe27cd5a7e873012822705ffdf224521",
+    "my_agents\\_sweep\\finals\\osd\\osdd05.yaml": "f9fac9dfb54d11b8888fda62734bccd7fc221fc4e8fe74f9c671b99ffa8e4919",
+    "lab\\_chk\\osd_r1.txt": "2862486f341aa5298c766586a2104ca493b0e55e0abc712343cc2bbfd34faf2c",
+    "lab\\_chk\\osd_r2.txt": "139b9104df6346666e8a08554ecf493de295e0dab353b5d56e566036a4dab5f8",
+    "lab\\_chk\\osd_val.txt": "0c50d35f16df8c162e0baaf27cb7c2d4d91e80526f2043abd1cc024b6e228a3c",
+    "lab\\_chk\\osd_broad.txt": "d3784f3a3feb903085353d3ba43c73d3a9edbc4fe01e9dce8f725f58d0d228d6",
+    "lab\\_chk\\osd_identity.txt": "79bc1b157cf21a14414b74d8d0c680b2a206f21c49bced34149dba4e15262ccb",
+    "lab\\_chk\\osd_final.txt": "6d18f3e21ec39463db07bd27a6328094deccc54dd76afbb69c70eb4953130d47",
+    "lab/archetypes/rf6_v/rf_35.yaml": "d1fea9b9f0ae2fb78d6de44f97fc787ece3e431e1b9a9bc8d0dcd215f54a880b",
+    "lab/archetypes/fin7_b2b/bb_11.yaml": "7e4ad10dc68b7228d9dbf27e3bde9b6c9f98e2422babaaa93a8fadcd044b0d79",
+    "lab/archetypes/rf6_v/rf_21.yaml": "cb602896b8d3a5f0a832250ab782300ac0f95d1f8606c6840cfb74b703369b1e",
+    "lab/archetypes/a25/a25_lvl_1350_pure_g9.yaml": "ba9393aa3d8b3caa9625456a521aa1c523c3ec68d279efeeb40935473dd6654e",
+    "lab/archetypes/fin9_b2b/bb_09.yaml": "690a994b34a91cc5cbcdf40dddf1e0e17c0e6471c4595a368b8b25aa4f95a422",
+    "lab/archetypes/rf6_v/rf_03.yaml": "83343e042048e875a483d98f649931818e27de2deee6982b02890d02299e5a68",
+    "lab/archetypes/a26/a26_lvl_1400_lag_g85.yaml": "8798405bdad1f7dccaa5cd4cb18377bab45f9ea6dc688d783280ee0815007822",
+    "lab/archetypes/a16/a16_hug_3000_a1500_g9.yaml": "f0f94cf4a2b767f7ae9cd8616b1baf475719f4ecf71879a423add2d6f30ec624",
+    "lab/archetypes/fin7_b2b/bb_06.yaml": "0069e0b88aaba7a47d5d9b93973eb71add082fb68b7dd29857d8ece33c27f943",
+    "lab/archetypes/a26/a26_hug_2550_a1300_g95.yaml": "2c6626251b8aef57c2e63773ae5e27875e94b63685965cfc8bcbab529c245af4",
+    "lab/archetypes/rf8_v/rf_03.yaml": "8ecf07dc1e247447d2ff7fd9980a6c1de25a37c272f10e546e96e4d08ee0f18d",
+    "lab/archetypes/a14/a14_lvl_2400_pure.yaml": "1a1dff7e8557fe5b7e816a823f3720770fe97b74750d1067dc522e1b63f3fa2a",
+    "lab/archetypes/fin7_rf/rf_16.yaml": "43100065cae00e471eafbacf5cceadd02bade0b9c9667ddc83a0d584f835b553",
+    "lab/archetypes/rf6_v/rf_29.yaml": "c240ab0deff4a6176ab29721ca4aba9b8ddb8e89f446d8cc8744ac869feefdb8",
+    "lab/archetypes/fin10_rf/rf_19.yaml": "94fb4f9deaa80cbafcb92d61c6f3d19643fff66ec89ca539252266209fe18add",
+    "lab/archetypes/a16/a16_hug_2500_a1000_g8.yaml": "cf23a7a1b669e722c3263bcf51ec2c2755dac280752981296eb5b7a936a35e8d",
+    "lab/archetypes/a27/a27_hug_1550_a1100_g9.yaml": "8c708f83d7d555a92e9d72b0f746ca68b2aec1147c8cf0ca552bb396575f3e52",
+    "lab/archetypes/a25/a25_hug_2250_a1000_g9.yaml": "4838747bc715faa055da49bf38c241fa60050169a25a394dc4a68eedcc86cd61",
+    "lab/archetypes/a13/a13_lvl_1500_pure.yaml": "9af0ae835f9625b8d0604857d2bd91daefe3ab4f753f5bc11772ed5a8f413e19",
+    "lab/archetypes/a16/a16_lvl_3000_pure.yaml": "b564f2444d26c65abb6afe68a03c1f3051c04c75f24dd1f08a9678c857e746fe",
+    "lab/archetypes/fin10_rf/rf_07.yaml": "381b619384e4e4091ce9c2fcfe23ca5b72849d0fad1bbe52ee237f7095ec9d20",
+    "lab/archetypes/fin7_rf/rf_19.yaml": "3db0c25c41c4c0abea3ddb607f14910e061003eaea1fe164e27b4702e1308f04",
+    "lab/archetypes/fin10_rf/rf_24.yaml": "620b7c1ee3ff3304667296a91076a6dd5c0abe9fb578a85f025faee5ca16cdc5",
+    "lab/archetypes/rf6_v/rf_22.yaml": "a2497e0fae5f2664d2d2455f412b894e129414dc2d888f6532708ae3184252a2",
+    "lab/archetypes/fin7_b2b/bb_04.yaml": "ecd102c90e6458c06b2ec76b0918ea6ad96c9fa6cc51be7f4c605d05e7d4cbfb",
+    "lab/archetypes/fin7_rf/rf_06.yaml": "4864e8d63306eba1f56c26efab384c36e5c69af96a627ace705e099554d8650a",
+    "lab/archetypes/a27/a27_lvl_1750_lag_g8.yaml": "737dfd52173bac7ec58b1166502ecca33ccdc5c970098cbc556ff424e35aaec3",
+    "lab/archetypes/fin10_rf/rf_13.yaml": "ed7c6d90ff922f180703263ccfa0e7302daa5cff7e6c9cdc4a1a106840b78dad",
+    "lab/archetypes/fin10_rf/rf_21.yaml": "98a8f971d3162ef4e7b23acceb3339182500111ab105b8e80793d9ea48ddcf1f",
+    "lab/archetypes/rf6_v/rf_10.yaml": "f44e66a0c8c69b1c088e0d0fc6b1104f59a75265376d1e9fa0f0a1f93e6a9fc4",
+    "lab/archetypes/a26/a26_lvl_1950_lead06_g9.yaml": "03f8a7c0d363a1b812eca3a10b93e869376715e757e47c6a2e4d1c79b272ef13",
+    "lab/archetypes/rf6_v/rf_11.yaml": "5be78ac69eb82471e064f18e1dc17526ed6b443f3b057e6138c372602e340549",
+    "lab/archetypes/a14/a14_lvl_1900_lead05.yaml": "ae5054032142ab93598f52688da41b08f9d08f4f23f4d235ce7cb07694ae7ffc",
+    "lab/archetypes/fin10_rf/rf_15.yaml": "f14796e8174d49f1f1ad6e2d42b1dad34ac781dbffda6bd6363b3ea0158f0356",
+    "lab/archetypes/rf6_v/rf_01.yaml": "42051fa3653ff430c9a5b09581b13100a7e9a8e5cb6122c90a5591c0a613a69a",
+    "lab/archetypes/a25/a25_lvl_1450_lead11.yaml": "3a97a78549c6249d23d2fcc5db9f01b1da16d64fa512bcc564cc06be628ea5e2",
+    "lab/archetypes/a15/a15_hug_1700.yaml": "daf6bc1b8d83a4c8340e526a786921342cc81e64daea78e8d85875a3771047ce",
+    "lab/archetypes/fin7_b2b/bb_03.yaml": "80b44c7547d61bc6ca0389f7fb16a8a25ac8d5fe34a609579c4cf4c48c72b7ff",
+    "lab/archetypes/a13/a13_hug_1900.yaml": "16e569093b65e6b1de0a664070f5468051341154a26e6a8ee5d3dcfe6b78d1ef",
+    "lab/archetypes/fin7_rf/rf_03.yaml": "ecb84366b7bdc5a2cb6b4e4b1a14ab02ae1d81efe2360f8616d33364fea316f2",
+    "lab/archetypes/a25/a25_lvl_2500_lead09_g9.yaml": "8e88bd967a30e250ced5643015e7fe4df2e45b30a1556f603ae147a411d24de3",
+    "lab/archetypes/a28/a28_lvl_2050_lag_g85.yaml": "36de4c290bbe94785d028a673158a83c14ace008170388f1d3a25e088b42af8d",
+    "lab/archetypes/fin7_rf/rf_18.yaml": "ea6ae96bd97b5c4b3e2eb9758edea6873cda3d3f716af19ffef6f9aa5afc6809",
+    "lab/archetypes/fin9_b2b/bb_01.yaml": "7a738bc7296610723b8369a42ee6d15691fd0809371714e90df43f0a755d8b1d",
+    "lab/archetypes/rf8_v/rf_14.yaml": "89bd86245d661042e2dbfd23df646b8863bb507b667e3926a60ebad73b330c8e",
+    "lab/archetypes/fin10_rf/rf_04.yaml": "c1799b003da6197b1885d21ab03ef14c69373dafe68f66a5f1c6f7284495c98c",
+    "lab/archetypes/rf8_v/rf_15.yaml": "02a6f0edb69ab284bcedcd34a11df08edce54ab8ebd96bf4d118e9f081ae1034",
+    "lab/archetypes/a27/a27_lvl_2600_pure_g85.yaml": "992bef38b8e34d9a2e71ba94b2403062c918b6b80a56f094b5e6655faf05e65f",
+    "lab/archetypes/fin7_rf/rf_12.yaml": "2540d15ee4315b55dbacda7a9c443d30662d244100f1197f1a303d692ab3d5f1",
+    "lab/archetypes/a27/a27_lvl_1300_lead08_g9.yaml": "5988e80aa1e17953c52f13359a4f3fdb273ea36e7dc3bc65008a3ae529d43a16",
+    "lab/archetypes/fin7_b2b/bb_10.yaml": "faa255fcd2d5cbc811097ba2b4d6442a31f3794925c320bc5dab0f39155cb30c",
+    "lab/archetypes/a27/a27_lvl_2200_lead13.yaml": "2a8c4493cc8fb2eb5240086dc0a9d8db2fab2ba1b4186f3ed33e0ee1a9d6f1e5",
+    "lab/archetypes/fin9_b2b/bb_05.yaml": "201cfcf1e80b3a8095c28199c1b80101a905fe0009765c8046a09474ad61ca8c",
+    "lab/archetypes/rf8_v/rf_06.yaml": "c573345135e12338f1cc8e65caf7b0f878a5ee0d48736a75b410730e73d12c0b",
+    "lab/archetypes/fin7_rf/rf_23.yaml": "2db79cdfdffb7e42ca0e5a6f99c18c03d566f098ac80f474e8483bc3a64c9c41",
+    "lab/archetypes/a26/a26_lvl_1700_pure.yaml": "763ca1152884bb9496b006d188243dcb6a1c6435d22c312a94c6169489389c34",
+    "lab/archetypes/fin9_b2b/bb_08.yaml": "d5ffc001c5f8bc1b2f8d911d358f440d92c62f32c5ca1134405e51d0a1884dcc",
+    "lab/archetypes/a26/a26_lvl_2800_lead12_g85.yaml": "5bd6d1c2acc251dfab33d9ffa0470ed92bdc0c8afeb98191a5a5340226e39ba8",
+    "lab/archetypes/a28/a28_hug_2800_a1500_g85.yaml": "9c9f614dab68edd4c5ea4411096f471a1e77261b9f26f221e4a0bb4a18531343",
+    "lab/archetypes/fin9_b2b/bb_10.yaml": "163422e35e609e173dfa527d89fc4e1faace32a5af90d245b534d25223a9ce67",
+    "lab/archetypes/a14/a14_lvl_1800_pure_g9.yaml": "1b2cabd1b2324bf13abf891d0e625f5e7c806b1b2c7d40f26bb78caf420cc043",
+    "lab/archetypes/rf6_v/rf_19.yaml": "12a0d45b2ce8b4198e5c6e95e2f7d9d3c6c1309c82dd627dacf1572a48bf9bbd",
+    "lab/archetypes/fin7_rf/rf_05.yaml": "6ab80ad57885eed52bdda3f1cb61291f57b36cd6117f47d71db3e512096c571c",
+    "lab/archetypes/rf6_v/rf_12.yaml": "a31c1a76330c2c61e0d82d54d0e5318823d1a34c410eb71effce2935ce810096",
+    "lab/archetypes/a27/a27_hug_2350_a1400_g85.yaml": "25864f3ae68199dd8e191868b5f13d3556d820a5289c0a9e1e691063b75fbf72",
+    "lab/archetypes/a28/a28_lvl_2900_lead09.yaml": "c02933c61e858348af499ec202a026895979aa2459b59843b4516c2e841179e9",
+    "lab/archetypes/rf6_v/rf_14.yaml": "969ab1c701502bbaabe0968c1288241b27a43c93eab3863b800bbaf958b19020",
+    "lab/archetypes/fin7_b2b/bb_12.yaml": "ff06f666faf69ce4273a1ca0ae85e7b02e7cc89ba4d9ec427b7c4aa7526fe374",
+    "lab/archetypes/fin7_rf/rf_11.yaml": "d0719976481552254c8df579cf1955341da8e78c36e4cc5ea16a72c2b5e87ecf",
+    "lab/archetypes/rf6_v/rf_02.yaml": "b50469468fa90e38336b6fdc8e2897dd756eb7b82bccd34b264c5d54a017fe8a",
+    "lab/archetypes/a13/a13_lvl_2000_lag.yaml": "d35868cc5e77e502fa9d4f4663f921d1b6840eca838853a81caa7e95597f3e78",
+    "lab/archetypes/fin7_rf/rf_02.yaml": "12f52e599c6a97ce51e81fadcb9886709f569b149b148ab4d6dac8b83a17c55f",
+    "lab/archetypes/rf6_v/rf_32.yaml": "9dff4a24694423b58a1e6f7ff447fa3977bcb40d601c669a17869fae2f79bff4",
+    "lab/archetypes/fin10_rf/rf_22.yaml": "d389a681ed7f357938031ef11e7959c2dec2b658ffb89339f2a0e9e056c31e9c",
+    "lab/archetypes/a27/a27_lvl_1650_lag_g95.yaml": "4a1208ffb6a894246fbf36161a28c140e5d1e4dab02c2afe92aac9f8241d4f56",
+    "lab/archetypes/a28/a28_hug_2100_a1250_g9.yaml": "ad06270d44cb0dbd52fff616a7be53ceda52221a6fe4507bde5203d0ba7d3be2",
+    "lab/archetypes/rf8_v/rf_22.yaml": "9885b651e1b8632d23a2b444c1c7151fb1f30b873f9862ba8d4367cf7265b589",
+    "lab/archetypes/fin10_rf/rf_12.yaml": "8a06317241a26fc067e631d17b93cbb6273052559c69fadd83f60ea5e6d8e8ba",
+    "lab/archetypes/fin10_rf/rf_09.yaml": "9a2b933711fb46020731522967cade513e60eabf054690ea5c06fbc5fb861113",
+    "lab/archetypes/rf6_v/rf_06.yaml": "ad9a9a584e2f35ce3d40e2f155fe655ba4f7213f798a55c0b509eabe5e087323",
+    "lab/archetypes/rf6_v/rf_26.yaml": "5bdcf9c5b60a1d2688a3b9154c027055d46843173123848a50be02ace566da01",
+    "lab/archetypes/rf6_v/rf_23.yaml": "fde4a2f426b04011448c1a204159a6bbc04839fdfc78482d3b5ef46e1471b2dd",
+    "lab/archetypes/fin7_rf/rf_21.yaml": "a175e131d0c70475042a1bdf69585432c42c15f8ae2903762f01f5ca8eaf6e1f",
+    "lab/archetypes/a25/a25_hug_1650_a1200_g85.yaml": "5fc4ea8d3d3fa2e8e84e4f79f3f368369e4bc632a4da7f9bf7a546a02c3c3510",
+    "lab/archetypes/rf8_v/rf_30.yaml": "575e553913e1bbb620913d471a75352f7e9dee940c45ecd8680d5d186ab518ae",
+    "lab/archetypes/a16/a16_hug_2800_a1200_g10.yaml": "f7bdcf458fb58527d3647c2a928676b531507e50c9bad0d7958337cadcd48ab8",
+    "lab/archetypes/rf6_v/rf_05.yaml": "5324c95c04522bceb924edafd13157ecd6ab820120b45b63f977294e6962efb3",
+    "lab/archetypes/fin7_b2b/bb_07.yaml": "503b5936c4f6018e0caf795d20a2857487beb3efb6d6126379625a49c1e38929",
+    "lab/archetypes/rf6_v/rf_08.yaml": "db92ae006437d691036426e7299409922a2781c4a7119ee1b0aa4506434e6f11",
+    "lab/archetypes/fin10_rf/rf_10.yaml": "db6a1d1e460d40cdc965b0b01b920f59fb09bd3b19edfc60fa6257822a5dc178",
+    "lab/archetypes/fin7_b2b/bb_08.yaml": "a0fb98378050927ad96d1533a21b313e50ba6ccce77644b34d522075f3be6089",
+    "lab/archetypes/a25/a25_lvl_1600_lag_g9.yaml": "c40809ce5c16e0bdece08b5981bcc5b632af428d462ad4847a31524c588d162b",
+    "lab/archetypes/fin7_rf/rf_09.yaml": "dba943eacb348975d8d7e57ab9721d1f629e123ce0cdacff8dd09cf791e54aa8",
+    "lab/archetypes/fin7_b2b/bb_01.yaml": "f6a4d017bc9e6710bc0007bd64e438c1cfc4ca7935244e1fe48a41489d68f2a4",
+    "lab/archetypes/fin7_rf/rf_07.yaml": "8f9c142940c1af0d2022994b819e5a7aba9b2ae124ef9b8be2bea6c29ddffc8d",
+    "lab/archetypes/rf6_v/rf_27.yaml": "2120fb9843d401842650f9057ea1bb4dd5b7227e4790f5738a0c4e5d0ab326cc",
+    "lab/archetypes/fin9_b2b/bb_15.yaml": "f97d932ad47e00b6c4faaf512ef76a8faf770453cad570214fdba1807025b8c0",
+    "lab/archetypes/a27/a27_lvl_2000_pure_g9.yaml": "bcb5566ad14d08368c58ccf56f6df5001588da9214ce9c8d98cd5836470cdecd",
+    "lab/archetypes/rf6_v/rf_18.yaml": "1c674f2f43432ad92cfe7c6df306c31188edda01770b662850ac52a5cf49596f",
+    "lab/archetypes/rf8_v/rf_17.yaml": "09a692cdb1d620fcd16824a831ce0d0f8cd515c427541a0fc922a9c5225bc6d3",
+    "lab/archetypes/a28/a28_lvl_2700_pure_g85.yaml": "d10218911cfde2eedc1b8b70202f49f97a0bbbb1b72287eb8933b255a7fa1f8b",
+    "lab/archetypes/a14/a14_lvl_2200_lead15.yaml": "90deccdba9591680490598215ccc81ae4a4267d40814fa2f8da91f350e92b074",
+    "lab/archetypes/a26/a26_hug_1850_a900_g8.yaml": "0340ffeec6c0c91ffa0661ab551ae9792aa6921b17d1b770093b0d93df715c3c",
+    "lab/archetypes/a25/a25_lvl_1850_lead07.yaml": "9623fd013b8fed62df10658ac0d2709f34ea62b308de2f43b248feda81e9f733",
+    "lab/archetypes/fin7_rf/rf_08.yaml": "c573330cc9b2280d23b8af40ff0d9c78caab70ef40d6e9babd800425bc3c46e6",
+    "lab/archetypes/rf8_v/rf_08.yaml": "5ad2374a702251378415f7861c720e0186289f353097efe5b7bef638ce102f77",
+    "lab/archetypes/a28/a28_lvl_1500_lead12.yaml": "8ec430755820bfefd16eed74fc2cc4ffa119fbcf10dd36746c0885cf235eba88",
+    "lab/archetypes/a28/a28_lvl_2450_lag_g9.yaml": "1b99d6c6089b2925a4d261c668f42a01a0d36d7a523b2cfbc0de8f8afd6175ac",
+    "lab/archetypes/rf8_v/rf_21.yaml": "63bc6b585658f03b8a02e1d08c3bc116cec721594314778d8daf98614576c702",
+    "lab/archetypes/a28/a28_lvl_3100_lag_g9.yaml": "7bba977962a33070b8590d6f5b37ff3631b7e0109a56360ec54a5106a484ab73",
+    "lab/archetypes/fin10_rf/rf_18.yaml": "27f5888eeccc443126aca94af3ee6b4234d714e5876182c53b6542ecf050250b",
+    "lab/archetypes/a26/a26_lvl_2350_lag.yaml": "b278316854d741b4c0330b55cc0be4f4b6410997513825d4841af557c55595dc",
+    "lab/archetypes/fin9_b2b/bb_16.yaml": "25834365c84cc8eabbbd7ceb893bebbe6732790f9c6a7984fcae870c2fa3964f",
+    "lab/archetypes/a25/a25_lvl_2150_pure_g85.yaml": "79066ae5d3525409781a0cd989b68250b5afe740f150ccfe7c5ff2cdeaa38926",
+    "lab/archetypes/a14/a14_hug_2100.yaml": "d71df313ee9f0ce4aafa795c62ec913a1b089d15a5e672ad0b54dbe821020333",
+    "lab/archetypes/rf6_v/rf_09.yaml": "5ba65944d87fbd4c93bbf3d730c431a121af12f755377f90a064b00d4b61ebd6",
+    "lab/archetypes/rf6_v/rf_24.yaml": "d53cec14697f732ccf76e031eaa177c19dd7296e67657b44827f4f38abd5db90",
+    "lab/archetypes/rf6_v/rf_04.yaml": "b5bdc806c5cbeb4e85a7beaf0fc77cacc59807ee4c739ac0e04bdaa36cd70e97",
+    "lab/archetypes/fin7_rf/rf_24.yaml": "8fda42ff5684c1b1d02b321b7e423e56e0e23edc8b2594480ba2742b6075f92b",
+    "lab/archetypes/a16/a16_hug_2200_a800_g7.yaml": "faf9b07b88ccfa16ad652f07a4e0aa788c9d41de339fba691161c2bb7d4b433d",
+    "lab/archetypes/a15/a15_lvl_1850_lead08.yaml": "0ba57bc6fbf70cca3455e0fc64184b056e8b96fef4c068907cfbc016cbcc533c",
+    "lab/archetypes/rf8_v/rf_35.yaml": "87a15ffbe39e4cb42f1355295831cec9f536939b128b883524d8ebeab3eb5a9f",
+    "lab/archetypes/rf8_v/rf_34.yaml": "e5e3fccb44f467eab8755238d5b5eb368580f6016bcadedfb9bc3962c3621b91",
+    "lab/archetypes/a26/a26_lvl_1550_pure_g95.yaml": "4ac3461ad5ca5ce4b6411825f330f5771c22a6af3bd59ebe304de881e07ae404",
+    "lab/archetypes/fin10_rf/rf_16.yaml": "28b3d4e16257715e164b7db85f80c5e371e6243a5a00ee883c14759127994513",
+    "lab/archetypes/rf8_v/rf_26.yaml": "dd2c93bf980c2134c3872367745df89b32685c5699727623d80994866ac52359",
+    "lab/archetypes/rf6_v/rf_17.yaml": "22cdf2856639000ef34cde79bd834cd2147d54dd0f82e626a55ad484e74d6567",
+    "lab/archetypes/a14/a14_lvl_1600_lead10.yaml": "be0b21470a8e67100a77a7c3b5942a45c1ab83655d09f55010c23a4cccad6596",
+    "lab/archetypes/osd_gate_rf/rf_01.yaml": "447c011fdcb831ebc8dc60fffdd23508cdde47c48dcecd4708f678fc51a137fb",
+    "lab/archetypes/osd_gate_rf/rf_02.yaml": "0dba20636c51b1458c810d74938f5e07027ed8f37268762218a3d08e0ce10a7f",
+    "lab/archetypes/osd_gate_rf/rf_03.yaml": "645c1bb3d914c6abdbbac7423e299ccbecab5904511b74501358ddf22dffdf9a",
+    "lab/archetypes/osd_gate_rf/rf_04.yaml": "654ac062a67ac05f3e3a65a66ecb34e5b7a3fd2b4d80a540d68f2086ceaae7a5",
+    "lab/archetypes/osd_gate_rf/rf_05.yaml": "0657e4b511b0a0a879d5ab1378521b66b4dbfff04c44a5f5bc1cc92e1e9424a8",
+    "lab/archetypes/osd_gate_rf/rf_06.yaml": "8c40d1e87ffaf9e52bcb35bcbd377068b04d9711a4759136868a4cf4375ae1bd",
+    "lab/archetypes/osd_gate_rf/rf_07.yaml": "a691903ff7a41bc655e3d8fa1274cc512da156ffc976c55f8ae687a191de2ed5",
+    "lab/archetypes/osd_gate_rf/rf_08.yaml": "eb201ca11f42a2dff29a303e68f87e44d232a5327753459c2c102bc38bcbf818",
+    "lab/archetypes/osd_gate_rf/rf_09.yaml": "461859f6c733adc9e86284333893857f0b68a91634a61013e764e35c7a982cda",
+    "lab/archetypes/osd_gate_rf/rf_10.yaml": "ebd5c1e91677a6f96eb96277b75482cf35593c125ea7b1e1bc8140bc2e80ccac",
+    "lab/archetypes/osd_gate_rf/rf_11.yaml": "e5d43d73bdc62ae86d1203fbbde8a7da7bc785d4dbe696cee51fa4eebaff71f2",
+    "lab/archetypes/osd_gate_rf/rf_12.yaml": "43ee168facde40ea593a8bb595fd71d055dd506cbc66dc24d7a679c0471c62cd",
+    "lab/archetypes/osd_gate_adv/adv_01.yaml": "290bfbce0344b37a4eb478265974e690b33e91961330d356c0545bd92a2ff534",
+    "lab/archetypes/osd_gate_adv/adv_02.yaml": "c91cdee0d535c3b91d44c4f1194d50e4a68742d9b4d936296207dc92c592da78",
+    "lab/archetypes/osd_gate_adv/adv_03.yaml": "d35111833ef80f9ebf3bef9c9e51da9ea79e468c375ccec8bbbeb05de0e51cae",
+    "lab/archetypes/osd_gate_adv/adv_04.yaml": "c21e3fb6bc98fb7fa293c1be5ef09d0d77310946b7f64c98607745803338b243",
+    "lab/archetypes/osd_gate_adv/adv_05.yaml": "9e4c6e39b85aec6bc508edf65a90c88395bdf773b58ff07cc2ad92a6dd11d9aa",
+    "lab/archetypes/osd_gate_adv/adv_06.yaml": "7fb1b55d69a1e98dfc27e0d0c0e6fa4c5affc1ba9056a8b91a9b2213b716966c",
+    "lab/archetypes/osd_gate_adv/adv_07.yaml": "e42189ec742d1101e2b18ca478322ad501ca9195a4577587728783c0b88423cc",
+    "lab/archetypes/osd_gate_adv/adv_08.yaml": "d134182a9ebcccfcc4ac035d374c1fcbdf8eeadd8abd939cd4ff274f42103ca3",
+    "lab/archetypes/osd_gate_adv/adv_09.yaml": "c6e66972259d440a7ff0bcd6518016ff6a60f55342f1477c0e7f538860906015",
+    "lab/archetypes/osd_gate_adv/adv_10.yaml": "3f126d9b26ccc1f0d2151ad5afb72179476272c873b8c810490341fec7b05c98",
+    "lab/archetypes/osd_gate_b2b/bb_01.yaml": "eebe2b862ca9ca6a8ba590b3d3b66d4778ad19e4ff8d8d1e1eabe02aa86d57c1",
+    "lab/archetypes/osd_gate_b2b/bb_02.yaml": "5a3fd27bbe893c3595521645ba9ed6efb335c70f214c24c08d5505ff7b5277fa",
+    "lab/archetypes/osd_gate_b2b/bb_03.yaml": "65efdb1fdf313e4fb1e25d6f1ceb6c68750d1ff33b3a52049b1512933733d523",
+    "lab/archetypes/osd_gate_b2b/bb_04.yaml": "471e38f3d0909e9849475bdac5fba75174a4b6ddf11128667e2442b5f0792646",
+    "lab/archetypes/osd_gate_b2b/bb_05.yaml": "c8887515215f29a92849788a7e532eb20281483149251a8f7f37c618bfb5e282",
+    "lab/archetypes/osd_gate_b2b/bb_06.yaml": "12176cc98d76cc1e55d41dc4c9e08128025aa93fa17cb9c35dc43e3289a156c2",
+    "lab/archetypes/osd_gate_b2b/bb_07.yaml": "35d27a049407c8c97b48a640127179f2326057faa848061a94b2fbaa483821e7",
+    "lab/archetypes/osd_gate_b2b/bb_08.yaml": "99b60dc3b9e2ff021971e08f90224e9c02b1fdd225379f80b4a098521d2daf96",
+    "lab/archetypes/osd_gate_b2b/bb_09.yaml": "29258286e1381337071037c938467d1ba4c67675093d60a1d225b6200d9c9f65",
+    "lab/archetypes/osd_gate_b2b/bb_10.yaml": "23b1ae1da4159111dd2d425238856819e62659090fd11fc6fbf42426eb05451d",
+    "lab/archetypes/osd_final_rf/rf_01.yaml": "e1043125bdbfa93a457fdf4dc41b16c111662e58f4af0769f59488e055dcd5d2",
+    "lab/archetypes/osd_final_rf/rf_02.yaml": "008e05b4450e8fd4cec9743e3d67e47745a253ef475adcb4d8e92d8aef0b3cea",
+    "lab/archetypes/osd_final_rf/rf_03.yaml": "5f410829085ffa3ce00e854d7af2ac224836f4094329f880f43f68ff58113969",
+    "lab/archetypes/osd_final_rf/rf_04.yaml": "995f72a591c4dfbe06feb6eea99d52990c159cead6e6084fed52d8e10da09f78",
+    "lab/archetypes/osd_final_rf/rf_05.yaml": "f71cc38eeb116fbec4f81fdf3002fe01883d897c1d8ed686f70546b0f60d1cc9",
+    "lab/archetypes/osd_final_rf/rf_06.yaml": "5fb6fc0db0ebce9ea3bc84c008fe99fa388b71d70c02765e22d1812eac963b0d",
+    "lab/archetypes/osd_final_adv/adv_01.yaml": "eb1c0eef7c15f55a615edf67e2369fc9599122945d1c8bc5d61c9d2e4f1381ca",
+    "lab/archetypes/osd_final_adv/adv_02.yaml": "dbcf0736208eb382fd3363dae8efe90cb2015d89dd6406a47f905701b916b4b6",
+    "lab/archetypes/osd_final_adv/adv_03.yaml": "1feaabdc2e75f599c0c266d43f9c4915ecf1638af7ae99585552c3dd659ea263",
+    "lab/archetypes/osd_final_adv/adv_04.yaml": "96523dcc71c2e1ef8b0597dd23f400a6ec30cf6e5e8cefea854178ee4fd40a61",
+    "lab/archetypes/osd_final_adv/adv_05.yaml": "ebda8b6f2481ee0294ef50142f30055a4b31c061df2b0625581bbad4655005b3",
+    "lab/archetypes/osd_final_b2b/bb_01.yaml": "46ab603215b853b4cf64a8df0299ab2efb773b3c0734c40f9bc37cc2c25a769d",
+    "lab/archetypes/osd_final_b2b/bb_02.yaml": "24be8db22f4bbf0323a0c78baa681d5701551b80200b96556eb939ffb6cd0748",
+    "lab/archetypes/osd_final_b2b/bb_03.yaml": "0c41fd56573753bcbdfb442bc7c7e62fdbb5160dbe461cf0ff392587cb7a437a",
+    "lab/archetypes/osd_final_b2b/bb_04.yaml": "ba1981b3ba40d9aaebfb0f9c48c77217325e2eb44e1f5f31f741cd7f7e3d845c",
+    "lab/archetypes/osd_final_b2b/bb_05.yaml": "653a49ceaa41e2297c6f6871b225cb7d94414155328cc285be8ba1d1788b40fe",
+    "lab/reds/red_adaptive_like_v4.yaml": "aaebe3a77f09452b826a745de0a87283f8e7dbd058bd41177831fb3d906f53a4",
+    "lab/reds/red_tactician_like_v8.yaml": "38d5a071bd378be497733bc82ec497eb1f1ad050901e0a157828f211e1261bd5",
+    "lab/reds/red_phangman_like_v4.yaml": "d67fa380deaa0a84b89cd38a564b22cb7b4d1b9b7a559c1d7374b9ec627b3769",
+    "lab/reds/red_prime_like_v6b.yaml": "421b7a593f7c512bc64f1cf0ddb6c9e20c537397051dbae0925e8e71c0ba5806",
+    "lab/reds/red_tracker_like.yaml": "dbe5ec017cb6e83c8ceed68f3512f2f02b7c84083022a0f007e714310e30746d"
+  },
+  "rounds": [
+    [
+      "r1",
+      [
+        "rf6_v",
+        "fin7_rf",
+        "fin7_b2b"
+      ],
+      24,
+      [
+        "a25",
+        "a26",
+        "a27",
+        "a28"
+      ],
+      16
+    ],
+    [
+      "r2",
+      [
+        "rf6_v",
+        "fin7_rf",
+        "fin7_b2b"
+      ],
+      24,
+      [
+        "a25",
+        "a26",
+        "a27",
+        "a28"
+      ],
+      16
+    ],
+    [
+      "val",
+      [
+        "rf8_v",
+        "fin10_rf",
+        "fin9_b2b"
+      ],
+      32,
+      [
+        "a13",
+        "a14",
+        "a15",
+        "a16"
+      ],
+      16
+    ]
+  ],
+  "stages": {
+    "r1": {
+      "G": [
+        "lab/archetypes/fin7_rf/rf_07.yaml",
+        "lab/archetypes/fin7_rf/rf_09.yaml",
+        "lab/archetypes/rf6_v/rf_22.yaml",
+        "lab/archetypes/rf6_v/rf_27.yaml",
+        "lab/archetypes/rf6_v/rf_03.yaml",
+        "lab/archetypes/rf6_v/rf_12.yaml",
+        "lab/archetypes/fin7_rf/rf_24.yaml",
+        "lab/archetypes/fin7_b2b/bb_10.yaml",
+        "lab/archetypes/fin7_rf/rf_06.yaml",
+        "lab/archetypes/fin7_rf/rf_12.yaml",
+        "lab/archetypes/fin7_rf/rf_05.yaml",
+        "lab/archetypes/rf6_v/rf_29.yaml",
+        "lab/archetypes/fin7_b2b/bb_03.yaml",
+        "lab/archetypes/fin7_b2b/bb_06.yaml",
+        "lab/archetypes/rf6_v/rf_10.yaml",
+        "lab/archetypes/rf6_v/rf_23.yaml",
+        "lab/archetypes/fin7_rf/rf_18.yaml",
+        "lab/archetypes/rf6_v/rf_32.yaml",
+        "lab/archetypes/fin7_rf/rf_21.yaml",
+        "lab/archetypes/rf6_v/rf_06.yaml",
+        "lab/archetypes/fin7_b2b/bb_07.yaml",
+        "lab/archetypes/rf6_v/rf_11.yaml",
+        "lab/archetypes/rf6_v/rf_26.yaml",
+        "lab/archetypes/rf6_v/rf_04.yaml"
+      ],
+      "H": [
+        "lab/archetypes/a28/a28_lvl_3100_lag_g9.yaml",
+        "lab/archetypes/a27/a27_lvl_2200_lead13.yaml",
+        "lab/archetypes/a27/a27_hug_1550_a1100_g9.yaml",
+        "lab/archetypes/a26/a26_lvl_1950_lead06_g9.yaml",
+        "lab/archetypes/a28/a28_lvl_2700_pure_g85.yaml",
+        "lab/archetypes/a26/a26_lvl_1700_pure.yaml",
+        "lab/archetypes/a27/a27_lvl_2000_pure_g9.yaml",
+        "lab/archetypes/a27/a27_lvl_2600_pure_g85.yaml",
+        "lab/archetypes/a27/a27_lvl_1750_lag_g8.yaml",
+        "lab/archetypes/a25/a25_lvl_1450_lead11.yaml",
+        "lab/archetypes/a25/a25_lvl_2150_pure_g85.yaml",
+        "lab/archetypes/a28/a28_lvl_2450_lag_g9.yaml",
+        "lab/archetypes/a26/a26_hug_1850_a900_g8.yaml",
+        "lab/archetypes/a25/a25_lvl_1850_lead07.yaml",
+        "lab/archetypes/a27/a27_lvl_1300_lead08_g9.yaml",
+        "lab/archetypes/a26/a26_hug_2550_a1300_g95.yaml"
+      ]
+    },
+    "r2": {
+      "G": [
+        "lab/archetypes/fin7_b2b/bb_01.yaml",
+        "lab/archetypes/rf6_v/rf_17.yaml",
+        "lab/archetypes/rf6_v/rf_24.yaml",
+        "lab/archetypes/rf6_v/rf_01.yaml",
+        "lab/archetypes/fin7_rf/rf_23.yaml",
+        "lab/archetypes/rf6_v/rf_21.yaml",
+        "lab/archetypes/rf6_v/rf_05.yaml",
+        "lab/archetypes/rf6_v/rf_18.yaml",
+        "lab/archetypes/fin7_rf/rf_16.yaml",
+        "lab/archetypes/fin7_rf/rf_11.yaml",
+        "lab/archetypes/rf6_v/rf_09.yaml",
+        "lab/archetypes/rf6_v/rf_14.yaml",
+        "lab/archetypes/fin7_b2b/bb_04.yaml",
+        "lab/archetypes/rf6_v/rf_02.yaml",
+        "lab/archetypes/rf6_v/rf_08.yaml",
+        "lab/archetypes/fin7_rf/rf_19.yaml",
+        "lab/archetypes/rf6_v/rf_19.yaml",
+        "lab/archetypes/fin7_rf/rf_03.yaml",
+        "lab/archetypes/fin7_b2b/bb_08.yaml",
+        "lab/archetypes/fin7_b2b/bb_12.yaml",
+        "lab/archetypes/fin7_rf/rf_02.yaml",
+        "lab/archetypes/fin7_b2b/bb_11.yaml",
+        "lab/archetypes/fin7_rf/rf_08.yaml",
+        "lab/archetypes/rf6_v/rf_35.yaml"
+      ],
+      "H": [
+        "lab/archetypes/a28/a28_lvl_2050_lag_g85.yaml",
+        "lab/archetypes/a27/a27_lvl_1650_lag_g95.yaml",
+        "lab/archetypes/a25/a25_lvl_1600_lag_g9.yaml",
+        "lab/archetypes/a25/a25_lvl_2500_lead09_g9.yaml",
+        "lab/archetypes/a26/a26_lvl_2800_lead12_g85.yaml",
+        "lab/archetypes/a25/a25_lvl_1350_pure_g9.yaml",
+        "lab/archetypes/a28/a28_hug_2100_a1250_g9.yaml",
+        "lab/archetypes/a26/a26_lvl_2350_lag.yaml",
+        "lab/archetypes/a25/a25_hug_1650_a1200_g85.yaml",
+        "lab/archetypes/a28/a28_lvl_1500_lead12.yaml",
+        "lab/archetypes/a26/a26_lvl_1400_lag_g85.yaml",
+        "lab/archetypes/a28/a28_hug_2800_a1500_g85.yaml",
+        "lab/archetypes/a28/a28_lvl_2900_lead09.yaml",
+        "lab/archetypes/a26/a26_lvl_1550_pure_g95.yaml",
+        "lab/archetypes/a25/a25_hug_2250_a1000_g9.yaml",
+        "lab/archetypes/a27/a27_hug_2350_a1400_g85.yaml"
+      ]
+    },
+    "val": {
+      "G": [
+        "lab/archetypes/rf8_v/rf_30.yaml",
+        "lab/archetypes/fin9_b2b/bb_05.yaml",
+        "lab/archetypes/fin10_rf/rf_24.yaml",
+        "lab/archetypes/fin9_b2b/bb_01.yaml",
+        "lab/archetypes/fin10_rf/rf_18.yaml",
+        "lab/archetypes/fin10_rf/rf_13.yaml",
+        "lab/archetypes/fin9_b2b/bb_09.yaml",
+        "lab/archetypes/fin9_b2b/bb_15.yaml",
+        "lab/archetypes/rf8_v/rf_06.yaml",
+        "lab/archetypes/fin10_rf/rf_19.yaml",
+        "lab/archetypes/fin10_rf/rf_22.yaml",
+        "lab/archetypes/fin10_rf/rf_12.yaml",
+        "lab/archetypes/fin10_rf/rf_16.yaml",
+        "lab/archetypes/fin10_rf/rf_07.yaml",
+        "lab/archetypes/rf8_v/rf_21.yaml",
+        "lab/archetypes/rf8_v/rf_22.yaml",
+        "lab/archetypes/rf8_v/rf_26.yaml",
+        "lab/archetypes/rf8_v/rf_15.yaml",
+        "lab/archetypes/rf8_v/rf_03.yaml",
+        "lab/archetypes/fin9_b2b/bb_10.yaml",
+        "lab/archetypes/fin10_rf/rf_21.yaml",
+        "lab/archetypes/fin10_rf/rf_15.yaml",
+        "lab/archetypes/rf8_v/rf_35.yaml",
+        "lab/archetypes/rf8_v/rf_34.yaml",
+        "lab/archetypes/rf8_v/rf_14.yaml",
+        "lab/archetypes/rf8_v/rf_17.yaml",
+        "lab/archetypes/fin9_b2b/bb_08.yaml",
+        "lab/archetypes/fin9_b2b/bb_16.yaml",
+        "lab/archetypes/fin10_rf/rf_09.yaml",
+        "lab/archetypes/rf8_v/rf_08.yaml",
+        "lab/archetypes/fin10_rf/rf_10.yaml",
+        "lab/archetypes/fin10_rf/rf_04.yaml"
+      ],
+      "H": [
+        "lab/archetypes/a16/a16_hug_2800_a1200_g10.yaml",
+        "lab/archetypes/a16/a16_lvl_3000_pure.yaml",
+        "lab/archetypes/a13/a13_lvl_2000_lag.yaml",
+        "lab/archetypes/a14/a14_lvl_1900_lead05.yaml",
+        "lab/archetypes/a13/a13_hug_1900.yaml",
+        "lab/archetypes/a14/a14_lvl_2400_pure.yaml",
+        "lab/archetypes/a16/a16_hug_2200_a800_g7.yaml",
+        "lab/archetypes/a13/a13_lvl_1500_pure.yaml",
+        "lab/archetypes/a14/a14_hug_2100.yaml",
+        "lab/archetypes/a14/a14_lvl_1800_pure_g9.yaml",
+        "lab/archetypes/a15/a15_lvl_1850_lead08.yaml",
+        "lab/archetypes/a16/a16_hug_2500_a1000_g8.yaml",
+        "lab/archetypes/a14/a14_lvl_2200_lead15.yaml",
+        "lab/archetypes/a16/a16_hug_3000_a1500_g9.yaml",
+        "lab/archetypes/a14/a14_lvl_1600_lead10.yaml",
+        "lab/archetypes/a15/a15_hug_1700.yaml"
+      ]
+    }
+  },
+  "gate_opps": [
+    "lab/archetypes/osd_gate_rf/rf_01.yaml",
+    "lab/archetypes/osd_gate_rf/rf_02.yaml",
+    "lab/archetypes/osd_gate_rf/rf_03.yaml",
+    "lab/archetypes/osd_gate_rf/rf_04.yaml",
+    "lab/archetypes/osd_gate_rf/rf_05.yaml",
+    "lab/archetypes/osd_gate_rf/rf_06.yaml",
+    "lab/archetypes/osd_gate_rf/rf_07.yaml",
+    "lab/archetypes/osd_gate_rf/rf_08.yaml",
+    "lab/archetypes/osd_gate_rf/rf_09.yaml",
+    "lab/archetypes/osd_gate_rf/rf_10.yaml",
+    "lab/archetypes/osd_gate_rf/rf_11.yaml",
+    "lab/archetypes/osd_gate_rf/rf_12.yaml",
+    "lab/archetypes/osd_gate_adv/adv_01.yaml",
+    "lab/archetypes/osd_gate_adv/adv_02.yaml",
+    "lab/archetypes/osd_gate_adv/adv_03.yaml",
+    "lab/archetypes/osd_gate_adv/adv_04.yaml",
+    "lab/archetypes/osd_gate_adv/adv_05.yaml",
+    "lab/archetypes/osd_gate_adv/adv_06.yaml",
+    "lab/archetypes/osd_gate_adv/adv_07.yaml",
+    "lab/archetypes/osd_gate_adv/adv_08.yaml",
+    "lab/archetypes/osd_gate_adv/adv_09.yaml",
+    "lab/archetypes/osd_gate_adv/adv_10.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_01.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_02.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_03.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_04.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_05.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_06.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_07.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_08.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_09.yaml",
+    "lab/archetypes/osd_gate_b2b/bb_10.yaml"
+  ],
+  "final_opps": [
+    "lab/archetypes/osd_final_rf/rf_01.yaml",
+    "lab/archetypes/osd_final_rf/rf_02.yaml",
+    "lab/archetypes/osd_final_rf/rf_03.yaml",
+    "lab/archetypes/osd_final_rf/rf_04.yaml",
+    "lab/archetypes/osd_final_rf/rf_05.yaml",
+    "lab/archetypes/osd_final_rf/rf_06.yaml",
+    "lab/archetypes/osd_final_adv/adv_01.yaml",
+    "lab/archetypes/osd_final_adv/adv_02.yaml",
+    "lab/archetypes/osd_final_adv/adv_03.yaml",
+    "lab/archetypes/osd_final_adv/adv_04.yaml",
+    "lab/archetypes/osd_final_adv/adv_05.yaml",
+    "lab/archetypes/osd_final_b2b/bb_01.yaml",
+    "lab/archetypes/osd_final_b2b/bb_02.yaml",
+    "lab/archetypes/osd_final_b2b/bb_03.yaml",
+    "lab/archetypes/osd_final_b2b/bb_04.yaml",
+    "lab/archetypes/osd_final_b2b/bb_05.yaml"
+  ],
+  "excluded_cells": [
+    "lab\\_chk\\osb2_gate.txt",
+    "lab\\_chk\\osb2_id.txt",
+    "lab\\_chk\\osb2_r1.txt",
+    "lab\\_chk\\osb2_r2.txt",
+    "lab\\_chk\\osb2_r3.txt",
+    "lab\\_chk\\osb2_val.txt",
+    "lab\\_chk\\osc_broad.txt",
+    "lab\\_chk\\osc_final.txt",
+    "lab\\_chk\\osc_identity.txt",
+    "lab\\_chk\\osc_r1.txt",
+    "lab\\_chk\\osc_r2.txt",
+    "lab\\_chk\\osc_val.txt",
+    "lab\\_chk\\osi_gate_broad.txt",
+    "lab\\_chk\\osi_gate_final.txt",
+    "lab\\_chk\\osi_r1.txt",
+    "lab\\_chk\\osi_r2.txt",
+    "lab\\_chk\\osi_val.txt"
+  ],
+  "manifest": [
+    {
+      "name": "osdd01",
+      "sha256": "ff8a2caa801cebb05bc37422bdf58801d7181e6cca7ae201a31e0e727be67b2b",
+      "changes": [
+        [
+          0,
+          "aim_above_ft",
+          1500,
+          800
+        ],
+        [
+          1,
+          "aim_above_ft",
+          1500,
+          800
+        ],
+        [
+          2,
+          "aim_above_ft",
+          1500,
+          800
+        ],
+        [
+          3,
+          "aim_above_ft",
+          1500,
+          800
+        ],
+        [
+          6,
+          "aim_above_ft",
+          1500,
+          800
+        ]
+      ]
+    },
+    {
+      "name": "osdd02",
+      "sha256": "84e057ce8de44531367c7862e08f53ba0b3652af900b648c4a370226e9feedc9",
+      "changes": [
+        [
+          0,
+          "aim_above_ft",
+          4000,
+          2500
+        ],
+        [
+          1,
+          "aim_above_ft",
+          4000,
+          2500
+        ],
+        [
+          2,
+          "aim_above_ft",
+          4000,
+          2500
+        ],
+        [
+          3,
+          "aim_above_ft",
+          4000,
+          2500
+        ],
+        [
+          6,
+          "aim_above_ft",
+          4000,
+          2500
+        ]
+      ]
+    },
+    {
+      "name": "osdd03",
+      "sha256": "54191e528cc2f5a00e4a4f104f22d08811a3d16abf1dbc2fc28db4580cfeeb35",
+      "changes": [
+        [
+          0,
+          "duration_s",
+          3.0,
+          1.5
+        ],
+        [
+          1,
+          "duration_s",
+          3.0,
+          1.5
+        ],
+        [
+          2,
+          "duration_s",
+          3.0,
+          1.5
+        ],
+        [
+          3,
+          "duration_s",
+          3.0,
+          1.5
+        ],
+        [
+          6,
+          "duration_s",
+          3.0,
+          1.5
+        ]
+      ]
+    },
+    {
+      "name": "osdd04",
+      "sha256": "8bb13467fe490136af6cd80bc5120546fe27cd5a7e873012822705ffdf224521",
+      "changes": [
+        [
+          0,
+          "floor_ft",
+          1500,
+          1200
+        ],
+        [
+          0,
+          "lookahead_s",
+          5.0,
+          4.0
+        ],
+        [
+          1,
+          "floor_ft",
+          1500,
+          1200
+        ],
+        [
+          1,
+          "lookahead_s",
+          5.0,
+          4.0
+        ],
+        [
+          2,
+          "floor_ft",
+          1500,
+          1200
+        ],
+        [
+          2,
+          "lookahead_s",
+          5.0,
+          4.0
+        ],
+        [
+          3,
+          "floor_ft",
+          1500,
+          1200
+        ],
+        [
+          3,
+          "lookahead_s",
+          5.0,
+          4.0
+        ],
+        [
+          6,
+          "floor_ft",
+          1500,
+          1200
+        ],
+        [
+          6,
+          "lookahead_s",
+          5.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "name": "osdd05",
+      "sha256": "f9fac9dfb54d11b8888fda62734bccd7fc221fc4e8fe74f9c671b99ffa8e4919",
+      "changes": [
+        [
+          0,
+          "aim_above_ft",
+          1500,
+          800
+        ],
+        [
+          0,
+          "duration_s",
+          3.0,
+          1.5
+        ],
+        [
+          1,
+          "aim_above_ft",
+          1500,
+          800
+        ],
+        [
+          1,
+          "duration_s",
+          3.0,
+          1.5
+        ],
+        [
+          2,
+          "aim_above_ft",
+          1500,
+          800
+        ],
+        [
+          2,
+          "duration_s",
+          3.0,
+          1.5
+        ],
+        [
+          3,
+          "aim_above_ft",
+          1500,
+          800
+        ],
+        [
+          3,
+          "duration_s",
+          3.0,
+          1.5
+        ],
+        [
+          6,
+          "aim_above_ft",
+          1500,
+          800
+        ],
+        [
+          6,
+          "duration_s",
+          3.0,
+          1.5
+        ]
+      ]
+    }
+  ]
+}

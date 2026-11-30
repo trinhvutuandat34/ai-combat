@@ -1,0 +1,5 @@
+# LO gate (a) seeds = lab/_chk/lo_gate_broad.txt seeds 1-4 (registered 11-24 06:50), gate only
+325553531
+3432785577
+3112695746
+4495605

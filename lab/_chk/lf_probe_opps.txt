@@ -1,0 +1,8 @@
+lab/archetypes/a4_press_a_deck2500.yaml
+lab/archetypes/a4_press_a_deck3500.yaml
+lab/archetypes/a5_dive_b.yaml
+lab/archetypes/a5_dive_c.yaml
+lab/archetypes/a6_deckhug_2300.yaml
+lab/archetypes/a6_deckhug_3000.yaml
+lab/archetypes/a8_lowturn_1800.yaml
+lab/archetypes/a8_lowturn_2300.yaml

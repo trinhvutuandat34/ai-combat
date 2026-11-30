@@ -1,0 +1,9 @@
+# LO DEV low-fight family (lab/r2_tools/mk_lofam.py)
+lab/archetypes/a14/a14_lvl_1600_lead10.yaml
+lab/archetypes/a14/a14_lvl_1800_pure_g9.yaml
+lab/archetypes/a14/a14_lvl_1900_lead05.yaml
+lab/archetypes/a14/a14_lvl_2100_lag.yaml
+lab/archetypes/a14/a14_lvl_2200_lead15.yaml
+lab/archetypes/a14/a14_lvl_1700_lead_g8.yaml
+lab/archetypes/a14/a14_lvl_2400_pure.yaml
+lab/archetypes/a14/a14_hug_2100.yaml

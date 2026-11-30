@@ -1,0 +1,9 @@
+# BZ boom-and-zoom energy-fighter family bz1 (lab/r2_tools/mk_bzfam.py)
+lab/archetypes/bz1/bz1_f25_o10_v280.yaml
+lab/archetypes/bz1/bz1_f30_o12_v300.yaml
+lab/archetypes/bz1/bz1_f20_o8_v270.yaml
+lab/archetypes/bz1/bz1_f35_o14_v290.yaml
+lab/archetypes/bz1/bz1_f25_o6_v310.yaml
+lab/archetypes/bz1/bz1_f30_o11_v260.yaml
+lab/archetypes/bz1/bz1_f22_o9_v295.yaml
+lab/archetypes/bz1/bz1_f28_o13_v285.yaml

@@ -1,0 +1,17 @@
+# adversarial pure trackers (lab/r2_tools/mk_bfadv.py --seed 26112702); group = ADV_GUN_TURNIN_POST
+lab/archetypes/fin10_bfadv/adv_01.yaml  # ADV_TRACK_HIGH_SLICE
+lab/archetypes/fin10_bfadv/adv_02.yaml  # ADV_STABLE_LOW_SLICE
+lab/archetypes/fin10_bfadv/adv_03.yaml  # ADV_STABLE_DIRECT_NONE
+lab/archetypes/fin10_bfadv/adv_04.yaml  # ADV_TRACK_HIGH_SLICE
+lab/archetypes/fin10_bfadv/adv_05.yaml  # ADV_TRACK_LOW_LEAD
+lab/archetypes/fin10_bfadv/adv_06.yaml  # ADV_TRACK_DIRECT_CLIMB
+lab/archetypes/fin10_bfadv/adv_07.yaml  # ADV_STABLE_AB_CLIMB
+lab/archetypes/fin10_bfadv/adv_08.yaml  # ADV_STABLE_AB_CLIMB
+lab/archetypes/fin10_bfadv/adv_09.yaml  # ADV_STABLE_AB_LEAD
+lab/archetypes/fin10_bfadv/adv_10.yaml  # ADV_STABLE_LOW_LEAD
+lab/archetypes/fin10_bfadv/adv_11.yaml  # ADV_TRACK_DIRECT_NONE
+lab/archetypes/fin10_bfadv/adv_12.yaml  # ADV_STABLE_LOW_CLIMB
+lab/archetypes/fin10_bfadv/adv_13.yaml  # ADV_STABLE_HIGH_NONE
+lab/archetypes/fin10_bfadv/adv_14.yaml  # ADV_TRACK_HIGH_LEAD
+lab/archetypes/fin10_bfadv/adv_15.yaml  # ADV_TRACK_AB_SLICE
+lab/archetypes/fin10_bfadv/adv_16.yaml  # ADV_TRACK_DIRECT_NONE

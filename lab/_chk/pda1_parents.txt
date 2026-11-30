@@ -1,0 +1,17 @@
+# PDA1 parents: 16 hardest for os1p19 over OS3 dev + VAL perch-defence rows (mean points, then HP diff)
+lab/archetypes/evo1/mx_27.yaml
+lab/archetypes/scan1_b2b/bb_01.yaml
+lab/archetypes/val1_rl/rlf_08.yaml
+lab/archetypes/scan1_abt/abt_07.yaml
+lab/archetypes/evo1/mx_41.yaml
+lab/archetypes/val1_vreact/vreact_03.yaml
+lab/archetypes/scan1_roll/roll_08.yaml
+lab/archetypes/evo1/mx_44.yaml
+lab/archetypes/os1vp/mx_22.yaml
+lab/archetypes/os1vp/mx_23.yaml
+lab/archetypes/os1vp/mx_21.yaml
+lab/archetypes/os1vp/mx_12.yaml
+lab/archetypes/evo1/mx_24.yaml
+lab/archetypes/os1vp/mx_11.yaml
+lab/archetypes/evo1/mx_50.yaml
+lab/archetypes/evo1/mx_57.yaml

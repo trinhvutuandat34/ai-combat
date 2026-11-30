@@ -1,0 +1,3 @@
+# SCAN2 neutral seeds (newseeds.py salt 11241, draw order 3-4 after the b2b picks), sides alternate
+923380584
+618621720

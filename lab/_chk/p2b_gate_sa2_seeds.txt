@@ -1,0 +1,9 @@
+# P2B GATE (b) sa2, back_to_back seeds, 2 per energy cell, both sides (newseeds.py salt 11243, first draws per cell in draw order; drawn 11-24 before the p2b probe read)
+599757659
+1103241529
+380178241
+3937137430
+2153710338
+2747791015
+1893000444
+3389975948

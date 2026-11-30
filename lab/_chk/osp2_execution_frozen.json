@@ -1,0 +1,13 @@
+{
+  "lab/r2_tools/osp2.py": "509e7d2921794b838462530975515e67820e561474ef9e4cc6080979eb290d16",
+  "my_agents/_checkpoints/ospp07.yaml": "5f6d6946ae3bd9297ee084cc30ee0618f2b9ac8484270ed3c44246996752e574",
+  "my_agents/_sweep/finals/osp2/osp2p01.yaml": "8f1c5dc1610c41b38cae9472ab7e50f06570fc81f3057da7037f39c97aa0ca0d",
+  "my_agents/_sweep/finals/osp2/osp2p02.yaml": "d368c869e0f8c15a8372f4dace3780c370c3a770bd6ace0accd06e4eb186ae98",
+  "my_agents/_sweep/finals/osp2/osp2p03.yaml": "280dfa15a6dd392246179673fd204722b4b3f471c2bed3012990cea119cd3044",
+  "my_agents/_sweep/finals/osp2/osp2p04.yaml": "fb7256da4f16cec19dedcf85aa3497ad6645066d8dff4612e3a75bac3b68560f",
+  "lab/_chk/osp2_r1.txt": "c72cec2c1369d37cad2dd0c1341f13d79e37b53c9b03c4e584a4787f8a18cf20",
+  "lab/_chk/osp2_r2.txt": "ad97b31781b0aaf977c479c984142a7e04b41de2480935eccf8f3261d6b00995",
+  "lab/_chk/osp2_valL.txt": "3588b46dfdb62b08a6a408d1bc7fd8139abab6ce211d196774f79617a835567d",
+  "lab/_chk/osp2_valB.txt": "6e1a4514d2e57bb17a18a3f857eef10d51b584414ccab021e0365cead0088437",
+  "lab/_chk/osp2_id.txt": "c629409cbecbb72c4fa52e5bbf41a422e28aabaa16e342455e42ea6422a21802"
+}

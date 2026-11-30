@@ -1,0 +1,27 @@
+{
+  "env": "c7f2f552dbe1c590",
+  "hypothesis": "Low-speed g_burst 0.65 in the existing approach may preserve speed through the next pass. Earlier guards untouched.",
+  "rule": "32 existing development starts. Advance to fresh development only if points improve, HP margin is nonnegative, no lost win or new safety loss.",
+  "sha256": {
+    "my_agents/_checkpoints/osfinal.yaml": "5bbb2986910087852f98e68537b549614e21fd4a34ceacf95580f725a8b22a17",
+    "my_agents/_sweep/finals/combo/bfenergy65.yaml": "20ad0ff118aede6a7bf10e6b395779128802fe1cf8ddd4e9af50510bfd562797",
+    "lab/_chk/osfinal_bfdev_scan.txt": "a4b47ae3b27ee53c95ac294547693deffdb155e5802580e49013d52c6a33eacf",
+    "lab/results/osfinal_bfdev_scan.jsonl": "169e1789153cc26a63854603991f43580759d82cf07dcbecaa015d82b9525f78",
+    "lab/archetypes/osd_final_adv/adv_01.yaml": "eb1c0eef7c15f55a615edf67e2369fc9599122945d1c8bc5d61c9d2e4f1381ca",
+    "lab/archetypes/osd_final_adv/adv_05.yaml": "ebda8b6f2481ee0294ef50142f30055a4b31c061df2b0625581bbad4655005b3",
+    "lab/archetypes/osd_final_rf/rf_03.yaml": "5f410829085ffa3ce00e854d7af2ac224836f4094329f880f43f68ff58113969",
+    "lab/archetypes/osd_final_adv/adv_03.yaml": "1feaabdc2e75f599c0c266d43f9c4915ecf1638af7ae99585552c3dd659ea263",
+    "lab/archetypes/osd_final_b2b/bb_03.yaml": "0c41fd56573753bcbdfb442bc7c7e62fdbb5160dbe461cf0ff392587cb7a437a",
+    "lab/archetypes/osd_final_rf/rf_05.yaml": "f71cc38eeb116fbec4f81fdf3002fe01883d897c1d8ed686f70546b0f60d1cc9",
+    "lab/archetypes/osd_final_adv/adv_02.yaml": "dbcf0736208eb382fd3363dae8efe90cb2015d89dd6406a47f905701b916b4b6",
+    "lab/archetypes/osd_final_b2b/bb_02.yaml": "24be8db22f4bbf0323a0c78baa681d5701551b80200b96556eb939ffb6cd0748",
+    "lab/archetypes/osd_final_b2b/bb_04.yaml": "ba1981b3ba40d9aaebfb0f9c48c77217325e2eb44e1f5f31f741cd7f7e3d845c",
+    "lab/archetypes/osd_final_b2b/bb_05.yaml": "653a49ceaa41e2297c6f6871b225cb7d94414155328cc285be8ba1d1788b40fe",
+    "lab/archetypes/osd_final_rf/rf_01.yaml": "e1043125bdbfa93a457fdf4dc41b16c111662e58f4af0769f59488e055dcd5d2",
+    "lab/archetypes/osd_final_rf/rf_04.yaml": "995f72a591c4dfbe06feb6eea99d52990c159cead6e6084fed52d8e10da09f78",
+    "lab/archetypes/osd_final_rf/rf_06.yaml": "5fb6fc0db0ebce9ea3bc84c008fe99fa388b71d70c02765e22d1812eac963b0d",
+    "lab/archetypes/osd_final_rf/rf_02.yaml": "008e05b4450e8fd4cec9743e3d67e47745a253ef475adcb4d8e92d8aef0b3cea",
+    "lab/archetypes/osd_final_b2b/bb_01.yaml": "46ab603215b853b4cf64a8df0299ab2efb773b3c0734c40f9bc37cc2c25a769d",
+    "lab/archetypes/osd_final_adv/adv_04.yaml": "96523dcc71c2e1ef8b0597dd23f400a6ec30cf6e5e8cefea854178ee4fd40a61"
+  }
+}

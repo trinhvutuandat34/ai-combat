@@ -1,0 +1,5 @@
+# FINAL untouched test seeds, back_to_back, first draw per energy cell 0-3 (sorted by cell) (newseeds.py salt 11244 = SCAN2 rule; drawn 11-24 before any FINAL game)
+3274232712
+3763793225
+3758155854
+4218937703

@@ -1,0 +1,9 @@
+# BLO DEV butterfly low-fight family (lab/r2_tools/mk_blofam.py)
+lab/archetypes/a22/a22_dsc_t40_h3000_pure.yaml
+lab/archetypes/a22/a22_dsc_t60_h2500_lead08.yaml
+lab/archetypes/a22/a22_dsc_t90_h3500_lag.yaml
+lab/archetypes/a22/a22_dsc_t25_h2200_lead12_g9.yaml
+lab/archetypes/a22/a22_dsc_t50_h4000_pure_g85.yaml
+lab/archetypes/a22/a22_dsc_t70_h2800_lead05.yaml
+lab/archetypes/a22/a22_dsc_t35_h3200_lag_g95.yaml
+lab/archetypes/a22/a22_dhug_t45_h2400.yaml

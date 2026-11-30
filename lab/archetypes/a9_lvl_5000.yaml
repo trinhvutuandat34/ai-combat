@@ -1,0 +1,20 @@
+# League archetype A9 level turner (5000 ft, lead) - GENERIC opponent type, hand-built from the DSL (11-20 23:50,
+# lab/FINALS_PLAN.md stalemate study). NOT fitted to any replay. Family of A8 (a8_lowturn_*): ordinary press fight,
+# then a LEVEL lead turn in a band at 5000 ft (own guard 4500 ft / 5 s). Used as a proxy family for no-contact stalemates.
+agent_name: A9Lvl5000
+selector:
+  - commit:
+      name: deck_guard
+      duration_s: 3.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+          - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 5.0}
+          - action: {pursuit: pure, g_burst: 0.8, aim_alt_ft: 6500, name: recover_low}
+  - sequence:
+      - condition: {name: in_gun_envelope, range_ft: 3000, ata_deg: 30}
+      - action: {pursuit: pure, aim_above_ft: 0, g_burst: 1.0, g_full_ata_deg: 20, track_rng_ft: 3000, track_ata_deg: 30, name: gun_track}
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 5300, lookahead_s: 2.0}
+      - action: {pursuit: lead, aim_alt_ft: 5000, g_burst: 1.0, g_full_ata_deg: 20, name: turn_low}
+  - action: {pursuit: pure, aim_above_ft: 0, g_burst: 1.0, g_full_ata_deg: 20, name: press_always}

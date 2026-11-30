@@ -1,0 +1,19 @@
+# finals perch-defence crash panel (11-18): every opponent with a hard-deck loss for c56 or pd_brkm20 in pd_gate (18) - dev use only
+lab/archetypes/bf9_v/bf_02.yaml
+lab/archetypes/bf9_v/bf_04.yaml
+lab/archetypes/bf9_v/bf_07.yaml
+lab/archetypes/bf9_v/bf_13.yaml
+lab/archetypes/bf9_v/bf_18.yaml
+lab/archetypes/bf9_v/bf_19.yaml
+lab/archetypes/mut9_v/mut_06.yaml
+lab/archetypes/mut9_v/mut_09.yaml
+lab/archetypes/mx10/mx_29.yaml
+lab/archetypes/mx10/mx_39.yaml
+lab/archetypes/rf9_v/rf_04.yaml
+lab/archetypes/rf9_v/rf_08.yaml
+lab/archetypes/rf9_v/rf_10.yaml
+lab/archetypes/rf9_v/rf_11.yaml
+lab/archetypes/rf9_v/rf_22.yaml
+lab/archetypes/rf9_v/rf_25.yaml
+lab/archetypes/rf9_v/rf_27.yaml
+lab/archetypes/rf9_v/rf_30.yaml

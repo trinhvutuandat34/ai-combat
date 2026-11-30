@@ -1,0 +1,279 @@
+{
+  "env": "c7f2f552dbe1c590",
+  "sha256": {
+    "D:\\ai-combat-sdk2\\lab\\r2_tools\\osi_gate.py": "176cbb3e4539d7963714f9f1361d1b01cd80f59f06c131a6cb94c8c8994e9d8b",
+    "lab/r2_tools/osi.py": "ea4b8f4218f09e853a324edfd5c3e602b881febe97358e9a45f181fd25cbdd40",
+    "lab/r2_tools/os1.py": "a65965fe98c2a18746525a88e10e3ac405454e1228ad255458bf39d7b38cf314",
+    "lab/r2_tools/cycle3.py": "772c81c856b4c63f436b59484f532e5cac83d5b38926ca8bb5a34659bcd6d12b",
+    "lab/r2_tools/cycle4.py": "1453b621a524d5286b59b1848296fd26ffd8c889bec32855fa59ef2fa3ca80fe",
+    "lab/r2_tools/cycle5.py": "ab024124e2622e7b7cf11ae5e323b66748a2f4ef51b2e1a8fefac6d7d7703d56",
+    "lab/r2_tools/osfinal_eval.py": "c580232ffbf93e062d37b279fd0b01421c4faecdbbf0c07cb2d2099d894fd227",
+    "lab/league.py": "a9516cea4f937d218d3d113fd2c3ba8c02610beffabc827b727bf7b840571d1d",
+    "lab/r2_tools/battery.py": "db897acb9e1497cc46278f6ff1d8d99c1ced52d0a113dec53f6d617c47fd2961",
+    "metadata.json": "13f859df316470014fbda0af965b43345c7a60818dfd65e43c92f71456ed8a5b",
+    "my_agents/_checkpoints/osfinal.yaml": "5bbb2986910087852f98e68537b549614e21fd4a34ceacf95580f725a8b22a17",
+    "lab\\_chk\\osi_gate_broad.txt": "3f716e2173fe6b331383f3239f06ddd46dfee1a4ac44a6d23715caef3b5b5199",
+    "lab\\_chk\\osi_gate_final.txt": "c976570b380144a90cbe7b7e203fa7b20e5a59ee9781c30949cf2df2317cefe7",
+    "lab/battery_v340d.txt": "9aae1fb9e2fe502683ef761c1276eb600ef3985dfb166def70892d665e3f1700",
+    "lab/archetypes/osi_gate_rf/rf_01.yaml": "e5efae15cec2ff54830419c82ba2139e79ffed19311fe1c62dafceec1d04360b",
+    "lab/archetypes/osi_gate_rf/rf_02.yaml": "ed173564c3716c7059e5bcbbe38fdc70783cce20ee442bc8a93cd89ce49ffc1c",
+    "lab/archetypes/osi_gate_rf/rf_03.yaml": "8acbef451daf74453a3947666b5ecc43738e43369108e8c64b04b9ac54657b76",
+    "lab/archetypes/osi_gate_rf/rf_04.yaml": "d382261008ecf3ddbfc2f71d38874587cfe66776e795fc204f76b89d34422f43",
+    "lab/archetypes/osi_gate_rf/rf_05.yaml": "a8cd381552b9fe901e8968ffae232c875f219cc182ebbdd62c746c56215399f1",
+    "lab/archetypes/osi_gate_rf/rf_06.yaml": "60d60886f781ee17815bfc1a801cc45d2f784ae377a32972b40d5842b6428254",
+    "lab/archetypes/osi_gate_rf/rf_07.yaml": "87d61e010e600c9008efd4564d07e093dbc158d2d6ca49c90cc31baec84c8eb0",
+    "lab/archetypes/osi_gate_rf/rf_08.yaml": "9b9f34cafd5c7cde2402e13c7329bd1926ad36b5c39267022bba0d8948677e3c",
+    "lab/archetypes/osi_gate_rf/rf_09.yaml": "43300f660e84ace92632c77fe9f101ee8a2b6ce7b6ee5e09a0889731d89064e2",
+    "lab/archetypes/osi_gate_rf/rf_10.yaml": "52aad62ed9bf90c568cee90a4cdd1fe92e978945a516057c4066cd4faf06f02a",
+    "lab/archetypes/osi_gate_rf/rf_11.yaml": "abded92966d78be86389b55343162c5f1e7b265808580c25a5ee189171ef6de8",
+    "lab/archetypes/osi_gate_rf/rf_12.yaml": "949f262e4b750f20b305fcd3460f5b9b2965b266b6640828a0f5775ef726decf",
+    "lab/archetypes/osi_gate_adv/adv_01.yaml": "3a3f6b9f3b42c3c8a1b6473160053d5cc8f38b611d3103dffa2713e93c6cc1c2",
+    "lab/archetypes/osi_gate_adv/adv_02.yaml": "e7d66b7d83872137ef85cbe6b07e089d60069bd2720bbdd3a5ac396e414cc3eb",
+    "lab/archetypes/osi_gate_adv/adv_03.yaml": "4a34ba5bced42adc7c0685f652ceec1375800c275f962c54261f2388c73c0899",
+    "lab/archetypes/osi_gate_adv/adv_04.yaml": "4c8ed78f0233028be286f728c5a51b388bdfdb5b924e01083452fc14b1f7c58b",
+    "lab/archetypes/osi_gate_adv/adv_05.yaml": "28b9edb71f751e8fa719909aa268330931a85837fc82b98a010fe07ce11c8057",
+    "lab/archetypes/osi_gate_adv/adv_06.yaml": "08bd62884286c2f433901532131a5305755ac20e3fa287a988556fa76d6ca056",
+    "lab/archetypes/osi_gate_adv/adv_07.yaml": "c85594b99201480d619eac7615a890f31aa8091bd4d3247f4cb01187ed3ed350",
+    "lab/archetypes/osi_gate_adv/adv_08.yaml": "740dba3c997b00b3dd752799a9e4a22ca29e68f87b138024a6813bfb9377439e",
+    "lab/archetypes/osi_gate_adv/adv_09.yaml": "283f7699d1da207c213d37f240c9b6665796cd1d4938bfaac1dffedeb4873961",
+    "lab/archetypes/osi_gate_adv/adv_10.yaml": "b6dcf1f8c49987ce179d720e9ba43c1523173af2b82ea94ae9c08f6df2a08a40",
+    "lab/archetypes/osi_gate_b2b/bb_01.yaml": "a490e9318fc325ea19ae5d12b2c1b5896f5653fce06e6dceef36b9795e50a6f8",
+    "lab/archetypes/osi_gate_b2b/bb_02.yaml": "6e3bdc5b9950e416d341cbe3563703ac50f14cc5c52094899965acfa2a57cf94",
+    "lab/archetypes/osi_gate_b2b/bb_03.yaml": "d6ece02e417884cca39b511d2ea76f05c9ad206bff20f59be39ee9a62e863daa",
+    "lab/archetypes/osi_gate_b2b/bb_04.yaml": "9994969a009ef263a3fa423c955985f151b885c70eeac19b209c94812ad3abf5",
+    "lab/archetypes/osi_gate_b2b/bb_05.yaml": "7f56e107bf7c3b712e3d28d666e3d44877905d5e947ee66253cd4ff4e8461e27",
+    "lab/archetypes/osi_gate_b2b/bb_06.yaml": "3966a9449de93c5e97697ac5df3831b90b9cd0b0bbe1512609cfddac96abebbe",
+    "lab/archetypes/osi_gate_b2b/bb_07.yaml": "2bc979ca16e9fa8d17875399c3c63d315c27e08c82a4ecfe5c68bd9a39df70fe",
+    "lab/archetypes/osi_gate_b2b/bb_08.yaml": "f799b3bf4bdbc00a4b1445132c25cb6d80731eced312230d6836cd3502e1fe4a",
+    "lab/archetypes/osi_gate_b2b/bb_09.yaml": "ad14b4358ace42ab3c5efa12be78b0ab242948bb121f2d1a7c40eedbbbef644a",
+    "lab/archetypes/osi_gate_b2b/bb_10.yaml": "8205d0d7705f5447271908816daed4d9a6f15db294b46b9ac355085f8e1a2640",
+    "lab/archetypes/osfbf_final_rf/rf_01.yaml": "59bd256095390d904c12e1b80360755f2ce418a088f84a3f1a18214d81ab27cd",
+    "lab/archetypes/osfbf_final_rf/rf_02.yaml": "f2408e4ece7df3da9cee4cbb2ebe29d1139c1810c1c8ba059a754645901b03b2",
+    "lab/archetypes/osfbf_final_rf/rf_03.yaml": "e2c9d8656f8bfcae05110a32e1c99caf80f68db603e49bf1511c7c915e8979ea",
+    "lab/archetypes/osfbf_final_rf/rf_04.yaml": "7c3eab0ee06700ac86f30a823f8de1ab3636820471ad3bdf17593f6e13a7b12f",
+    "lab/archetypes/osfbf_final_rf/rf_05.yaml": "8e87aa79a121dfb098ed3e06331d24dbd927679ab6224885124188e5dab2c4ad",
+    "lab/archetypes/osfbf_final_rf/rf_06.yaml": "650262179ed797dafad841416b01a9efcdac291d468f29379e2698efd424c5da",
+    "lab/archetypes/osfbf_final_adv/adv_01.yaml": "f739d9c58677059cebf26ca455e1afe68496561daebd6d2d938ea0550f79f6b1",
+    "lab/archetypes/osfbf_final_adv/adv_02.yaml": "ca8ff44262255d2d3448324596ccc2942236ccdbc0c8ccbb74e8323ffbf9e348",
+    "lab/archetypes/osfbf_final_adv/adv_03.yaml": "626f466b5c3d97c44a1a588d42f48bf550ccf00a27916a0d50d5c430fbc5bba9",
+    "lab/archetypes/osfbf_final_adv/adv_04.yaml": "4f249d2386a85582c2e99da40933b17aa11855811513f724ac28acf0f09e93f0",
+    "lab/archetypes/osfbf_final_adv/adv_05.yaml": "bf5ddb42c22da7a8a70cc66b7c53748d5bbc9636f03fbc009fac7673c3f8916a",
+    "lab/archetypes/osfbf_final_b2b/bb_01.yaml": "059e26370cd264e0dd53b14ba6e113641aa49404ab7ccbf98588dfd24d9602ea",
+    "lab/archetypes/osfbf_final_b2b/bb_02.yaml": "6df3d8bd30a1c5cb71cef652dc58d69de6d0c45c7cbeeee84c7bd903cee0a947",
+    "lab/archetypes/osfbf_final_b2b/bb_03.yaml": "9e013539507492c20cd8fcab031e3762e525407e88096027df5496647baebf40",
+    "lab/archetypes/osfbf_final_b2b/bb_04.yaml": "181419b3791bfd9e65023117b852f390ed0f7812d1dfbfed516a23d0ebc3b620",
+    "lab/archetypes/osfbf_final_b2b/bb_05.yaml": "2a965c18f8b24f7e183400b8cbc180d2a2212c999a8bdaaa2cdfe6d0ca160446",
+    "lab/reds/red_adaptive_like_v4.yaml": "aaebe3a77f09452b826a745de0a87283f8e7dbd058bd41177831fb3d906f53a4",
+    "lab/reds/red_tactician_like_v8.yaml": "38d5a071bd378be497733bc82ec497eb1f1ad050901e0a157828f211e1261bd5",
+    "lab/reds/red_prime_like_v6b.yaml": "421b7a593f7c512bc64f1cf0ddb6c9e20c537397051dbae0925e8e71c0ba5806",
+    "lab/reds/red_tracker_like.yaml": "dbe5ec017cb6e83c8ceed68f3512f2f02b7c84083022a0f007e714310e30746d",
+    "lab/reds/red_phangman_like_v4.yaml": "d67fa380deaa0a84b89cd38a564b22cb7b4d1b9b7a559c1d7374b9ec627b3769",
+    "lab/r2_tools/mk_realfam.py": "69953b026b10352b1e31165f77b643b7c33235261de5d4e3d9fe78bfe027302e",
+    "lab/r2_tools/mk_bfadv.py": "cec4404ecbd637874ada5b04ebdc745013b3c3eeae387c05704a3bbf08a72d71",
+    "lab/r2_tools/mk_b2bfam.py": "cf99f35e9a0b4717120a0909168656c8c44915702c7f7a99eceb7a9f50e57f3f",
+    "my_agents/_sweep/finals/osi/osih01.yaml": "ce23a170ad21c1ef47a5cb91fac16d2785d725c972abe20cd787ef89890f25fd",
+    "my_agents/_sweep/finals/osi/osih02.yaml": "98878aa8dd3f2ddbd2466c033a65c6c2bf8202896c0e4017a78b8fdc14343420",
+    "my_agents/_sweep/finals/osi/osih03.yaml": "1efc51ba2268a6a479ecc53216b93557681bf66f8345a306757ec6464f78def6",
+    "lab/_chk/osi_r1.txt": "18363fffeef1d02d929a5c201b7ea9d398388681909e79a51a5ab52551ccb9c6",
+    "lab/_chk/osi_r2.txt": "0807ec20936915fcdcbe478e7cff7ea0df7a048ce0e1d97f1ca230f1c84e886b",
+    "lab/_chk/osi_val.txt": "ab696e365c910acb9ce28cd73c4a365fcc59112d45c7f3ea29a70c4ee308cd01"
+  },
+  "gate_opponents": [
+    [
+      "lab/archetypes/osi_gate_rf/rf_01.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_02.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_03.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_04.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_05.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_06.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_07.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_08.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_09.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_10.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_11.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_rf/rf_12.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_01.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_02.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_03.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_04.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_05.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_06.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_07.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_08.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_09.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_adv/adv_10.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_01.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_02.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_03.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_04.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_05.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_06.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_07.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_08.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_09.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osi_gate_b2b/bb_10.yaml",
+      "b2b"
+    ]
+  ],
+  "final_opponents": [
+    [
+      "lab/archetypes/osfbf_final_rf/rf_01.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osfbf_final_rf/rf_02.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osfbf_final_rf/rf_03.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osfbf_final_rf/rf_04.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osfbf_final_rf/rf_05.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osfbf_final_rf/rf_06.yaml",
+      "rf"
+    ],
+    [
+      "lab/archetypes/osfbf_final_adv/adv_01.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osfbf_final_adv/adv_02.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osfbf_final_adv/adv_03.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osfbf_final_adv/adv_04.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osfbf_final_adv/adv_05.yaml",
+      "adv"
+    ],
+    [
+      "lab/archetypes/osfbf_final_b2b/bb_01.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osfbf_final_b2b/bb_02.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osfbf_final_b2b/bb_03.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osfbf_final_b2b/bb_04.yaml",
+      "b2b"
+    ],
+    [
+      "lab/archetypes/osfbf_final_b2b/bb_05.yaml",
+      "b2b"
+    ]
+  ],
+  "gate_salt": 11395,
+  "final_salt": 11394
+}

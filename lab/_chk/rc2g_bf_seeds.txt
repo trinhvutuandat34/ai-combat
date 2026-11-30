@@ -1,0 +1,3 @@
+# RC2 GATE (11-21 08:52), random 202611214 (draw order), drawn after D and before any gate game (no collision with 1,536 used seeds): identity butterfly (both sides)
+3158738676
+1842488670

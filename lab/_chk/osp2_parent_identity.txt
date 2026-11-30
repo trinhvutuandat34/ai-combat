@@ -1,0 +1,11 @@
+# OSP2 parent identity on the first registered R1 start from each of the ten generic families.
+lab/archetypes/a16/a16_lvl_2600_lead10.yaml 2695519889 blue perch_offense  # H
+lab/archetypes/a18/a18_lvl_1650_pure_g95.yaml 2593337450 blue perch_offense  # H
+lab/archetypes/a19/a19_hug_1800_a1400_g85.yaml 3506211814 blue perch_offense  # H
+lab/archetypes/a20/a20_lvl_1600_lead13.yaml 2532774571 blue perch_offense  # H
+lab/archetypes/a21/a21_lvl_2250_pure.yaml 3315757455 blue perch_offense  # H
+lab/archetypes/a22/a22_dsc_t25_h2200_lead12_g9.yaml 3772511796 blue perch_offense  # H
+lab/archetypes/a23/a23_dsc_t80_h2300_lag.yaml 1062140737 blue perch_offense  # H
+lab/archetypes/a24/a24_dsc_t15_h2700_pure_g95.yaml 1434565807 blue perch_offense  # H
+lab/archetypes/a25/a25_hug_2250_a1000_g9.yaml 3231381776 blue perch_offense  # H
+lab/archetypes/a26/a26_lvl_1700_pure.yaml 1220218697 blue perch_offense  # H

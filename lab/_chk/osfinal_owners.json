@@ -1,0 +1,22 @@
+{
+  "owners": {
+    "osb2w10": {
+      "path": "my_agents/_sweep/finals/osb2/osb2w10.yaml",
+      "children": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "region": "back_to_back",
+      "base": "my_agents/_checkpoints/osbv02.yaml"
+    }
+  },
+  "affected": [
+    "back_to_back"
+  ],
+  "references": [
+    "lab/results/osp7b2_final.jsonl",
+    "lab/results/osb2.jsonl"
+  ]
+}

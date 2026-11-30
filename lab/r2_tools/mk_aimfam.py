@@ -1,0 +1,100 @@
+"""STRONG-AIMER opponent family for the butterfly / head-on pass-1 window (lab weakness found 11-23: lab hard foes
+approach near-mirror, real strong aimers leave a lateral miss distance and keep rolling onto it).
+
+Each member = a mk_realfam style tree (deck / stall guards, defense, attack chase, press) with three nodes replaced or
+added, every parameter a uniform draw over the open DSL band (docs/REFERENCE.md), nothing fitted (rulebook 11):
+  turn-in  before T s and outside R ft: pure / lead / lag / rundown, own turn rate (g_burst, g_full) and aim offset,
+           so the paths meet off-mirror (lateral miss distance at the merge)
+  head-on  is_head_on + merged: lead or pure, regulate law (rolls onto the error, never mode stable)
+  gun      in_gun_envelope: pure + track_lock / lead + track_lock / stable
+  doctrine 0-3 genes from mutate.py (slant / initial pull / fighting speed / backoff / g_min)
+Styles are stratified (each turn-in, head-on and gun style equally often, independently shuffled).
+  python lab/r2_tools/mk_aimfam.py --seed 20261123 --n 48 --out lab/archetypes/sa1
+"""
+import argparse
+import hashlib
+import os
+import random
+import sys
+
+import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mk_realfam import ATTACK, DEFEND, ROOT, C, NOT, seq, styles, variant  # noqa: E402
+from mutate import GENES, draw  # noqa: E402
+
+TURNIN = ("pure", "lead", "lag", "rundown")
+HEADON = ("lead", "pure")
+GUN = ("track", "lead", "stable")
+
+
+def member(rng, name, att, dfn, ti, ho, gun):
+    t, p = variant(rng, name, att, dfn, "lead")
+    r = lambda a, b: int(round(rng.uniform(a, b) / 50.0) * 50)
+    q = dict(ti=ti, ti_s=rng.randint(12, 25), ti_rng=r(5000, 9000), ti_gb=round(rng.uniform(0.3, 1.0), 1),
+             ti_gf=rng.randint(20, 60), ti_aim=r(-2000, 1000), ho=ho, ho_hca=rng.choice([120, 130, 140, 150, 160]),
+             ho_rng=r(5000, 9000), ho_gf=rng.randint(20, 30), gun=gun, gun_rng=r(3000, 4500))
+    ti_act = dict(pursuit=ti, g_burst=q["ti_gb"], g_full_ata_deg=q["ti_gf"], aim_above_ft=q["ti_aim"], name=f"ti_{ti}")
+    if ti in ("lead", "rundown"):
+        q["ti_lead"] = ti_act["lead_time_s"] = round(rng.uniform(0.3, 2.0), 1)
+    elif ti == "lag":
+        q["ti_lag"] = ti_act["lag_dist_ft"] = r(500, 3000)
+    ho_act = dict(pursuit=ho, g_burst=1.0, g_full_ata_deg=q["ho_gf"], name=f"ho_{ho}")
+    if ho == "lead":
+        q["ho_lead"] = ho_act["lead_time_s"] = round(rng.uniform(0.2, 0.8), 1)
+        ho_act["aim_above_ft"] = 0
+    else:
+        q["ho_aim"] = ho_act["aim_above_ft"] = r(-300, 750)
+    if gun == "stable":
+        gun_act = dict(pursuit="pure", mode="stable", g_burst=1.0, aim_above_ft=0, name="gun_stable")
+    else:
+        q["trk_rng"], q["trk_ata"] = r(2000, 3000), rng.randint(15, 30)
+        gun_act = dict(pursuit="pure" if gun == "track" else "lead", g_burst=1.0, g_full_ata_deg=20, aim_above_ft=0, track_rng_ft=q["trk_rng"],
+                       track_ata_deg=q["trk_ata"], name=f"gun_{gun}")
+        if gun == "lead":
+            q["gun_lead"] = gun_act["lead_time_s"] = round(rng.uniform(0.1, 0.5), 1)
+    sel = t["selector"]  # [deck, stall, gun, ho, defense, (ovs), chase, press]
+    assert sel[3]["sequence"][-1]["action"]["name"] == "ho_lead"
+    sel[2] = seq(C("in_gun_envelope", range_ft=q["gun_rng"], ata_deg=30), action=gun_act)
+    sel[3] = seq(C("is_head_on", hca_deg=q["ho_hca"]), C("merged", range_ft=q["ho_rng"]), action=ho_act)
+    sel.insert(4, seq(NOT(C("elapsed", min_s=q["ti_s"])), NOT(C("merged", range_ft=q["ti_rng"])), action=ti_act))
+    d = {g: draw(rng, *GENES[g]) for g in rng.sample(sorted(GENES), rng.randint(0, 3))}  # bands keep lo <= hi
+    q["doctrine"] = d
+    p.pop("ho_lead", None)  # mk_realfam's head-on draw, replaced (q overrides ho / ho_rng / gun / gun_rng)
+    return ({"doctrine": d, **t} if d else t), {**p, **q}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, required=True)
+    ap.add_argument("--n", type=int, default=48)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    from aircombat.engine.factory import load_policy
+    rng = random.Random(a.seed)
+    os.makedirs(a.out, exist_ok=True)
+    tag = os.path.basename(a.out.rstrip("/"))
+    lines, man = [f"# strong-aimer family (lab/r2_tools/mk_aimfam.py --seed {a.seed}); group = TURNIN_HEADON_GUN"], []
+    plan = list(zip(styles(rng, a.n, [k for k, _ in ATTACK]), styles(rng, a.n, DEFEND), styles(rng, a.n, TURNIN),
+                    styles(rng, a.n, HEADON), styles(rng, a.n, GUN)))
+    for i, st in enumerate(plan):
+        stem = f"sa_{i + 1:02d}"
+        t, p = member(rng, f"StrongAim{tag}_{i + 1:02d}", *st)
+        path = os.path.join(a.out, stem + ".yaml")
+        if os.path.exists(path):
+            sys.exit(f"refusing to overwrite {path}")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(f"# GENERATED by lab/r2_tools/mk_aimfam.py --seed {a.seed} - style family member, not fitted\n")
+            f.write("# params: " + ", ".join(f"{k}={v}" for k, v in p.items()) + "\n")
+            yaml.safe_dump(t, f, sort_keys=False)
+        load_policy(path)
+        rel = os.path.relpath(path, ROOT).replace(chr(92), "/")
+        lines.append(f"{rel}  # {p['ti'].upper()}_{p['ho'].upper()}_{p['gun'].upper()}")
+        man.append(f"{hashlib.sha1(open(path, 'rb').read()).hexdigest()}  {stem}.yaml")
+    open(a.out.rstrip("/") + ".txt", "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
+    open(os.path.join(a.out, "MANIFEST.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(man) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

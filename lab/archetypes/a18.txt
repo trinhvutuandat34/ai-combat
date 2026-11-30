@@ -1,0 +1,9 @@
+# NX DEV low-fight family (lab/r2_tools/mk_nxfam.py)
+lab/archetypes/a18/a18_lvl_1450_lead09.yaml
+lab/archetypes/a18/a18_lvl_1650_pure_g95.yaml
+lab/archetypes/a18/a18_lvl_1950_lag_g9.yaml
+lab/archetypes/a18/a18_lvl_2150_lead06.yaml
+lab/archetypes/a18/a18_lvl_2850_pure.yaml
+lab/archetypes/a18/a18_lvl_1800_lead14.yaml
+lab/archetypes/a18/a18_hug_1600_a1100_g8.yaml
+lab/archetypes/a18/a18_hug_2350_a900_g9.yaml
