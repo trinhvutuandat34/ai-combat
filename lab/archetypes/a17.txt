@@ -1,0 +1,9 @@
+# PAT GATE held-out low family (lab/r2_tools/mk_a17.py): gate only
+lab/archetypes/a17/a17_hug_3400_a1300_g85.yaml
+lab/archetypes/a17/a17_hug_1900_a700_g9.yaml
+lab/archetypes/a17/a17_hug_2600_a1700_g75.yaml
+lab/archetypes/a17/a17_hug_3200_a1000_g95.yaml
+lab/archetypes/a17/a17_lvl_3300_lead08.yaml
+lab/archetypes/a17/a17_lvl_2700_pure_g8.yaml
+lab/archetypes/a17/a17_lvl_3500_lag.yaml
+lab/archetypes/a17/a17_lvl_2450_lead13.yaml

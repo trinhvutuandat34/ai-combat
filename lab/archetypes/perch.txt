@@ -1,0 +1,34 @@
+# Offense/defense ladder (2026-09-30): the league ladder (TOP/MID/LOW/LIN) + DIVE + the five training-centre red
+# stand-ins (RED: the only trees in the lab with purpose-built perch offense/defense branches) + ApexV14/V15 (LIN).
+# Use with lab/league.py --scenario perch_offense --scenario perch_defense.
+lab/archetypes/a1_noseon_b.yaml      # TOP
+lab/archetypes/a4_press_a.yaml       # TOP
+lab/archetypes/a4_press_b.yaml       # TOP
+lab/archetypes/a1_noseon_e.yaml      # MID
+lab/archetypes/a2_leadturn_a.yaml    # MID
+lab/archetypes/a2_leadturn_b.yaml    # MID
+lab/archetypes/a2_leadturn_c.yaml    # MID
+lab/archetypes/a4_press_c.yaml       # MID
+lab/archetypes/a4_press_d.yaml       # MID
+lab/archetypes/a1_noseon_a.yaml      # LOW
+lab/archetypes/a1_noseon_c.yaml      # LOW
+lab/archetypes/a1_noseon_d.yaml      # LOW
+lab/archetypes/a3_turnfight_a.yaml   # LOW
+lab/archetypes/a3_turnfight_b.yaml   # LOW
+examples/red_basic.yaml              # LOW
+examples/energy_fighter.yaml         # LOW
+examples/textbook_headon.yaml        # LOW
+examples/doctrine_regulator.yaml     # LOW
+examples/starter.yaml                # LOW
+my_agents/apex_v321_baseline_blackmamba.yaml  # LIN
+my_agents/SUBMIT_apex.yaml           # LIN
+my_agents/SUBMIT_apex_v12.yaml       # LIN
+lab/archetypes/a5_dive_b.yaml        # DIVE
+lab/archetypes/a5_dive_c.yaml        # DIVE
+my_agents/SUBMIT_apex_v14.yaml       # LIN
+my_agents/SUBMIT_apex_v15.yaml       # LIN
+lab/reds/red_adaptive_like_v4.yaml    # RED
+lab/reds/red_phangman_like_v4.yaml    # RED
+lab/reds/red_prime_like_v6b.yaml      # RED
+lab/reds/red_tactician_like_v8d.yaml  # RED
+lab/reds/red_tracker_like.yaml        # RED

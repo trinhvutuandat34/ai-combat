@@ -1,0 +1,19 @@
+{
+  "D:/ai-combat-sdk2/lab/r2_tools/osb2.py": "95001939c525d49569dbf6c1bf0108ddb0fb46adb92e936aa33437bb5fb4315d",
+  "my_agents/_checkpoints/osbv02.yaml": "9b2fe86f65379fd8c1c03d57a329ab7767c5fb6faa4a66b2f4786413cd8f0fa8",
+  "my_agents/_sweep/finals/osb2/osb2w01.yaml": "d4b33bf78acd24c91f3f3ff98aa2ab2660bc5c0f34d083103b27cfc8e7d5ef8d",
+  "my_agents/_sweep/finals/osb2/osb2w02.yaml": "9a960c7930a6818398d13b486b4b14f8f17a863c7fcba16b1a9caada4b3e5d5e",
+  "my_agents/_sweep/finals/osb2/osb2w03.yaml": "7fdb9ad026add628780aa2acdcfadc7cdb646cae19734e81c967f8d802cef0d9",
+  "my_agents/_sweep/finals/osb2/osb2w04.yaml": "c26744519688543731106b37216da6f93a6ca0e92af771fae80be8091aa7eed1",
+  "my_agents/_sweep/finals/osb2/osb2w05.yaml": "7ccb862b4b63b71ab3dea29138ea64477b89dfa202119c0d032f4db3fea5bc61",
+  "my_agents/_sweep/finals/osb2/osb2w06.yaml": "0bc60a712793d3245344d46392a2768d9e0b3746d446c71fff96a5a42f23b422",
+  "my_agents/_sweep/finals/osb2/osb2w07.yaml": "94f9796c84d53f316b593a9c91f8f3c81b9899cb420ca7e2660d7806a187d63f",
+  "my_agents/_sweep/finals/osb2/osb2w08.yaml": "04de89e1c6249fb729f019e934abb8f7f0d5822024b57941fa321cdbd7ed9a92",
+  "my_agents/_sweep/finals/osb2/osb2w09.yaml": "d15f83ac5f7cd42d1695f73cde6dae1421f72ee9d7a931cea321b025537d1bd6",
+  "my_agents/_sweep/finals/osb2/osb2w10.yaml": "e0490c097a81c9e00791cb8ed545df74803a6cb852a64c7c42b2c3d6409865fb",
+  "lab/_chk/osb2_r1.txt": "0789afd1457ee0474930154d1948be148ca1590b16f26dd1a6534d1066dd0313",
+  "lab/_chk/osb2_r2.txt": "0bc20bb2c3b0b699b0bba5d4470b7d854ea9e44af867aa5dc28307217585ddd9",
+  "lab/_chk/osb2_r3.txt": "267df07a6251ff4d53baae5b84398bd62bdf8e65fe1873e2fa0dccbf46d608fe",
+  "lab/_chk/osb2_val.txt": "3303cb37c7dc76dcf304ca7cafae9eea41fb8b194792b350b18e1f82adc1ca68",
+  "lab/_chk/osb2_gate.txt": "c2dd761480312ad823b02bf99fe5287841cde69d642b0b9d8678bf5572263a94"
+}

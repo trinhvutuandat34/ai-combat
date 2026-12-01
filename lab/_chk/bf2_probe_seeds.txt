@@ -1,0 +1,9 @@
+# BF2 REPRO / PROBE seeds (11-22, butterfly pass 2), random 202611221, drawn before any game (no collision with 1558 used seeds) - dev use
+4045426752
+2049232518
+2578702602
+1013476405
+3968674494
+4038105066
+3757319685
+1218629375

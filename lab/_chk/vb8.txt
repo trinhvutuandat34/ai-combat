@@ -1,0 +1,9 @@
+# R4 fresh broad-validation seeds (combo stage, 11-09); random 20261110, 2 per cell, unused; 11-08 reordered so every cell is played from both sides (side = index parity)
+2432258452
+3603350977
+1284918342
+747747907
+3082930909
+982152480
+3124084803
+2768671502

@@ -1,0 +1,5 @@
+# A10 extend-low reversers (11-22, butterfly pass 2; hand-built, not fitted)
+lab/archetypes/a10_extlo_a.yaml
+lab/archetypes/a10_extlo_b.yaml
+lab/archetypes/a10_extlo_c.yaml
+lab/archetypes/a10_exthi.yaml

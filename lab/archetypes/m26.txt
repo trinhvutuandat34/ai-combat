@@ -1,0 +1,9 @@
+# own-tree variant pool m26 (lab/r2_tools/mk_mir.py)
+lab/archetypes/m26/m26_f165.yaml
+lab/archetypes/m26/m26_f21_lo2.yaml
+lab/archetypes/m26/m26_f15_op4.yaml
+lab/archetypes/m26/m26_f25_pa2.yaml
+lab/archetypes/m26/m26_f15_lom2.yaml
+lab/archetypes/m26/m26_f185_ld8.yaml
+lab/archetypes/m26/m26_f175_oc0.yaml
+lab/archetypes/m26/m26_f23_op9.yaml

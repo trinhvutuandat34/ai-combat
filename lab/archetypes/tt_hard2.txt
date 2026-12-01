@@ -1,0 +1,17 @@
+# hardest 16 of lab/archetypes/tt_evo3.txt for c6_r4 (pick_hard.py, mean points then HP diff)
+lab/archetypes/tt_evo3/tt_05.yaml  # TT_PURE_NONE_LEVEL_DEFAULT
+lab/archetypes/tt_evo3/tt_12.yaml  # TT_PURE_RAISED_LEVEL_DEFAULT
+lab/archetypes/tt_evo3/tt_10.yaml  # TT_LEAD_RAISED_LEVEL_DEFAULT
+lab/archetypes/tt_evo3/tt_28.yaml  # TT_LEAD_RAISED_LEVEL_DEFAULT
+lab/archetypes/tt_evo3/tt_24.yaml  # TT_LEAD_RAISED_LEVEL_TIGHT
+lab/archetypes/tt_evo3/tt_13.yaml  # TT_PURE_RAISED_LEVEL_TIGHT
+lab/archetypes/tt_evo3/tt_19.yaml  # TT_LEAD_NONE_LEVEL_TIGHT
+lab/archetypes/tt_evo3/tt_26.yaml  # TT_PURE_RAISED_LEVEL_TIGHT
+lab/archetypes/tt_evo3/tt_22.yaml  # TT_PURE_NONE_LEVEL_DEFAULT
+lab/archetypes/tt_evo3/tt_27.yaml  # TT_LEAD_NONE_LEVEL_DEFAULT
+lab/archetypes/tt_evo3/tt_25.yaml  # TT_PURE_RAISED_LEVEL_DEFAULT
+lab/archetypes/tt_evo3/tt_02.yaml  # TT_LEAD_RAISED_LEVEL_TIGHT
+lab/archetypes/tt_evo3/tt_04.yaml  # TT_PURE_NONE_LEVEL_TIGHT
+lab/archetypes/tt_evo3/tt_11.yaml  # TT_PURE_NONE_LEVEL_DEFAULT
+lab/archetypes/tt_evo3/tt_07.yaml  # TT_LEAD_RAISED_LEVEL_DEFAULT
+lab/archetypes/tt_evo3/tt_17.yaml  # TT_PURE_NONE_LEVEL_DEFAULT

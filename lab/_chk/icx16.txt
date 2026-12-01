@@ -1,0 +1,17 @@
+# R4 IC-extremes panel (11-13, lab/R4_PLAN L8): per cell the seed nearest each (alt min/max, speed min/max) corner, random 20261115 scan of 40,000; fresh
+1634367624  # c0 15077 ft 420 kcas
+3485010972  # c0 15064 ft 450 kcas
+3129500292  # c0 19947 ft 420 kcas
+2901431804  # c0 19957 ft 450 kcas
+991310213  # c1 15033 ft 280 kcas
+3861438381  # c1 15033 ft 320 kcas
+3861241069  # c1 19968 ft 280 kcas
+3437404977  # c1 19972 ft 320 kcas
+2760123530  # c2 6017 ft 420 kcas
+4034269742  # c2 6023 ft 450 kcas
+1943048186  # c2 8994 ft 420 kcas
+2457650402  # c2 8966 ft 450 kcas
+1301356971  # c3 6020 ft 280 kcas
+3312504623  # c3 6049 ft 320 kcas
+643320963  # c3 8995 ft 280 kcas
+2879355255  # c3 8946 ft 320 kcas

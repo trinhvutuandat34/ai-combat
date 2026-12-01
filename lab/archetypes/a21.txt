@@ -1,0 +1,9 @@
+# NX2 FINAL held-out low family (lab/r2_tools/mk_a21.py): final only
+lab/archetypes/a21/a21_lvl_1500_pure_g9.yaml
+lab/archetypes/a21/a21_lvl_1750_lead10_g85.yaml
+lab/archetypes/a21/a21_lvl_2050_lag_g95.yaml
+lab/archetypes/a21/a21_lvl_2250_pure.yaml
+lab/archetypes/a21/a21_lvl_2650_lead12.yaml
+lab/archetypes/a21/a21_lvl_1650_lead05_g8.yaml
+lab/archetypes/a21/a21_hug_1750_a1300_g9.yaml
+lab/archetypes/a21/a21_hug_2450_a1100_g8.yaml

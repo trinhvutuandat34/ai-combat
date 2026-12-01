@@ -1,0 +1,3 @@
+lab/archetypes/a7_diverun_a.yaml
+lab/archetypes/a7_diverun_b.yaml
+lab/archetypes/a7_diverun_c.yaml

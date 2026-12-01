@@ -1,0 +1,17 @@
+# hardest 16 of lab/archetypes/scan2.txt for os1f_xp19 (scan2read.py = pick_hard.py rule, mean points then HP diff)
+lab/archetypes/scan2_vreact/vreact_01.yaml  # VREACT_FOLLOW_RF
+lab/archetypes/scan2_bfadv/adv_05.yaml  # ADV_STABLE_AB_CLIMB
+lab/archetypes/scan2_rf/rf_08.yaml  # AB_CAP_EXTEND
+lab/archetypes/scan2_rf/rf_14.yaml  # AB_FULL_EXTEND
+lab/archetypes/scan2_bfadv/adv_04.yaml  # ADV_STABLE_DIRECT_LEAD
+lab/archetypes/scan2_rl/rlf_11.yaml  # RLFAM zoom gun=track cap=517
+lab/archetypes/scan2_rf/rf_06.yaml  # AB_CAP_DIVE
+lab/archetypes/scan2_bfadv/adv_12.yaml  # ADV_STABLE_HIGH_NONE
+lab/archetypes/scan2_abt/abt_06.yaml  # ABT_LEVEL_ADV
+lab/archetypes/scan2_b2b/bb_07.yaml  # BB_DOWN_NONE_TRADE_PHASED
+lab/archetypes/scan2_roll/roll_03.yaml  # ROLL_DOWN_RF
+lab/archetypes/scan2_rf/rf_18.yaml  # PRESS_BREAK
+lab/archetypes/scan2_rf/rf_20.yaml  # PRESS_ZOOM
+lab/archetypes/scan2_abt/abt_02.yaml  # ABT_LEVEL_RF
+lab/archetypes/scan2_tt/tt_10.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/scan2_rl/rlf_07.yaml  # RLFAM break gun=stable cap=500

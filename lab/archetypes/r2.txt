@@ -1,0 +1,4 @@
+lab/archetypes/r2/x1_press_ext_run.yaml
+lab/archetypes/r2/x2_runner.yaml
+lab/archetypes/r2/x3_press_rundown.yaml
+lab/archetypes/r2/x4_press_run.yaml

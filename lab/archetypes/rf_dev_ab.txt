@@ -1,0 +1,25 @@
+# rf_dev afterburner attack styles only (AB_CAP_*, AB_FULL_*) - gated changes leave press games identical
+lab/archetypes/rf_dev/rf_01.yaml  # AB_FULL_ZOOM
+lab/archetypes/rf_dev/rf_02.yaml  # AB_CAP_DIVE
+lab/archetypes/rf_dev/rf_03.yaml  # AB_CAP_DIVE
+lab/archetypes/rf_dev/rf_04.yaml  # AB_CAP_EXTEND
+lab/archetypes/rf_dev/rf_05.yaml  # AB_CAP_ZOOM
+lab/archetypes/rf_dev/rf_06.yaml  # AB_CAP_DIVE
+lab/archetypes/rf_dev/rf_07.yaml  # AB_FULL_EXTEND
+lab/archetypes/rf_dev/rf_08.yaml  # AB_FULL_BREAK
+lab/archetypes/rf_dev/rf_10.yaml  # AB_FULL_EXTEND
+lab/archetypes/rf_dev/rf_11.yaml  # AB_FULL_DIVE
+lab/archetypes/rf_dev/rf_13.yaml  # AB_CAP_BREAK
+lab/archetypes/rf_dev/rf_16.yaml  # AB_FULL_DIVE
+lab/archetypes/rf_dev/rf_18.yaml  # AB_FULL_BREAK
+lab/archetypes/rf_dev/rf_22.yaml  # AB_FULL_ZOOM
+lab/archetypes/rf_dev/rf_24.yaml  # AB_CAP_BREAK
+lab/archetypes/rf_dev/rf_25.yaml  # AB_FULL_ZOOM
+lab/archetypes/rf_dev/rf_26.yaml  # AB_CAP_DIVE
+lab/archetypes/rf_dev/rf_27.yaml  # AB_CAP_DIVE
+lab/archetypes/rf_dev/rf_28.yaml  # AB_CAP_BREAK
+lab/archetypes/rf_dev/rf_29.yaml  # AB_FULL_EXTEND
+lab/archetypes/rf_dev/rf_30.yaml  # AB_CAP_ZOOM
+lab/archetypes/rf_dev/rf_31.yaml  # AB_CAP_DIVE
+lab/archetypes/rf_dev/rf_34.yaml  # AB_FULL_ZOOM
+lab/archetypes/rf_dev/rf_36.yaml  # AB_FULL_ZOOM

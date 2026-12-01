@@ -1,0 +1,9 @@
+# HH hold-high b2b fighter family hh2 (lab/r2_tools/mk_hhfam.py)
+lab/archetypes/hh2/hh2_a10_t8_v380.yaml
+lab/archetypes/hh2/hh2_a15_t9_v400.yaml
+lab/archetypes/hh2/hh2_a05_t7_v360.yaml
+lab/archetypes/hh2/hh2_a20_t10_v390.yaml
+lab/archetypes/hh2/hh2_a10_t6_v420.yaml
+lab/archetypes/hh2/hh2_a15_t8_v370.yaml
+lab/archetypes/hh2/hh2_a00_t9_v400.yaml
+lab/archetypes/hh2/hh2_a25_t7_v380.yaml

@@ -1,0 +1,7 @@
+# RX2 dev seeds (lab/results/p1a_study/newseeds.py 11231 6), lab/FINALS_PLAN.md 11-22 RX2
+1641455723
+42039595
+4288693134
+3164926207
+4081043288
+612820724

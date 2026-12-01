@@ -1,0 +1,12 @@
+lab/archetypes/bf9_v/bf_01.yaml  # BF_OBLIQUE_PRECISE_NONE
+lab/archetypes/bf9_v/bf_15.yaml  # BF_DIRECT_PRECISE_NONE
+lab/archetypes/bf9_v/bf_29.yaml  # BF_OBLIQUE_PRECISE_NONE
+lab/archetypes/rf9_v/rf_07.yaml  # AB_FULL_DIVE
+lab/archetypes/rf9_v/rf_21.yaml  # AB_CAP_EXTEND
+lab/archetypes/rf9_v/rf_35.yaml  # PRESS_EXTEND
+lab/archetypes/adv9_v/adv_13.yaml  # ADV_STABLE_LOW_CLIMB
+lab/archetypes/mut9_v/mut_03.yaml  # MUT
+lab/archetypes/mx10/mx_01.yaml  # MX_C23_DL2DN
+lab/archetypes/mx10/mx_15.yaml  # MX_MX_04
+lab/archetypes/mx10/mx_29.yaml  # MX_C24_DL1LO
+lab/archetypes/mx10/mx_43.yaml  # MX_C29_RFX3

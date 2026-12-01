@@ -1,0 +1,25 @@
+# deck fighters (lab/r2_tools/mk_bfdeck.py --seed 20261173); group = DECK_TURNIN
+lab/archetypes/deck_test/deck_01.yaml  # DECK_OBLIQUE
+lab/archetypes/deck_test/deck_02.yaml  # DECK_OBLIQUE
+lab/archetypes/deck_test/deck_03.yaml  # DECK_OBLIQUE
+lab/archetypes/deck_test/deck_04.yaml  # DECK_DIRECT
+lab/archetypes/deck_test/deck_05.yaml  # DECK_DENY
+lab/archetypes/deck_test/deck_06.yaml  # DECK_DENY
+lab/archetypes/deck_test/deck_07.yaml  # DECK_DENY
+lab/archetypes/deck_test/deck_08.yaml  # DECK_OBLIQUE
+lab/archetypes/deck_test/deck_09.yaml  # DECK_OBLIQUE
+lab/archetypes/deck_test/deck_10.yaml  # DECK_OBLIQUE
+lab/archetypes/deck_test/deck_11.yaml  # DECK_DIRECT
+lab/archetypes/deck_test/deck_12.yaml  # DECK_OBLIQUE
+lab/archetypes/deck_test/deck_13.yaml  # DECK_DIRECT
+lab/archetypes/deck_test/deck_14.yaml  # DECK_DIRECT
+lab/archetypes/deck_test/deck_15.yaml  # DECK_DIRECT
+lab/archetypes/deck_test/deck_16.yaml  # DECK_OBLIQUE
+lab/archetypes/deck_test/deck_17.yaml  # DECK_DIRECT
+lab/archetypes/deck_test/deck_18.yaml  # DECK_DENY
+lab/archetypes/deck_test/deck_19.yaml  # DECK_DENY
+lab/archetypes/deck_test/deck_20.yaml  # DECK_DIRECT
+lab/archetypes/deck_test/deck_21.yaml  # DECK_DENY
+lab/archetypes/deck_test/deck_22.yaml  # DECK_DENY
+lab/archetypes/deck_test/deck_23.yaml  # DECK_DIRECT
+lab/archetypes/deck_test/deck_24.yaml  # DECK_DENY

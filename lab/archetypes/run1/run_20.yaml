@@ -1,0 +1,179 @@
+# RUN_BF_05_T80_CLIMB: lab/archetypes/bf7_v/bf_05.yaml + extend after the first merge until 80 s, aim 4000 ft above
+agent_name: RUN_BF_05_T80_CLIMB
+selector:
+- sequence:
+  - commit:
+      name: run_merged
+      duration_s: 300.0
+      cooldown_s: 0.0
+      child:
+        sequence:
+        - condition:
+            name: merged
+            range_ft: 800
+        - action:
+            pursuit: pure
+            name: run_flag
+  - inverter:
+      condition:
+        name: elapsed
+        min_s: 80.0
+  - action:
+      pursuit: extend
+      aim_above_ft: 4000
+      name: run_away
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 4000
+      lookahead_s: 4.9
+  - action:
+      pursuit: pure
+      g_burst: 0.8
+      aim_above_ft: 4000
+      name: deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 150
+  - action:
+      pursuit: lag
+      lag_dist_ft: 1500
+      aim_above_ft: -1500
+      g_burst: 0.0
+      name: stall
+- sequence:
+  - inverter:
+      condition:
+        name: elapsed
+        min_s: 2.0
+  - action:
+      pursuit: extend
+      aim_above_ft: 0
+      name: bf_ti_delay
+- sequence:
+  - condition:
+      name: elapsed
+      min_s: 180
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3350
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track
+- sequence:
+  - condition:
+      name: elapsed
+      min_s: 60
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3350
+      ata_deg: 20
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3350
+      ata_deg: 10
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      aim_above_ft: 0
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track
+- sequence:
+  - condition:
+      name: elapsed
+      min_s: 150
+  - inverter:
+      condition:
+        name: above_fighting_speed
+        kcas: 550
+  - action:
+      pursuit: rundown
+      g_burst: 1.0
+      g_full_ata_deg: 25
+      aim_above_ft: 0
+      name: bf_late_press
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 120
+  - condition:
+      name: merged
+      range_ft: 7500
+  - action:
+      pursuit: pure
+      g_burst: 1.0
+      g_full_ata_deg: 29
+      aim_above_ft: 150
+      name: ho_aimoff
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 120
+  - condition:
+      name: nose_far
+      ata_deg: 120
+  - condition:
+      name: merged
+      range_ft: 6400
+  - action:
+      pursuit: rundown
+      g_burst: 1.0
+      aim_above_ft: 4350
+      name: def_zoom
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 60
+  - condition:
+      name: overshoot_risk
+      closure_fps: 150
+      range_ft: 2000
+  - action:
+      pursuit: lag
+      mode: control_zone
+      cz_range_ft: 2000
+      lag_dist_ft: 1500
+      aim_above_ft: 0
+      name: ovs
+- sequence:
+  - condition:
+      name: behind_foe
+      aspect_deg: 90
+  - inverter:
+      condition:
+        name: merged
+        range_ft: 3000
+  - inverter:
+      condition:
+        name: above_fighting_speed
+        kcas: 600
+  - action:
+      pursuit: rundown
+      g_burst: 1.0
+      g_full_ata_deg: 29
+      aim_above_ft: -1400
+      name: ab_chase
+- action:
+    pursuit: pure
+    g_burst: 1.0
+    g_full_ata_deg: 29
+    aim_above_ft: -200
+    name: press

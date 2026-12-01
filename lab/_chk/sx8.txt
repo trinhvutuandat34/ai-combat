@@ -1,0 +1,9 @@
+# R4 SDK-sample sanity seeds (report-only check, not a selection pool); random 20261109, 2 per cell, unused; 11-08 reordered so every cell is played from both sides (side = index parity)
+788863336
+204469041
+2103718206
+1594969415
+35058613
+1246176448
+2000363567
+2659011722

@@ -1,0 +1,7 @@
+# RX2 held-out low-fight family (lab/r2_tools/mk_a13.py): gate only
+lab/archetypes/a13/a13_lvl_1500_pure.yaml
+lab/archetypes/a13/a13_lvl_2000_lag.yaml
+lab/archetypes/a13/a13_lvl_2000_lead.yaml
+lab/archetypes/a13/a13_lvl_2700_pure.yaml
+lab/archetypes/a13/a13_hug_1900.yaml
+lab/archetypes/a13/a13_hug_2700.yaml

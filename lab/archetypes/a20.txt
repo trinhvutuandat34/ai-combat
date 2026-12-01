@@ -1,0 +1,9 @@
+# NX FINAL low-fight family (lab/r2_tools/mk_nxfam.py)
+lab/archetypes/a20/a20_lvl_1600_lead13.yaml
+lab/archetypes/a20/a20_lvl_1900_pure.yaml
+lab/archetypes/a20/a20_lvl_2100_lag_g85.yaml
+lab/archetypes/a20/a20_lvl_2400_lead08.yaml
+lab/archetypes/a20/a20_lvl_2750_pure_g9.yaml
+lab/archetypes/a20/a20_lvl_1550_lag.yaml
+lab/archetypes/a20/a20_hug_2000_a1000_g85.yaml
+lab/archetypes/a20/a20_hug_2900_a1200_g8.yaml

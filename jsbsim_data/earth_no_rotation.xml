@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- 대회 지구: JSBSim 기본 지구(WGS84 장·단반경, GM, J2)와 같고 자전율만 0 (2026-11-12, v3.13.0).
+     같은 값에 자전율 7.292115e-5 를 넣으면 행성 파일 없는 기본 상태와 트림·궤적이 비트 일치한다.
+     F16Plant 가 load_model 전에 읽는다 — aircombat/fdm/plant.py PLANET_FILE. -->
+<planet name="Earth (no rotation)">
+  <semimajor_axis unit="FT"> 20925646.32546 </semimajor_axis>
+  <semiminor_axis unit="FT"> 20855486.5951 </semiminor_axis>
+  <rotation_rate unit="RAD/SEC"> 0.0 </rotation_rate>
+  <GM unit="FT3/SEC2"> 14.0764417572E15 </GM>
+  <J2> 1.08262982E-03 </J2>
+</planet>

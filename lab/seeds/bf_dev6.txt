@@ -1,0 +1,7 @@
+# butterfly dev seeds: first 6 of random.Random(20261021).randint(0, 2**32-1), verified unused in lab/seeds (2026-10-21)
+1637115724  # alt 15954 ft, 425 KCAS, gap 10569 ft, psi 43/313
+2762119458  # alt 16674 ft, 448 KCAS, gap 9192 ft, psi 198/108
+2069550282  # alt 17778 ft, 430 KCAS, gap 11316 ft, psi 69/339
+1742362918  # alt 16491 ft, 433 KCAS, gap 9381 ft, psi 278/188
+3901614999  # alt 18671 ft, 443 KCAS, gap 7403 ft, psi 157/67
+77890850  # alt 15195 ft, 446 KCAS, gap 7205 ft, psi 343/253

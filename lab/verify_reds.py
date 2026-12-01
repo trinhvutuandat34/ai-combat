@@ -80,7 +80,7 @@ def _run(job):
         sys.path.insert(0, ROOT)
         from aircombat.engine.factory import load_policy, make_pilot
         from aircombat.engine.match import Match
-        from aircombat.engine.scenarios import initial_conditions
+        from aircombat.engine.scenarios import initial_conditions, wez_profile
 
         ic = initial_conditions(scenario, seed=seed)
 
@@ -93,7 +93,7 @@ def _run(job):
         with contextlib.redirect_stdout(io.StringIO()):
             m = Match(mk("Blue", blue, ic["blue"]), mk("Red", red, ic["red"]),
                       duration_s=300.0, acmi_path=acmi, progress=False,
-                      wall_limit_s=1.0e6)
+                      wall_limit_s=1.0e6, wez=wez_profile(scenario))
             res = m.run()
         wez = res.wez_time or {}
         return dict(red=red, scenario=scenario, acmi=acmi, condition=res.condition,

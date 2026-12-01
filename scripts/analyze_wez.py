@@ -25,6 +25,7 @@ import numpy as np
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from aircombat.geometry.units import WEZ_ATA_TIERS
 from aircombat.control.limiter import G_FT_S2
+from aircombat.tactics.policy import EXTEND_LIMIT_S
 # 파서·시계열 유도·공통 헬퍼의 정본은 aircombat.debrief.trace 로 승격됨
 # (replay_debrief 의 디브리프 6패널과 공유). 여기선 import 만 한다.
 from aircombat.debrief.trace import (
@@ -55,8 +56,11 @@ def make_wez_plot(sides, events, out_png, show):
                label=f"WEZ 사거리 {WEZ_MIN_FT:.0f}–{WEZ_MAX_FT:.0f} ft")
     ax.plot(blue.t, blue.dist, color=C_BLUE, lw=1.5)   # 거리는 상호적 — 한 선
     ax.set_title("거리 (기체 간 사거리)")
-    ax.set_xlabel("시간 [s]"); ax.set_ylabel("거리 [ft]")
-    ax.set_ylim(0, min(np.nanmax(blue.dist) if blue.dist.size else 1e4, 12000))
+    ax.set_xlabel("시간 [s]"); ax.set_ylabel("거리 [ft, 로그]")
+    # 천장 금지 — replay_debrief 거리 패널과 같은 이유로 로그 축
+    ax.set_yscale("log")
+    ax.set_ylim(100, None)
+    ax.yaxis.set_major_formatter("{x:,.0f}")
     ax.legend(loc="upper right", fontsize=8)
 
     # (2) ATA vs 시간 — tier 경계선 + InWEZ 음영
@@ -286,6 +290,16 @@ def make_tactics_plot(sides, events, out_png, show):
     plt.close(fig)
 
 
+def extend_usage(s) -> str:
+    """이 경기에서 쓴 extend 시간 (룰북 §10.4). 프레임 시각의 간격을 더한다 — ACMI 시각은
+    0.01초로 반올림돼 공식 30Hz 파일의 중앙값 간격이 0.03초라, 프레임 수에 곱하면 10% 짧다.
+    사이트에서 받은 파일의 상대 기체에는 L1 이 없다 — 0초가 아니라 알 수 없는 것이다."""
+    if not np.any(s.pursuit != ""):
+        return "기록 없음"
+    used = round(float(np.diff(s.t)[s.pursuit[:-1] == "extend"].sum()))
+    return f"{used}s / {EXTEND_LIMIT_S:.0f}s" + (" (소진)" if used >= EXTEND_LIMIT_S else "")
+
+
 def summarize(sides, opps, gf) -> None:
     """콘솔 요약: WEZ 만족·근접도·데미지 + G 기회 후보 구간.
 
@@ -296,8 +310,8 @@ def summarize(sides, opps, gf) -> None:
     if blue.t.size < 2:
         print("  (샘플 부족 — log_hz=0 매치이거나 파싱 실패)")
         return
-    dt = float(np.median(np.diff(blue.t)))
     total_t = blue.t[-1] - blue.t[0]
+    dt = total_t / (blue.t.size - 1)   # 중앙값은 안 된다 — extend_usage 의 설명과 같은 이유
     print(f"  총 교전 시간 {total_t:.1f}s  (샘플 {blue.t.size}개, dt≈{dt:.3f}s)")
     if gf is not None:
         print(f"  구조적 G 마진: 명령 G ≈ {gf:.2f}×Gavail (g_fraction 백오프 — "
@@ -333,6 +347,7 @@ def summarize(sides, opps, gf) -> None:
         print(f"    ATA tier 점유[s]         : " +
               "  ".join(f"{k} {v:.1f}" for k, v in tier_time.items()))
         print(f"    가한 데미지 (상대 HP감소) : {hp_dealt:5.1f} HP")
+        print(f"    extend 누적               : {extend_usage(shooter)}")
 
         ops = opps[shooter.color]
         if not shooter.has_energy:
@@ -351,6 +366,9 @@ def summarize(sides, opps, gf) -> None:
 
 
 def main() -> int:
+    # run_match --analyze 는 자식의 출력을 UTF-8 로 못박는다. 직접 실행은 콘솔이 아니면(리다이렉트·
+    # Git Bash) 한글 Windows 의 cp949 라 요약 첫 줄의 '≈' 에서 죽는다.
+    sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Gun WEZ 교전 분석 (ACMI → 그래프+통계)")
     ap.add_argument("acmi", nargs="+", help="분석할 .acmi 파일(들)")
     ap.add_argument("--show", action="store_true", help="그래프 창도 표시")

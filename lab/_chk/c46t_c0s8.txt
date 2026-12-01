@@ -1,0 +1,9 @@
+# R4 cycle 46 blind c0 seeds (c46t_c0s8.txt, 11-15); random 20261123, 8 fresh c0 seeds (seed % 4 == 0), not in any lab/_chk file
+4143636392
+2121129192
+744720528
+798359652
+317149052
+2803004768
+3123568260
+228033216

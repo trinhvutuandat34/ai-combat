@@ -1,0 +1,13 @@
+# PAT4 micro cells (design data: PAT3 crash panel + pat3_probe down flips; lab/FINALS_PLAN.md 11-25 07:16)
+lab/archetypes/a14/a14_lvl_1900_lead05.yaml 2265951494 blue perch_offense
+lab/archetypes/adv9_v/adv_21.yaml 489272117 blue perch_offense
+lab/archetypes/deck_test/deck_14.yaml 1980493946 blue perch_offense
+lab/archetypes/deck_test/deck_20.yaml 1980493946 blue perch_offense
+lab/archetypes/deck_val/deck_01.yaml 3355986337 blue perch_offense
+lab/archetypes/deck_val/deck_08.yaml 3355986337 blue perch_offense
+lab/archetypes/deck_val/deck_17.yaml 3355986337 blue perch_offense
+lab/archetypes/deck_val/deck_21.yaml 916747919 blue perch_offense
+lab/archetypes/deck_val/deck_23.yaml 916747919 blue perch_offense
+lab/archetypes/pda3/mx_49.yaml 2618001590 blue perch_offense
+lab/archetypes/pda3/mx_49.yaml 597654293 blue perch_offense
+lab/archetypes/pda3/mx_52.yaml 597654293 blue perch_offense

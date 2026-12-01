@@ -1,0 +1,5 @@
+# adversarial pure trackers (lab/r2_tools/mk_bfadv.py --seed 261129642); group = ADV_GUN_TURNIN_POST
+lab/archetypes/bflevelstable_fresh_adv/adv_01.yaml  # ADV_TRACK_DIRECT_NONE
+lab/archetypes/bflevelstable_fresh_adv/adv_02.yaml  # ADV_TRACK_LOW_CLIMB
+lab/archetypes/bflevelstable_fresh_adv/adv_03.yaml  # ADV_STABLE_AB_LEAD
+lab/archetypes/bflevelstable_fresh_adv/adv_04.yaml  # ADV_STABLE_HIGH_SLICE

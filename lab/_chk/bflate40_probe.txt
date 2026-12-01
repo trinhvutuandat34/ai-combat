@@ -1,0 +1,2 @@
+lab/archetypes/osd_final_rf/rf_06.yaml 1253148974 blue butterfly
+lab/archetypes/osd_final_rf/rf_06.yaml 1253148974 red butterfly

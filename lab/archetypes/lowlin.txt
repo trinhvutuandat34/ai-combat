@@ -1,0 +1,13 @@
+lab/archetypes/a1_noseon_a.yaml      # LOW
+lab/archetypes/a1_noseon_c.yaml      # LOW
+lab/archetypes/a1_noseon_d.yaml      # LOW
+lab/archetypes/a3_turnfight_a.yaml   # LOW
+lab/archetypes/a3_turnfight_b.yaml   # LOW
+examples/red_basic.yaml              # LOW
+examples/energy_fighter.yaml         # LOW
+examples/textbook_headon.yaml        # LOW
+examples/doctrine_regulator.yaml     # LOW
+examples/starter.yaml                # LOW
+my_agents/apex_v321_baseline_blackmamba.yaml  # LIN
+my_agents/SUBMIT_apex.yaml           # LIN
+my_agents/SUBMIT_apex_v12.yaml       # LIN

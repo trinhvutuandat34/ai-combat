@@ -1,0 +1,4 @@
+# E0 single-action probe (SDK behaviour check)
+agent_name: a_lead
+selector:
+  - action: {pursuit: lead, name: lead}

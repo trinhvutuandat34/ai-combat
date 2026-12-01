@@ -1,0 +1,50 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261060, family leadturn) - FINAL evaluation only, never tune on it.
+agent_name: UnseenLeadturn2
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 3700
+      lookahead_s: 0.0
+  - action:
+      pursuit: pure
+      g_burst: 0.61
+      aim_above_ft: 3000
+      name: recover_deck
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 152
+  - action:
+      pursuit: lead
+      g_burst: 0.7
+      name: headon
+      lead_time_s: 0.6
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 0.69
+      g_full_ata_deg: 45
+      aim_above_ft: 150
+      track_rng_ft: 2500
+      track_ata_deg: 20
+      name: gun
+- sequence:
+  - condition:
+      name: two_circle
+  - action:
+      pursuit: lag
+      g_burst: 0.79
+      g_full_ata_deg: 20
+      name: circle
+- action:
+    name: chase
+    pursuit: lead
+    lead_time_s: 1.3
+    g_burst: 0.87
+    g_full_ata_deg: 28
+    aim_above_ft: 300

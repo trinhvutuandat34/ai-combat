@@ -1,0 +1,25 @@
+# adversarial pure trackers (lab/r2_tools/mk_bfadv.py --seed 20261151); group = ADV_GUN_TURNIN_POST
+lab/archetypes/adv2_val/adv_01.yaml  # ADV_STABLE_LOW_CLIMB
+lab/archetypes/adv2_val/adv_02.yaml  # ADV_STABLE_HIGH_LEAD
+lab/archetypes/adv2_val/adv_03.yaml  # ADV_TRACK_AB_LEAD
+lab/archetypes/adv2_val/adv_04.yaml  # ADV_STABLE_LOW_LEAD
+lab/archetypes/adv2_val/adv_05.yaml  # ADV_TRACK_LOW_SLICE
+lab/archetypes/adv2_val/adv_06.yaml  # ADV_TRACK_LOW_SLICE
+lab/archetypes/adv2_val/adv_07.yaml  # ADV_TRACK_HIGH_NONE
+lab/archetypes/adv2_val/adv_08.yaml  # ADV_STABLE_AB_SLICE
+lab/archetypes/adv2_val/adv_09.yaml  # ADV_STABLE_AB_CLIMB
+lab/archetypes/adv2_val/adv_10.yaml  # ADV_STABLE_HIGH_SLICE
+lab/archetypes/adv2_val/adv_11.yaml  # ADV_TRACK_DIRECT_CLIMB
+lab/archetypes/adv2_val/adv_12.yaml  # ADV_TRACK_DIRECT_CLIMB
+lab/archetypes/adv2_val/adv_13.yaml  # ADV_TRACK_AB_LEAD
+lab/archetypes/adv2_val/adv_14.yaml  # ADV_STABLE_DIRECT_SLICE
+lab/archetypes/adv2_val/adv_15.yaml  # ADV_TRACK_HIGH_CLIMB
+lab/archetypes/adv2_val/adv_16.yaml  # ADV_TRACK_AB_LEAD
+lab/archetypes/adv2_val/adv_17.yaml  # ADV_TRACK_LOW_NONE
+lab/archetypes/adv2_val/adv_18.yaml  # ADV_STABLE_HIGH_NONE
+lab/archetypes/adv2_val/adv_19.yaml  # ADV_TRACK_DIRECT_LEAD
+lab/archetypes/adv2_val/adv_20.yaml  # ADV_STABLE_HIGH_CLIMB
+lab/archetypes/adv2_val/adv_21.yaml  # ADV_STABLE_DIRECT_NONE
+lab/archetypes/adv2_val/adv_22.yaml  # ADV_STABLE_AB_NONE
+lab/archetypes/adv2_val/adv_23.yaml  # ADV_TRACK_DIRECT_NONE
+lab/archetypes/adv2_val/adv_24.yaml  # ADV_STABLE_LOW_SLICE

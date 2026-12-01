@@ -1,0 +1,5 @@
+# RC2 GATE (11-21 08:52), random 202611214 (draw order), drawn after D and before any gate game (no collision with 1,536 used seeds): identity back_to_back, first of each seed % 4 cell among the rest (2, 0, 3, 1)
+3849407842
+2821614196
+3323011127
+1269965273

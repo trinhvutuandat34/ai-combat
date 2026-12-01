@@ -1,0 +1,9 @@
+# R4 cycle 44 boundary c2 seeds (c2b8.txt, 11-14); random 20261121, 8 fresh c2 starts 6,200-6,400 ft (+-4), side by index parity (4 blue / 4 red); the twin must play exactly like the pick
+2664996574  # c2 6287 ft
+1981380830  # c2 6242 ft
+2232631294  # c2 6280 ft
+441399494  # c2 6267 ft
+1690065730  # c2 6241 ft
+2911413950  # c2 6360 ft
+3413332966  # c2 6348 ft
+3318894318  # c2 6382 ft

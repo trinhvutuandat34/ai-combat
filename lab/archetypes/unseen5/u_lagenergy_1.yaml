@@ -1,0 +1,71 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261040, family lagenergy) - FINAL evaluation only, never tune on it.
+agent_name: UnseenLagenergy1
+doctrine:
+  fighting_kts_hi: 365
+  corner_kcas_lo: 403
+  corner_kcas_hi: 437
+  initial_pull_g: 7
+  g_fraction: 0.93
+  initial_pull_aspect_deg: 149
+  fighting_kts_lo: 325
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 5400
+      lookahead_s: 0.0
+  - action:
+      pursuit: pure
+      g_burst: 0.76
+      aim_above_ft: 3500
+      name: recover_deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 219
+  - action:
+      pursuit: lag
+      g_burst: 0.0
+      aim_above_ft: -1600
+      name: regain_speed
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 0.87
+      g_full_ata_deg: 25
+      aim_above_ft: 150
+      track_rng_ft: 2500
+      track_ata_deg: 30
+      name: gun
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 121
+  - action:
+      pursuit: pure
+      g_burst: 0.63
+      name: headon
+      aim_above_ft: 150
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 149
+  - condition:
+      name: merged
+      range_ft: 4600
+  - action:
+      pursuit: pure
+      g_burst: 0.84
+      g_full_ata_deg: 68
+      aim_above_ft: -900
+      name: defend
+- action:
+    name: chase
+    pursuit: lag
+    lag_dist_ft: 1800
+    g_burst: 0.47
+    g_full_ata_deg: 51

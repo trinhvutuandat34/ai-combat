@@ -1,0 +1,9 @@
+# stalemate study dev (11-20 23:55), random 202611204, no collision with lab/_chk, lab/seeds, lab/**/*.txt, lab/results
+579103711
+3414913792
+1061917141
+150426042
+1498172176
+1994993607
+2839403294
+2229583554

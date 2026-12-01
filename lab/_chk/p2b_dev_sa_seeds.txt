@@ -1,0 +1,9 @@
+# P2B DEV D1 strong aimers sa1, back_to_back seeds, 2 per energy cell (seed % 4) (newseeds.py salt 11243, first draws per cell in draw order; drawn 11-24 before the p2b probe read)
+3411024195
+3025552160
+4244532710
+3339083417
+2487023633
+2853200055
+1644307960
+3144276418

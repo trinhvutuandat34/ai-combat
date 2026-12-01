@@ -1,0 +1,8 @@
+# Round-2 probe archetype (v3.8.0 extend/rundown) - GENERIC, hand-built from the 2026-10-03 notice snippet + a4_press_a. NOT replay-fitted.
+# Style: pure runner - extend always (AB), shallow dive
+agent_name: X2Runner
+selector:
+  - sequence:
+      - condition: {name: low_altitude, floor_ft: 4500, lookahead_s: 3.0}
+      - action: {pursuit: pure, g_burst: 0.8, aim_above_ft: 4000, name: recover_altitude}
+  - action: {pursuit: extend, aim_above_ft: -500, name: run_away}

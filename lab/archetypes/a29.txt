@@ -1,0 +1,9 @@
+# XB2 low family a29 (lab/r2_tools/mk_lopool.py)
+lab/archetypes/a29/a29_lvl_2550_pure_g95.yaml
+lab/archetypes/a29/a29_lvl_2750_lead07_g9.yaml
+lab/archetypes/a29/a29_lvl_3000_pure_g9.yaml
+lab/archetypes/a29/a29_lvl_1800_lead10.yaml
+lab/archetypes/a29/a29_lvl_2300_lag_g8.yaml
+lab/archetypes/a29/a29_lvl_1400_pure_g9.yaml
+lab/archetypes/a29/a29_hug_1950_a1350_g85.yaml
+lab/archetypes/a29/a29_hug_2650_a1100_g9.yaml

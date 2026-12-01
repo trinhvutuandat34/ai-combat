@@ -1,0 +1,5 @@
+# SCAN2 back_to_back seeds (salt 11241: first draw per energy cell = seed % 4 = 0, 1, 2, 3), sides alternate
+619047872
+3299317329
+4187325678
+3025278619

@@ -1,0 +1,9 @@
+# back_to_back GATE seeds (one shot): 2 seeds per energy cell (seed % 4), Random(20261104); order = cell pairs so alternating sides give each cell blue AND red
+2713646548  # cell 0 alt 15971 ft 423 KCAS
+2539770548  # cell 0 alt 16666 ft 445 KCAS
+3181238605  # cell 1 alt 16737 ft 315 KCAS
+897846953  # cell 1 alt 18354 ft 315 KCAS
+1964552274  # cell 2 alt 6512 ft 431 KCAS
+1613333946  # cell 2 alt 7965 ft 430 KCAS
+1387151111  # cell 3 alt 8214 ft 312 KCAS
+1663594183  # cell 3 alt 6197 ft 310 KCAS

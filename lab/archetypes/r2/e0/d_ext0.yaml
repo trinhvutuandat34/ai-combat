@@ -1,0 +1,4 @@
+# E0 single-action probe (SDK behaviour check)
+agent_name: d_ext0
+selector:
+  - action: {pursuit: extend, name: ext0}

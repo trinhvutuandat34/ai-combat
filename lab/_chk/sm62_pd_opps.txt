@@ -1,0 +1,6 @@
+# c62 smoke (11-21): pdef flip opponents from the c61 gate (identity check c62 vs c61, not a gate)
+lab/archetypes/adv9_v/adv_01.yaml  # ADV_TRACK_LOW_LEAD
+lab/archetypes/adv9_v/adv_23.yaml  # ADV_TRACK_LOW_SLICE
+lab/archetypes/mut9_v/mut_02.yaml  # MUT
+lab/archetypes/mx10/mx_39.yaml  # MX_C29_OTPM
+lab/archetypes/rf9_v/rf_25.yaml  # AB_FULL_DIVE

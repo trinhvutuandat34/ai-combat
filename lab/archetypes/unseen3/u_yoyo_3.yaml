@@ -1,0 +1,87 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261020, family yoyo) - FINAL evaluation only, never tune on it.
+agent_name: UnseenYoyo3
+doctrine:
+  fighting_kts_hi: 343
+  corner_kcas_lo: 406
+  corner_kcas_hi: 428
+  lv_above_ft: 933
+  g_fraction: 0.85
+  fighting_kts_lo: 325
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 5300
+      lookahead_s: 0.0
+  - action:
+      pursuit: pure
+      g_burst: 0.63
+      aim_above_ft: 2500
+      name: recover_deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 246
+  - action:
+      pursuit: lag
+      g_burst: 0.0
+      aim_above_ft: -900
+      name: regain_speed
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 20
+  - action:
+      pursuit: pure
+      g_burst: 0.6
+      g_full_ata_deg: 35
+      aim_above_ft: 0
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 154
+  - action:
+      pursuit: lead
+      g_burst: 0.78
+      name: headon
+      lead_time_s: 1.3
+      aim_above_ft: 150
+- sequence:
+  - condition:
+      name: foe_below
+      min_ft: 982
+  - condition:
+      name: closing
+      min_fps: 101
+  - action:
+      pursuit: lead
+      aim_above_ft: -1100
+      g_burst: 0.86
+      name: yoyo_low
+- sequence:
+  - condition:
+      name: overshoot_risk
+      closure_fps: 131
+      range_ft: 2600
+  - action:
+      pursuit: lag
+      aim_above_ft: 1300
+      lag_dist_ft: 1900
+      name: yoyo_high
+- sequence:
+  - condition:
+      name: one_circle
+  - action:
+      pursuit: lag
+      g_burst: 0.84
+      g_full_ata_deg: 21
+      name: circle
+- action:
+    name: chase
+    pursuit: pure
+    g_burst: 0.66
+    g_full_ata_deg: 27

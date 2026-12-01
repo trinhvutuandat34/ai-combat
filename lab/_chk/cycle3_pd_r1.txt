@@ -1,0 +1,16 @@
+lab/archetypes/mx10/mx_21.yaml 1758661557 red perch_offense # G
+lab/archetypes/mx10/mx_17.yaml 4276186424 red perch_offense # G
+lab/archetypes/mx10/mx_49.yaml 930219322 red perch_offense # G
+lab/archetypes/mx10/mx_01.yaml 1247273433 red perch_offense # G
+lab/archetypes/mx10/mx_24.yaml 2448135502 red perch_offense # G
+lab/archetypes/mx10/mx_34.yaml 2614998773 red perch_offense # G
+lab/archetypes/mx10/mx_07.yaml 1436903623 red perch_offense # G
+lab/archetypes/mx10/mx_27.yaml 1398511190 red perch_offense # G
+lab/archetypes/slow_dev/adv_01.yaml 1173368405 red perch_offense # H
+lab/archetypes/a1_noseon_d.yaml 3277215406 red perch_offense # H
+examples/textbook_headon.yaml 1478145918 red perch_offense # H
+lab/archetypes/slow_dev/adv_23.yaml 1749500985 red perch_offense # H
+examples/energy_fighter.yaml 2657462529 red perch_offense # H
+lab/archetypes/slow_dev/adv_12.yaml 2540624772 red perch_offense # H
+examples/doctrine_regulator.yaml 3764184751 red perch_offense # H
+lab/archetypes/slow_dev/adv_09.yaml 4140367828 red perch_offense # H

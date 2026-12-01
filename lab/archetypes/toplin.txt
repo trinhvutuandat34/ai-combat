@@ -1,0 +1,6 @@
+lab/archetypes/a1_noseon_b.yaml      # TOP
+lab/archetypes/a4_press_a.yaml       # TOP
+lab/archetypes/a4_press_b.yaml       # TOP
+my_agents/apex_v321_baseline_blackmamba.yaml  # LIN
+my_agents/SUBMIT_apex.yaml           # LIN
+my_agents/SUBMIT_apex_v12.yaml       # LIN

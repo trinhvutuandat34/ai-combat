@@ -1,0 +1,5 @@
+# real R2 seeds (stage-1 x2, live semis, live final) - calibration only
+381699280
+4158868406
+2041910788
+2018016635

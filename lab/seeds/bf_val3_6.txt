@@ -1,0 +1,7 @@
+# butterfly evolution-milestone VALIDATION (frozen 2026-10-25 before any result): random.Random(20261027), unused in lab/seeds + evo seeds
+657150884
+3471138793
+805676806
+434367679
+110354649
+2115063400

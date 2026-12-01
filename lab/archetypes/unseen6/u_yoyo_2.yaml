@@ -1,0 +1,67 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261050, family yoyo) - FINAL evaluation only, never tune on it.
+agent_name: UnseenYoyo2
+doctrine:
+  fighting_kts_hi: 327
+  g_min: 1.3
+  initial_pull_aspect_deg: 99
+  fighting_kts_lo: 325
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 3300
+      lookahead_s: 0.0
+  - action:
+      pursuit: pure
+      g_burst: 0.64
+      aim_above_ft: 4300
+      name: recover_deck
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 0.81
+      g_full_ata_deg: 48
+      aim_above_ft: 150
+      track_rng_ft: 2500
+      track_ata_deg: 20
+      name: gun
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 149
+  - action:
+      pursuit: lead
+      g_burst: 0.6
+      name: headon
+      lead_time_s: 0.7
+- sequence:
+  - condition:
+      name: foe_below
+      min_ft: 603
+  - condition:
+      name: closing
+      min_fps: 106
+  - action:
+      pursuit: lead
+      aim_above_ft: -600
+      g_burst: 0.89
+      name: yoyo_low
+- sequence:
+  - condition:
+      name: overshoot_risk
+      closure_fps: 165
+      range_ft: 2800
+  - action:
+      pursuit: lag
+      aim_above_ft: 600
+      lag_dist_ft: 2100
+      name: yoyo_high
+- action:
+    name: chase
+    pursuit: pure
+    g_burst: 0.77
+    g_full_ata_deg: 30

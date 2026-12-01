@@ -1,0 +1,4 @@
+# E0 single-action probe (SDK behaviour check)
+agent_name: d_extp2k
+selector:
+  - action: {pursuit: extend, aim_above_ft: 2000, name: extp2k}

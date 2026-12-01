@@ -1,0 +1,5 @@
+# butterfly FUNNEL seeds = first 4 of lab/seeds/bf_dev6.txt
+1637115724  # alt 15954 ft, 425 KCAS, gap 10569 ft, psi 43/313
+2762119458  # alt 16674 ft, 448 KCAS, gap 9192 ft, psi 198/108
+2069550282  # alt 17778 ft, 430 KCAS, gap 11316 ft, psi 69/339
+1742362918  # alt 16491 ft, 433 KCAS, gap 9381 ft, psi 278/188

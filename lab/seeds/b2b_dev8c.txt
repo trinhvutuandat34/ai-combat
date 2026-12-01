@@ -1,0 +1,9 @@
+# back_to_back cycle-11 dev seeds (fresh, disjoint from every lab/seeds + lab/_chk seed file): 2 per energy cell (seed % 4), Random(20261107)
+1633385816  # cell 0
+2611436028  # cell 0
+3359853333  # cell 1
+996944217  # cell 1
+2229329590  # cell 2
+3512725054  # cell 2
+3469185555  # cell 3
+2392925855  # cell 3

@@ -1,0 +1,19 @@
+# RC1 port probe (11-21): nl_opps (12 broad) + dive-runners a7 x3 + low-band defenders a6_deckhug_2300 / a8_lowturn_1800 / 2300
+lab/archetypes/bf9_v/bf_01.yaml  # BF_OBLIQUE_PRECISE_NONE
+lab/archetypes/bf9_v/bf_15.yaml  # BF_DIRECT_PRECISE_NONE
+lab/archetypes/bf9_v/bf_29.yaml  # BF_OBLIQUE_PRECISE_NONE
+lab/archetypes/rf9_v/rf_07.yaml  # AB_FULL_DIVE
+lab/archetypes/rf9_v/rf_21.yaml  # AB_CAP_EXTEND
+lab/archetypes/rf9_v/rf_35.yaml  # PRESS_EXTEND
+lab/archetypes/adv9_v/adv_13.yaml  # ADV_STABLE_LOW_CLIMB
+lab/archetypes/mut9_v/mut_03.yaml  # MUT
+lab/archetypes/mx10/mx_01.yaml  # MX_C23_DL2DN
+lab/archetypes/mx10/mx_15.yaml  # MX_MX_04
+lab/archetypes/mx10/mx_29.yaml  # MX_C24_DL1LO
+lab/archetypes/mx10/mx_43.yaml  # MX_C29_RFX3
+lab/archetypes/a7_diverun_a.yaml
+lab/archetypes/a7_diverun_b.yaml
+lab/archetypes/a7_diverun_c.yaml
+lab/archetypes/a6_deckhug_2300.yaml
+lab/archetypes/a8_lowturn_1800.yaml
+lab/archetypes/a8_lowturn_2300.yaml

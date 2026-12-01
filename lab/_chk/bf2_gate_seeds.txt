@@ -1,0 +1,9 @@
+# BF2 GATE seeds (11-22, butterfly pass 2), random 202611223, drawn before any gate game (no collision with 1570 used seeds); sides alternate by line
+3716423532
+3819797701
+2199094832
+4254172921
+94606918
+2242306561
+2749924166
+2254609993

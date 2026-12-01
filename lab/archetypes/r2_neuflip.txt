@@ -1,0 +1,8 @@
+lab/archetypes/a4_press_d.yaml
+lab/archetypes/a1_noseon_a.yaml
+lab/archetypes/a1_noseon_d.yaml
+my_agents/apex_v321_baseline_blackmamba.yaml
+my_agents/SUBMIT_apex_v12.yaml
+lab/archetypes/a5_dive_c.yaml
+my_agents/SUBMIT_apex_v15.yaml
+lab/reds/red_tracker_like.yaml

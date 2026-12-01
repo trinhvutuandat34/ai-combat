@@ -1,0 +1,4 @@
+lab/archetypes/self/y16.yaml  # SELF
+lab/archetypes/self/y8.yaml  # SELF
+lab/archetypes/self/x1.yaml  # SELF
+my_agents/SUBMIT_apex_v17.yaml  # SELF

@@ -1,0 +1,17 @@
+# HARD1: hardest 16 of EVO1 parents (SCAN1 games) + children (EVO1 games) for rc3_b2b9 (hard1.py)
+lab/archetypes/evo1/mx_36.yaml  # MX_RF_01
+lab/archetypes/evo1/mx_56.yaml  # MX_VREACT_02
+lab/archetypes/evo1/mx_55.yaml  # MX_VREACT_02
+lab/archetypes/evo1/mx_11.yaml  # MX_RF_09
+lab/archetypes/evo1/mx_27.yaml  # MX_RLF_03
+lab/archetypes/evo1/mx_03.yaml  # MX_VREACT_06
+lab/archetypes/evo1/mx_44.yaml  # MX_RF_06
+lab/archetypes/evo1/mx_16.yaml  # MX_RF_17
+lab/archetypes/evo1/mx_09.yaml  # MX_RF_09
+lab/archetypes/evo1/mx_12.yaml  # MX_RF_09
+lab/archetypes/evo1/mx_37.yaml  # MX_ADV_06
+lab/archetypes/evo1/mx_39.yaml  # MX_ADV_06
+lab/archetypes/scan1_vreact/vreact_06.yaml  # VREACT_OPPOSITE_RF
+lab/archetypes/evo1/mx_43.yaml  # MX_RF_06
+lab/archetypes/evo1/mx_34.yaml  # MX_RF_01
+lab/archetypes/evo1/mx_59.yaml  # MX_VREACT_04

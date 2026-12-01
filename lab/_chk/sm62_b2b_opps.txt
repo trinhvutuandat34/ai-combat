@@ -1,0 +1,7 @@
+# c62 smoke (11-21): b2b flip opponents from the c61 gate (identity check c62 vs c61, not a gate)
+lab/archetypes/adv9_v/adv_20.yaml  # ADV_STABLE_DIRECT_SLICE
+lab/archetypes/mx10/mx_06.yaml  # MX_C22_DL4A
+lab/archetypes/mx10/mx_23.yaml  # MX_MX_09
+lab/archetypes/mut9_v/mut_09.yaml  # MUT
+lab/archetypes/mx10/mx_42.yaml  # MX_C29_HYYM
+lab/archetypes/mx10/mx_02.yaml  # MX_C23_DL2DN

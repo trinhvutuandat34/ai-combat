@@ -1,0 +1,9 @@
+# NX GATE low-fight family (lab/r2_tools/mk_nxfam.py)
+lab/archetypes/a19/a19_lvl_1500_lead07.yaml
+lab/archetypes/a19/a19_lvl_1700_lag.yaml
+lab/archetypes/a19/a19_lvl_2000_pure_g85.yaml
+lab/archetypes/a19/a19_lvl_2300_lead11.yaml
+lab/archetypes/a19/a19_lvl_2550_lag_g8.yaml
+lab/archetypes/a19/a19_lvl_3100_lead05.yaml
+lab/archetypes/a19/a19_hug_1800_a1400_g85.yaml
+lab/archetypes/a19/a19_hug_2700_a800_g75.yaml

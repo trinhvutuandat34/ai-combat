@@ -1,0 +1,9 @@
+# R4 second broad-validation seeds (vbroad2, 11-09); random 20261115, 2 per cell, unused, every cell from both sides
+2043092560
+108847173
+3291036662
+1292086695
+3016578369
+2598498184
+2839367943
+3558172198

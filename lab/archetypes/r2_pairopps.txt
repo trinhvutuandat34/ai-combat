@@ -1,0 +1,3 @@
+my_agents/SUBMIT_apex_v19.yaml  # SELF (V19 = a same-SDK top-strength attacker/defender)
+lab/archetypes/rl/rl_like_a.yaml  # RL-style
+lab/archetypes/rl/rl_like_b.yaml  # RL-style

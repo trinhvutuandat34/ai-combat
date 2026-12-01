@@ -1,0 +1,48 @@
+agent_name: osp7b2Low1
+selector:
+- commit:
+    name: deck_guard
+    duration_s: 3.0
+    cooldown_s: 0.0
+    child:
+      sequence:
+      - condition:
+          name: low_altitude
+          floor_ft: 1450
+          lookahead_s: 5.0
+      - action:
+          pursuit: pure
+          g_burst: 0.8
+          aim_alt_ft: 3275
+          name: recover_low
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      aim_above_ft: 0
+      g_burst: 1.0
+      g_full_ata_deg: 20
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun_track
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 2085
+      lookahead_s: 2.0
+  - action:
+      pursuit: lead
+      aim_alt_ft: 1775
+      g_burst: 0.94
+      g_full_ata_deg: 20
+      name: turn_low
+      lead_time_s: 0.83
+- action:
+    pursuit: pure
+    aim_above_ft: 0
+    g_burst: 1.0
+    g_full_ata_deg: 20
+    name: press_always

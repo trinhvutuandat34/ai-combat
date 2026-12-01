@@ -1,0 +1,162 @@
+(ignoring 4312 stale rows - YAML, engine, config or scanner changed since - and 0 legacy rows without provenance)
+3348 games to run (0 of 3348 already in D:\ai-combat-sdk2\lab\results\evo.jsonl)
+  25/3348  85s
+  50/3348  166s
+  75/3348  266s
+  100/3348  363s
+  125/3348  425s
+  150/3348  515s
+  175/3348  628s
+  200/3348  747s
+  225/3348  825s
+  250/3348  903s
+  275/3348  970s
+  300/3348  1039s
+  325/3348  1100s
+  350/3348  1147s
+  375/3348  1210s
+  400/3348  1297s
+  425/3348  1368s
+  450/3348  1476s
+  475/3348  1574s
+  500/3348  1645s
+  525/3348  1747s
+  550/3348  1872s
+  575/3348  1967s
+  600/3348  2083s
+  625/3348  2156s
+  650/3348  2221s
+  675/3348  2285s
+  700/3348  2345s
+  725/3348  2409s
+  750/3348  2462s
+  775/3348  2547s
+  800/3348  2609s
+  825/3348  2684s
+  850/3348  2783s
+  875/3348  2854s
+  900/3348  2950s
+  925/3348  3074s
+  950/3348  3168s
+  975/3348  3255s
+  1000/3348  3340s
+  1025/3348  3393s
+  1050/3348  3459s
+  1075/3348  3505s
+  1100/3348  3573s
+  1125/3348  3627s
+  1150/3348  3742s
+  1175/3348  3816s
+  1200/3348  3947s
+  1225/3348  4067s
+  1250/3348  4143s
+  1275/3348  4303s
+  1300/3348  4541s
+  1325/3348  4717s
+  1350/3348  4871s
+  1375/3348  4984s
+  1400/3348  5081s
+  1425/3348  5209s
+  1450/3348  5273s
+  1475/3348  5388s
+  1500/3348  5463s
+  1525/3348  5611s
+  1550/3348  5708s
+  1575/3348  5871s
+  1600/3348  6013s
+  1625/3348  6120s
+  1650/3348  6294s
+  1675/3348  6518s
+  1700/3348  6678s
+  1725/3348  6794s
+  1750/3348  6897s
+  1775/3348  6999s
+  1800/3348  7102s
+  1825/3348  7178s
+  1850/3348  7290s
+  1875/3348  7383s
+  1900/3348  7490s
+  1925/3348  7574s
+  1950/3348  7723s
+  1975/3348  7835s
+  2000/3348  7971s
+  2025/3348  8142s
+  2050/3348  8298s
+  2075/3348  8396s
+  2100/3348  8491s
+  2125/3348  8586s
+  2150/3348  8672s
+  2175/3348  8792s
+  2200/3348  8967s
+  2225/3348  9097s
+  2250/3348  9174s
+  2275/3348  9261s
+  2300/3348  9365s
+  2325/3348  9501s
+  2350/3348  9635s
+  2375/3348  9745s
+  2400/3348  9910s
+  2425/3348  10076s
+  2450/3348  10194s
+  2475/3348  10283s
+  2500/3348  10378s
+  2525/3348  10440s
+  2550/3348  10548s
+  2575/3348  10745s
+  2600/3348  10884s
+  2625/3348  10970s
+  2650/3348  11069s
+  2675/3348  11219s
+  2700/3348  11357s
+  2725/3348  11527s
+  2750/3348  11687s
+  2775/3348  11812s
+  2800/3348  11982s
+  2825/3348  12080s
+  2850/3348  12178s
+  2875/3348  12289s
+  2900/3348  12357s
+  2925/3348  12456s
+  2950/3348  12650s
+  2975/3348  12752s
+  3000/3348  12820s
+  3025/3348  12917s
+  3050/3348  13034s
+  3075/3348  13168s
+  3100/3348  13322s
+  3125/3348  13468s
+  3150/3348  13619s
+  3175/3348  13731s
+  3200/3348  13815s
+  3225/3348  13866s
+  3250/3348  13935s
+  3275/3348  13997s
+  3300/3348  14060s
+  3325/3348  14205s
+champ_basev20_ti_aimm1500_ti_r   946 pts  315-1-56  HP +56.98  K 295  viol 0
+  [BASE      ] 300-40  HP  +62.0 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  15-17  HP   +3.2 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g031_m0                          946 pts  315-1-56  HP +56.15  K 290  viol 0  vs base: dHP/game -0.83  wins gained 3  wins lost 3  on 372
+  [BASE      ] 300-40  HP  +61.2 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  15-17  HP   +3.0 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g031_m1                          961 pts  320-1-51  HP +58.41  K 305  viol 0  vs base: dHP/game +1.43  wins gained 8  wins lost 3  on 372
+  [BASE      ] 301-39  HP  +62.5 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  19-13  HP  +14.6 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g031_m2                          931 pts  310-1-61  HP +53.79  K 282  viol 0  vs base: dHP/game -3.19  wins gained 4  wins lost 9  on 372
+  [BASE      ] 296-44  HP  +58.5 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  14-18  HP   +3.5 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g031_m3                          937 pts  312-1-58-1X  HP +56.43  K 289  viol 0  vs base: dHP/game -0.55  wins gained 3  wins lost 6  on 372
+  [BASE      ] 299-41  HP  +61.8 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  13-19  HP   -0.9 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g031_i0                         1002 pts  334-0-38  HP +57.03  K 321  viol 0  vs base: dHP/game +0.05  wins gained 45  wins lost 26  on 372
+  [BASE      ] 305-35  HP  +57.2 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  29-3   HP  +55.6 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g031_i1                         1018 pts  339-1-32  HP +57.56  K 325  viol 1  vs base: dHP/game +0.59  wins gained 47  wins lost 23  on 372
+  [BASE      ] 311-29  HP  +57.9 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  28-4   HP  +54.5 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g031_i2                          984 pts  328-0-44  HP +55.72  K 311  viol 0  vs base: dHP/game -1.26  wins gained 44  wins lost 31  on 372
+  [BASE      ] 300-40  HP  +56.0 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  28-4   HP  +52.4 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g031_i3                         1002 pts  334-0-38  HP +56.65  K 323  viol 0  vs base: dHP/game -0.32  wins gained 48  wins lost 29  on 372
+  [BASE      ] 303-37  HP  +56.3 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  31-1   HP  +60.6 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0

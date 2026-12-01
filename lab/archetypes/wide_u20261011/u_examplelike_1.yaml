@@ -1,0 +1,45 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261011, family examplelike) - FINAL evaluation only, never tune on it.
+agent_name: UnseenExamplelike1
+doctrine:
+  corner_kcas_lo: 419
+  initial_pull_aspect_deg: 136
+  corner_kcas_hi: 440
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 3400
+      lookahead_s: 0.0
+  - action:
+      pursuit: pure
+      g_burst: 0.83
+      aim_above_ft: 3700
+      name: recover_deck
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 45
+  - action:
+      pursuit: lead
+      g_burst: 0.68
+      g_full_ata_deg: 26
+      aim_above_ft: 0
+      track_rng_ft: 2500
+      track_ata_deg: 20
+      name: gun
+      lead_time_s: 0.4
+- sequence:
+  - condition:
+      name: foe_extending
+      closure_fps: 0
+      range_ft: 5500
+  - action:
+      pursuit: lead
+      g_burst: 0.69
+      name: rundown
+- action:
+    name: chase
+    pursuit: pure
+    g_burst: 0.47
+    g_full_ata_deg: 72

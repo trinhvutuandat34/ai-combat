@@ -1,0 +1,6 @@
+lab/reds/red_adaptive_like_v4.yaml     headon          3630558635
+lab/reds/red_adaptive_like_v4.yaml     headon          284030679
+lab/reds/red_prime_like_v6b.yaml        perch_defense   2553519620
+lab/reds/red_prime_like_v6b.yaml        perch_defense   1030833428
+lab/reds/red_tactician_like_v8.yaml  perch_defense   127047882
+lab/reds/red_tactician_like_v8.yaml  perch_defense   2198939071

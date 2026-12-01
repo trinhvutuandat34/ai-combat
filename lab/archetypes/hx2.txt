@@ -1,0 +1,10 @@
+# head-on-precise pool gen 2 (11-07): own band variants (self-play) + the tt_hard3 killers of c14_s45fb10
+my_agents/_sweep/r4/c14_s45fb10.yaml  # SELF_C14
+my_agents/_sweep/r4/c13_s45ds.yaml  # SELF_BAND45
+my_agents/_sweep/r4/c12_s45a150.yaml  # SELF_BAND45
+lab/archetypes/b2b_evo1/bb_16.yaml  # HARD3_KILLER
+lab/archetypes/b2b_evo1/bb_44.yaml  # HARD3_KILLER
+lab/archetypes/b2b_evo1/bb_22.yaml  # HARD3_KILLER
+my_agents/_sweep/r4/bb_tilead.yaml  # HARD3_KILLER
+my_agents/_sweep/r4/bb_horeg.yaml  # HARD3_KILLER
+my_agents/_sweep/r4/c2_mix.yaml  # HARD3_KILLER

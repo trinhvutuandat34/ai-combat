@@ -1,0 +1,5 @@
+# back_to_back families (lab/r2_tools/mk_b2bfam.py --seed 261129643); group = TURN_ADAPT_MERGE_LATE
+lab/archetypes/bflevelstable_fresh_bb/bb_01.yaml  # BB_DIRECT_NONE_PRECISE_NONE
+lab/archetypes/bflevelstable_fresh_bb/bb_02.yaml  # BB_UP_CELL_TRADE_PHASED
+lab/archetypes/bflevelstable_fresh_bb/bb_03.yaml  # BB_DOWN_NONE_TRADE_NONE
+lab/archetypes/bflevelstable_fresh_bb/bb_04.yaml  # BB_LEAD_CELL_DENY_PHASED

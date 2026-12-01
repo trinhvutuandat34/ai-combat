@@ -1,0 +1,14 @@
+# RC1 neutral probe (11-21): st_opps (level low / mid turners, follower, deck hugger) + lf_probe deck family extras
+lab/archetypes/a8_lowturn_1800.yaml
+lab/archetypes/a8_lowturn_2300.yaml
+lab/archetypes/a9_lvl_3000.yaml
+lab/archetypes/a9_lvl_5000.yaml
+lab/archetypes/a9_lvlpure_2300.yaml
+lab/archetypes/a9_lvllag_2300.yaml
+lab/archetypes/a9_follow_2300.yaml
+lab/archetypes/a6_deckhug_2300.yaml
+lab/archetypes/a4_press_a_deck2500.yaml
+lab/archetypes/a4_press_a_deck3500.yaml
+lab/archetypes/a5_dive_b.yaml
+lab/archetypes/a5_dive_c.yaml
+lab/archetypes/a6_deckhug_3000.yaml

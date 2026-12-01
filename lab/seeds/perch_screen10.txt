@@ -1,0 +1,11 @@
+# Offense/defense screening seeds (2026-09-30): the first 10 league SCREEN seeds. Holdout for perch = league_holdout40.txt.
+137392283  # R1
+2212468480  # R1
+2309352802  # R1
+3889939294  # R1
+3159920272
+2858797283
+631440974
+1571904529
+3510933647
+2180295016

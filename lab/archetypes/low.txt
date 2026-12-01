@@ -1,0 +1,10 @@
+lab/archetypes/a1_noseon_a.yaml      # LOW
+lab/archetypes/a1_noseon_c.yaml      # LOW
+lab/archetypes/a1_noseon_d.yaml      # LOW
+lab/archetypes/a3_turnfight_a.yaml   # LOW
+lab/archetypes/a3_turnfight_b.yaml   # LOW
+examples/red_basic.yaml              # LOW
+examples/energy_fighter.yaml         # LOW
+examples/textbook_headon.yaml        # LOW
+examples/doctrine_regulator.yaml     # LOW
+examples/starter.yaml                # LOW

@@ -1,0 +1,25 @@
+# R3-adapted dev trees only (precise / patient first 60 s); the R3NONE copies duplicate rf_dev
+lab/archetypes/r3f_dev/rf_04.yaml  # R3PRECISE_AB_CAP
+lab/archetypes/r3f_dev/rf_05.yaml  # R3PATIENT_AB_CAP
+lab/archetypes/r3f_dev/rf_08.yaml  # R3PRECISE_AB_FULL
+lab/archetypes/r3f_dev/rf_09.yaml  # R3PRECISE_PRESS
+lab/archetypes/r3f_dev/rf_10.yaml  # R3PRECISE_AB_FULL
+lab/archetypes/r3f_dev/rf_11.yaml  # R3PRECISE_AB_FULL
+lab/archetypes/r3f_dev/rf_12.yaml  # R3PRECISE_PRESS
+lab/archetypes/r3f_dev/rf_13.yaml  # R3PATIENT_AB_CAP
+lab/archetypes/r3f_dev/rf_14.yaml  # R3PATIENT_PRESS
+lab/archetypes/r3f_dev/rf_15.yaml  # R3PATIENT_PRESS
+lab/archetypes/r3f_dev/rf_16.yaml  # R3PATIENT_AB_FULL
+lab/archetypes/r3f_dev/rf_18.yaml  # R3PATIENT_AB_FULL
+lab/archetypes/r3f_dev/rf_20.yaml  # R3PATIENT_PRESS
+lab/archetypes/r3f_dev/rf_22.yaml  # R3PRECISE_AB_FULL
+lab/archetypes/r3f_dev/rf_23.yaml  # R3PATIENT_PRESS
+lab/archetypes/r3f_dev/rf_24.yaml  # R3PATIENT_AB_CAP
+lab/archetypes/r3f_dev/rf_26.yaml  # R3PATIENT_AB_CAP
+lab/archetypes/r3f_dev/rf_28.yaml  # R3PRECISE_AB_CAP
+lab/archetypes/r3f_dev/rf_29.yaml  # R3PRECISE_AB_FULL
+lab/archetypes/r3f_dev/rf_32.yaml  # R3PRECISE_PRESS
+lab/archetypes/r3f_dev/rf_33.yaml  # R3PATIENT_PRESS
+lab/archetypes/r3f_dev/rf_34.yaml  # R3PRECISE_AB_FULL
+lab/archetypes/r3f_dev/rf_35.yaml  # R3PRECISE_PRESS
+lab/archetypes/r3f_dev/rf_36.yaml  # R3PATIENT_AB_FULL

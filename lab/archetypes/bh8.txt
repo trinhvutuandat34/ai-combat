@@ -1,0 +1,10 @@
+# bug-hunt pool (lab/R4_PLAN.md 11-09 13:50): the strongest vbroad opponent(s) of each sub-pool vs c23_dl2dn (most
+# non-wins); for finding IC-dependent deterministic failures on fresh seeds, NOT for validation
+lab/archetypes/rf2_val/rf_14.yaml  # RF
+lab/archetypes/rf2_val/rf_24.yaml  # RF
+lab/archetypes/mut2_val/mut_03.yaml  # MUT
+lab/archetypes/mut2_val/mut_11.yaml  # MUT
+lab/archetypes/adv2_val/adv_02.yaml  # ADV
+lab/archetypes/bf2_val/bf_34.yaml  # BF
+lab/archetypes/mx4/mx_37.yaml  # MX
+lab/archetypes/mx4/mx_21.yaml  # MX

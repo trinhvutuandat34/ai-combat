@@ -1,0 +1,10 @@
+{
+  "env": "c7f2f552dbe1c590",
+  "rule": "Development mechanism probe only. Advance to fresh development only for positive points, nonnegative HP margin, and no lost win or added hard-deck loss.",
+  "sha256": {
+    "my_agents/_checkpoints/osfinal.yaml": "5bbb2986910087852f98e68537b549614e21fd4a34ceacf95580f725a8b22a17",
+    "my_agents/_sweep/finals/combo/bflate40.yaml": "478cf55668d69320470a0c96d2372154436d1031b0b8e82424efbabbdc815a6e",
+    "lab/_chk/bflate40_probe.txt": "c9fc401aa384a493441dff24a14eecc08eca7b156f70bfe33d49c2f4830ce019",
+    "lab/archetypes/osd_final_rf/rf_06.yaml": "5fb6fc0db0ebce9ea3bc84c008fe99fa388b71d70c02765e22d1812eac963b0d"
+  }
+}

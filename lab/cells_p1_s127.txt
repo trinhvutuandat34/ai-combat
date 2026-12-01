@@ -1,0 +1,4 @@
+# P1 target: tactician perch_defense s127047882 (real V11 loss) vs the v7 refit and its two brackets.
+lab/reds/red_tactician_like_v7.yaml   perch_defense   127047882
+lab/reds/red_tactician_like_v7a.yaml  perch_defense   127047882
+lab/reds/red_tactician_like_v7b.yaml  perch_defense   127047882

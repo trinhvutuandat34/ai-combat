@@ -1,0 +1,7 @@
+# LO GATE low-fight family (lab/r2_tools/mk_lofam.py): gate only
+lab/archetypes/a15/a15_lvl_1550_lead12.yaml
+lab/archetypes/a15/a15_lvl_1850_lead08.yaml
+lab/archetypes/a15/a15_lvl_2050_pure.yaml
+lab/archetypes/a15/a15_lvl_2250_lag.yaml
+lab/archetypes/a15/a15_lvl_1750_lead.yaml
+lab/archetypes/a15/a15_hug_1700.yaml

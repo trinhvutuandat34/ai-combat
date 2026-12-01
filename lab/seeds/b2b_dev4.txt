@@ -1,0 +1,5 @@
+# back_to_back dev seeds, one per energy cell (seed % 4), Random(20261102); play --both
+2433180004  # cell 0 alt 16481 ft
+2752830529  # cell 1 alt 15194 ft
+284920718  # cell 2 alt 8033 ft
+684665719  # cell 3 alt 7419 ft

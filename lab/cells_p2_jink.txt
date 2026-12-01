@@ -1,0 +1,6 @@
+# P2 break_jink study: cells where removing break_jink moved HP (tactician +7; prime -6 x2; tracker neutral -3; tracker pd W->L)
+lab/reds/red_tactician_like_v7.yaml   headon          1478672563
+lab/reds/red_prime_like_v6b.yaml      headon          828138183
+lab/reds/red_prime_like_v6b.yaml      headon          3078836841
+lab/reds/red_tracker_like.yaml        neutral         3952584922
+lab/reds/red_tracker_like.yaml        perch_defense   2698673615

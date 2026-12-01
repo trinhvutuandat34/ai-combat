@@ -1,0 +1,15 @@
+# RC2 mechanism pool (11-21 06:40): pure trackers / lead turners / turn fighters / pressers (a1-a4 archetypes)
+lab/archetypes/a1_noseon_a.yaml
+lab/archetypes/a1_noseon_b.yaml
+lab/archetypes/a1_noseon_c.yaml
+lab/archetypes/a1_noseon_d.yaml
+lab/archetypes/a1_noseon_e.yaml
+lab/archetypes/a2_leadturn_a.yaml
+lab/archetypes/a2_leadturn_b.yaml
+lab/archetypes/a2_leadturn_c.yaml
+lab/archetypes/a3_turnfight_a.yaml
+lab/archetypes/a3_turnfight_b.yaml
+lab/archetypes/a4_press_a.yaml
+lab/archetypes/a4_press_b.yaml
+lab/archetypes/a4_press_c.yaml
+lab/archetypes/a4_press_d.yaml

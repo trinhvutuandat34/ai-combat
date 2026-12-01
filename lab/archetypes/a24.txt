@@ -1,0 +1,9 @@
+# BLO FINAL butterfly low-fight family (lab/r2_tools/mk_blofam.py): final only
+lab/archetypes/a24/a24_dsc_t15_h2700_pure_g95.yaml
+lab/archetypes/a24/a24_dsc_t75_h3300_lead09.yaml
+lab/archetypes/a24/a24_dsc_t40_h2400_lag_g9.yaml
+lab/archetypes/a24/a24_dsc_t110_h3800_pure.yaml
+lab/archetypes/a24/a24_dsc_t50_h2100_lead13.yaml
+lab/archetypes/a24/a24_dsc_t85_h4400_lag_g95.yaml
+lab/archetypes/a24/a24_dhug_t30_h2600.yaml
+lab/archetypes/a24/a24_dsc_t60_h3600_lead06_g85.yaml

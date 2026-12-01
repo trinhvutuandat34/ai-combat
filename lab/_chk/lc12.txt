@@ -1,0 +1,13 @@
+# fresh low-cell seeds (11-09 cycle 33 screen): c2 / c3 alternating, start 6.1-8.7 kft, unseen by any pool
+910026  # c2 6118 ft 435 kcas
+910031  # c3 6022 ft 313 kcas
+910006  # c2 6500 ft 444 kcas
+910067  # c3 6511 ft 292 kcas
+910002  # c2 7065 ft 429 kcas
+910007  # c3 7035 ft 309 kcas
+910022  # c2 7482 ft 438 kcas
+910035  # c3 7677 ft 299 kcas
+910010  # c2 8145 ft 423 kcas
+910199  # c3 8132 ft 312 kcas
+910018  # c2 8613 ft 442 kcas
+910055  # c3 8635 ft 319 kcas

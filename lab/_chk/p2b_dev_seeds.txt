@@ -1,0 +1,5 @@
+# P2B DEV D2 broad scan2, back_to_back seeds, 1 per energy cell (newseeds.py salt 11243, first draws per cell in draw order; drawn 11-24 before the p2b probe read)
+1917352215
+3355791521
+1812108324
+912665702

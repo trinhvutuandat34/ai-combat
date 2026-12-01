@@ -1,0 +1,5 @@
+lab/archetypes/lp0/lp_t8_a3k.yaml
+lab/archetypes/lp0/lp_t8_a5k.yaml
+lab/archetypes/lp0/lp_t12_a3k.yaml
+lab/archetypes/lp0/lp_t12_a5k.yaml
+lab/archetypes/lp0/lp_mirror.yaml

@@ -1,0 +1,27 @@
+# League ladder (V15 plan P0). Hand-built generic styles, not replay-fitted (rulebook 11, decision D2).
+# Groups by measured strength against ApexV14 (calibration 2026-09-29, round-1 seeds):
+#   TOP = pure pursuit at full burst with aim 0 (beat ApexV14 11-1, window-entry ATA +4.6..+7.2 deg, losses at 32-45 s:
+#         the real top-4 pattern was +3.5/+6.0 deg and 33-47 s); MID = in-between styles; LOW = weak styles + SDK
+#         examples (the lower field is example-derived); LIN = our own lineage.
+lab/archetypes/a1_noseon_b.yaml      # TOP
+lab/archetypes/a4_press_a.yaml       # TOP
+lab/archetypes/a4_press_b.yaml       # TOP
+lab/archetypes/a1_noseon_e.yaml      # MID
+lab/archetypes/a2_leadturn_a.yaml    # MID
+lab/archetypes/a2_leadturn_b.yaml    # MID
+lab/archetypes/a2_leadturn_c.yaml    # MID
+lab/archetypes/a4_press_c.yaml       # MID
+lab/archetypes/a4_press_d.yaml       # MID
+lab/archetypes/a1_noseon_a.yaml      # LOW
+lab/archetypes/a1_noseon_c.yaml      # LOW
+lab/archetypes/a1_noseon_d.yaml      # LOW
+lab/archetypes/a3_turnfight_a.yaml   # LOW
+lab/archetypes/a3_turnfight_b.yaml   # LOW
+examples/red_basic.yaml              # LOW
+examples/energy_fighter.yaml         # LOW
+examples/textbook_headon.yaml        # LOW
+examples/doctrine_regulator.yaml     # LOW
+examples/starter.yaml                # LOW
+my_agents/apex_v321_baseline_blackmamba.yaml  # LIN
+my_agents/SUBMIT_apex.yaml           # LIN
+my_agents/SUBMIT_apex_v12.yaml       # LIN

@@ -1,0 +1,7 @@
+# butterfly VALIDATION of screen winners only: random.Random(20261023).randint(0, 2**32-1), verified unused in lab/seeds (2026-10-21)
+1086403294  # alt 15803 ft, 449 KCAS, gap 7593 ft
+3345179875  # alt 17789 ft, 444 KCAS, gap 10253 ft
+2292068731  # alt 17742 ft, 448 KCAS, gap 11526 ft
+1576243029  # alt 17899 ft, 426 KCAS, gap 10020 ft
+1748994377  # alt 15874 ft, 431 KCAS, gap 9548 ft
+3755511987  # alt 16588 ft, 442 KCAS, gap 6335 ft

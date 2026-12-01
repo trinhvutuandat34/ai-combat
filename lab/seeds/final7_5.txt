@@ -1,0 +1,6 @@
+# first 5 seeds of final7_20 (FINAL7 is spent: dev use only since 2026-10-10)
+1602878637
+2270500835
+485565723
+1896645728
+1935138415

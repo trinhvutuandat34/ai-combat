@@ -1,0 +1,9 @@
+# R4 checkpoint self-play pool (lab/R4_PLAN.md 6, 11-05): previous entries + every R4 candidate family; dev evidence only
+my_agents/SUBMIT_apex_v20.yaml  # CKPT_V20
+my_agents/SUBMIT_apex_v23.yaml  # CKPT_V23
+my_agents/_sweep/r4/bb_horeg.yaml  # R4_HEADON
+my_agents/_sweep/r4/bb_hobl.yaml  # R4_HEADON
+my_agents/_sweep/r4/bb_t3reg.yaml  # R4_COMBO
+my_agents/_sweep/r4/bb_t3ban.yaml  # R4_COMBO
+my_agents/_sweep/r4/c2_mix.yaml  # R4_CELLMIX
+my_agents/_sweep/r4/bb_tilead.yaml  # R4_TURNIN

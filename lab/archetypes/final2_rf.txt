@@ -1,0 +1,7 @@
+# real-field families (lab/r2_tools/mk_realfam.py --seed 261129101); group = ATTACK_DEFENSE
+lab/archetypes/final2_rf/rf_01.yaml  # AB_FULL_BREAK
+lab/archetypes/final2_rf/rf_02.yaml  # AB_FULL_ZOOM
+lab/archetypes/final2_rf/rf_03.yaml  # PRESS_ZOOM
+lab/archetypes/final2_rf/rf_04.yaml  # PRESS_EXTEND
+lab/archetypes/final2_rf/rf_05.yaml  # AB_CAP_DIVE
+lab/archetypes/final2_rf/rf_06.yaml  # AB_CAP_BREAK

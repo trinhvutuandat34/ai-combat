@@ -1,0 +1,13 @@
+# mx2 mx_01-12 (band-family mutants: c14 / c12_s45a150 parents), c0 pass-1 precision panel
+lab/archetypes/mx2/mx_01.yaml  # MX_MX_16
+lab/archetypes/mx2/mx_02.yaml  # MX_MX_16
+lab/archetypes/mx2/mx_03.yaml  # MX_MX_16
+lab/archetypes/mx2/mx_04.yaml  # MX_MX_05
+lab/archetypes/mx2/mx_05.yaml  # MX_MX_05
+lab/archetypes/mx2/mx_06.yaml  # MX_MX_05
+lab/archetypes/mx2/mx_07.yaml  # MX_MX_04
+lab/archetypes/mx2/mx_08.yaml  # MX_MX_04
+lab/archetypes/mx2/mx_09.yaml  # MX_MX_04
+lab/archetypes/mx2/mx_10.yaml  # MX_MX_15
+lab/archetypes/mx2/mx_11.yaml  # MX_MX_15
+lab/archetypes/mx2/mx_12.yaml  # MX_MX_15

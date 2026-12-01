@@ -1,0 +1,9 @@
+# R4 TEST 2 seeds (reserved, never scored before one candidate is named); random 20261113, 2 per cell, unused; 11-08 reordered so every cell is played from both sides (side = index parity)
+767302776
+1966821293
+133457182
+3272925107
+561025809
+78368172
+3640032527
+3193022450

@@ -1,0 +1,25 @@
+# turning-tracker family (lab/r2_tools/mk_ttfam.py --seed 20261223); group = TT_TRACK_GMIN_AIM
+lab/archetypes/tt_test/tt_01.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_test/tt_02.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_test/tt_03.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/tt_test/tt_04.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/tt_test/tt_05.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/tt_test/tt_06.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_test/tt_07.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_test/tt_08.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_test/tt_09.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_test/tt_10.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/tt_test/tt_11.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/tt_test/tt_12.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_test/tt_13.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_test/tt_14.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_test/tt_15.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_test/tt_16.yaml  # TT_LEAD_NONE_LEVEL
+lab/archetypes/tt_test/tt_17.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/tt_test/tt_18.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/tt_test/tt_19.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/tt_test/tt_20.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_test/tt_21.yaml  # TT_PURE_RAISED_LEVEL
+lab/archetypes/tt_test/tt_22.yaml  # TT_LEAD_RAISED_LEVEL
+lab/archetypes/tt_test/tt_23.yaml  # TT_PURE_NONE_LEVEL
+lab/archetypes/tt_test/tt_24.yaml  # TT_LEAD_RAISED_LEVEL

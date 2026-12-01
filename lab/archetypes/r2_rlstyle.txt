@@ -1,0 +1,2 @@
+lab/archetypes/rl/rl_like_a.yaml  # RL-style precise (stable head-on)
+lab/archetypes/rl/rl_like_b.yaml  # RL-style precise

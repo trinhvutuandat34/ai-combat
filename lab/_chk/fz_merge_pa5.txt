@@ -1,0 +1,6 @@
+# fz_p1pat merge identity: the 5 aim1_id perch-attack cells (owner pat4_la10, children 7-9) lacking pat4_la10 rows
+lab/archetypes/bf10_v/bf_03.yaml 2856608728 blue perch_offense
+lab/archetypes/bf10_v/bf_01.yaml 2856608728 blue perch_offense
+lab/archetypes/bf10_v/bf_01.yaml 153446182 blue perch_offense
+lab/archetypes/bf10_v/bf_13.yaml 153446182 blue perch_offense
+lab/archetypes/bf10_v/bf_15.yaml 153446182 blue perch_offense

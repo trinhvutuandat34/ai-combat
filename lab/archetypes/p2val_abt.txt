@@ -1,0 +1,9 @@
+# gap family abt (mk_bfgap.py --seed 26112413); group = FAM_STYLE_BASE
+lab/archetypes/p2val_abt/abt_01.yaml  # ABT_LEVEL_RF
+lab/archetypes/p2val_abt/abt_02.yaml  # ABT_LEVEL_RF
+lab/archetypes/p2val_abt/abt_03.yaml  # ABT_DOWN_ADV
+lab/archetypes/p2val_abt/abt_04.yaml  # ABT_LEVEL_ADV
+lab/archetypes/p2val_abt/abt_05.yaml  # ABT_DOWN_RF
+lab/archetypes/p2val_abt/abt_06.yaml  # ABT_LEVEL_ADV
+lab/archetypes/p2val_abt/abt_07.yaml  # ABT_LEVEL_RF
+lab/archetypes/p2val_abt/abt_08.yaml  # ABT_DOWN_ADV

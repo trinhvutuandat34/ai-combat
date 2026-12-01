@@ -1,0 +1,14 @@
+# R4 cycle-30 slice validation: 12 fresh c2 seeds with start altitude < 6,500 ft (the only starts c30_c2lo
+# changes); random 20261112, natural (uniform) altitude within the slice; index parity = side, 6 blue / 6 red
+3391306210
+4111218586
+289533462
+103773142
+1805123142
+2129583106
+185812946
+4056090262
+336973262
+3355107178
+3147117018
+3070680682

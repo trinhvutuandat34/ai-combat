@@ -1,0 +1,5 @@
+# the 4 fixed butterfly SCRIM seeds (organiser), ordered so sides alternate as in the real scrims: blue, red, blue, red
+225096538
+777037865
+255236846
+3483118924

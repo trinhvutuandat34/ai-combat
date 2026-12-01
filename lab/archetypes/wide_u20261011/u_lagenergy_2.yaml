@@ -1,0 +1,77 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261011, family lagenergy) - FINAL evaluation only, never tune on it.
+agent_name: UnseenLagenergy2
+doctrine:
+  corner_kcas_hi: 389
+  lv_above_ft: 611
+  energy_backoff_floor: 0.6
+  corner_kcas_lo: 330
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 4300
+      lookahead_s: 2.0
+  - action:
+      pursuit: pure
+      g_burst: 0.65
+      aim_above_ft: 3100
+      name: recover_deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 184
+  - action:
+      pursuit: lag
+      g_burst: 0.0
+      aim_above_ft: -1500
+      name: regain_speed
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 138
+  - action:
+      pursuit: lead
+      g_burst: 0.8
+      name: headon
+      lead_time_s: 0.5
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 45
+  - action:
+      pursuit: pure
+      g_burst: 0.73
+      g_full_ata_deg: 33
+      aim_above_ft: 300
+      track_rng_ft: 3000
+      track_ata_deg: 20
+      name: gun
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 150
+  - condition:
+      name: merged
+      range_ft: 6700
+  - action:
+      pursuit: lag
+      g_burst: 0.6
+      g_full_ata_deg: 68
+      aim_above_ft: -2000
+      name: defend
+      lag_dist_ft: 1800
+- sequence:
+  - condition:
+      name: one_circle
+  - action:
+      pursuit: lead
+      g_burst: 0.63
+      g_full_ata_deg: 53
+      name: circle
+- action:
+    name: chase
+    pursuit: lag
+    lag_dist_ft: 2200
+    g_burst: 0.49
+    g_full_ata_deg: 81

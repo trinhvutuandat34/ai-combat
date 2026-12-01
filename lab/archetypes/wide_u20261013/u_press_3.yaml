@@ -1,0 +1,41 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261013, family press) - FINAL evaluation only, never tune on it.
+agent_name: UnseenPress3
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 4300
+      lookahead_s: 0.0
+  - action:
+      pursuit: pure
+      g_burst: 0.96
+      aim_above_ft: 4400
+      name: recover_deck
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 30
+  - action:
+      pursuit: pure
+      g_burst: 0.87
+      g_full_ata_deg: 38
+      aim_above_ft: 150
+      track_rng_ft: 3000
+      track_ata_deg: 30
+      name: gun
+- sequence:
+  - condition:
+      name: foe_extending
+      closure_fps: 0
+      range_ft: 6900
+  - action:
+      pursuit: lead
+      g_burst: 0.96
+      name: rundown
+- action:
+    name: chase
+    pursuit: pure
+    g_burst: 0.81
+    g_full_ata_deg: 28
+    aim_above_ft: 150

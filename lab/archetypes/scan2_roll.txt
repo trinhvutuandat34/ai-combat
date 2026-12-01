@@ -1,0 +1,9 @@
+# gap family roll (mk_bfgap.py --seed 26112404); group = FAM_STYLE_BASE
+lab/archetypes/scan2_roll/roll_01.yaml  # ROLL_UP_ADV
+lab/archetypes/scan2_roll/roll_02.yaml  # ROLL_DOWN_ADV
+lab/archetypes/scan2_roll/roll_03.yaml  # ROLL_DOWN_RF
+lab/archetypes/scan2_roll/roll_04.yaml  # ROLL_UP_RF
+lab/archetypes/scan2_roll/roll_05.yaml  # ROLL_FLAT_RF
+lab/archetypes/scan2_roll/roll_06.yaml  # ROLL_UP_RF
+lab/archetypes/scan2_roll/roll_07.yaml  # ROLL_FLAT_ADV
+lab/archetypes/scan2_roll/roll_08.yaml  # ROLL_UP_ADV

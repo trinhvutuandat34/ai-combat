@@ -1,0 +1,9 @@
+# hh6 hold-high mirror-mutant family (lab/r2_tools/mk_hh3.py)
+lab/archetypes/hh6/hh6_a09_t7_g07.yaml
+lab/archetypes/hh6/hh6_a16_t9_g06.yaml
+lab/archetypes/hh6/hh6_a01_t8_g08.yaml
+lab/archetypes/hh6/hh6_a24_t8_g05.yaml
+lab/archetypes/hh6/hh6_a04_t11_g06.yaml
+lab/archetypes/hh6/hh6_a13_t6_g10.yaml
+lab/archetypes/hh6/hh6_a06_t9_g09.yaml
+lab/archetypes/hh6/hh6_a19_t10_g08.yaml

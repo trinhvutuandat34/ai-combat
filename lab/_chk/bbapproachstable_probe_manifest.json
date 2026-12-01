@@ -1,0 +1,13 @@
+{
+  "env": "c7f2f552dbe1c590",
+  "hypothesis": "Stabilize the existing 0.3s approach only after 20 seconds in energy cells 1 and 3. Original in-range and safety branches retain priority.",
+  "rule": "Retrospective mechanism probe. Advance only if points improve, HP margin does not decline, no win is lost, and no new safety loss occurs.",
+  "sha256": {
+    "my_agents/_checkpoints/osfinal.yaml": "5bbb2986910087852f98e68537b549614e21fd4a34ceacf95580f725a8b22a17",
+    "my_agents/_sweep/finals/combo/bbapproachstable.yaml": "f8ea45d0b5ea99e437231668c78b7766c97cbb7faf3cf9e7f6e186bc21b91131",
+    "lab/_chk/osfinal_b2b_lossfamilies_scan.txt": "1d64e7ba7112cc0147c9dbe43fff9b956ced12b62efa0a615bf227c119777f04",
+    "lab/results/osfinal_b2b_lossfamilies_scan.jsonl": "98cf90ad6c48ed50ae787526ce77b1b8866ac7e25ed66157bc520d41bd8dfeb7",
+    "lab/archetypes/osd_final_adv/adv_04.yaml": "96523dcc71c2e1ef8b0597dd23f400a6ec30cf6e5e8cefea854178ee4fd40a61",
+    "lab/archetypes/osd_final_rf/rf_06.yaml": "5fb6fc0db0ebce9ea3bc84c008fe99fa388b71d70c02765e22d1812eac963b0d"
+  }
+}

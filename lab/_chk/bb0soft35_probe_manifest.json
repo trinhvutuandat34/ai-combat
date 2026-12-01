@@ -1,0 +1,23 @@
+{
+  "env": "c7f2f552dbe1c590",
+  "hypothesis": "Softer in-range proportional pull between 18 and 45 seconds only may reduce correction overshoot. Existing guard priority and full tracker floor remain.",
+  "rule": "Retrospective mechanism probe. Advance only on positive points, nonnegative HP delta, zero lost wins or new safety losses.",
+  "sha256": {
+    "my_agents/_checkpoints/osfinal.yaml": "5bbb2986910087852f98e68537b549614e21fd4a34ceacf95580f725a8b22a17",
+    "my_agents/_sweep/finals/combo/bb0soft35.yaml": "44d6a17950b19b00278cce33533b6df8c1a1acab5001744c45087dc3dcc7f9df",
+    "lab/_chk/osfinal_b2b_c0_pairs.txt": "43c18bfab869991b16190e92d36e422738a074bedcd8898251d25b3b603d29b7",
+    "lab/results/osfinal_b2b_c0_pairs.jsonl": "4c898f43031b0a3c5de7d11b03da091c77ed0c6478b06b12f068b3f8223f2b81",
+    "lab/archetypes/mx13/mx_17.yaml": "edb52b26674ad5f85b15b7c93f303692eb5b6dcfc05e6569f250cee0dd7f220f",
+    "lab/archetypes/mx12/mx_37.yaml": "b0fa005ebeeaa4084c7b3adc565b76275a96d2d4efa0594ceb6f1b1d8b570ec8",
+    "lab/archetypes/mx13/mx_34.yaml": "e088acd52d279b0a3663bc9b357cf406375a989858c6361bb4d9f1c067c39ef4",
+    "lab/archetypes/mx13/mx_09.yaml": "efb352bf1847a08730f2be5eb20b245cf36e01df69731d47ef7e932c0083e28f",
+    "lab/archetypes/fin11_rf/rf_07.yaml": "4623457ba297e43e63bf8cb0f329cb74d6782454ea5c22d1cc1bf21f1795cf51",
+    "lab/archetypes/fin11_b2b/bb_16.yaml": "c0a73bfd1477beffc28c199847fccd57565651bf498f860f73c7d7efb31a8c73",
+    "lab/archetypes/fin11_rf/rf_11.yaml": "f1ad39af34dc8805cec3578550b5b99580c06827aacdd1035376472b0ed6aa00",
+    "lab/archetypes/fin11_b2b/bb_08.yaml": "a897702a5edad8536b2b100d281b4284930df91ba5bf42d51304b61efd293347",
+    "lab/archetypes/mx12/mx_07.yaml": "f8c155f1f86f3e0ed514d6db057e5e1ad2bb343b356779df304b13a13dc64c3f",
+    "lab/archetypes/fin11_b2b/bb_09.yaml": "7b506180f33dab7d6c388ed4cdd433b93c2bf1be0d957aec42d3c8f20ee323af",
+    "lab/archetypes/fin11_rf/rf_15.yaml": "897d42dcffbc637ed509f307ce012996e4aff16ce319c9ce69ebaa087c68cbf1",
+    "lab/archetypes/mx12/mx_54.yaml": "95409353c6e354f13c5a0b7e872b2f32157bf674e1f32d784955230f06547b84"
+  }
+}

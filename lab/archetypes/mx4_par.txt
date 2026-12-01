@@ -1,0 +1,20 @@
+# mx4 parents (11-08): mx3 parents + hardest mx3h mutants + cycle 24-28 variants (arms race; random children, NOT hard-picked)
+my_agents/_sweep/r4/c23_dl2dn.yaml
+my_agents/_sweep/r4/c22_dl2a.yaml
+my_agents/_sweep/r4/c22_dl4a.yaml
+my_agents/_sweep/r4/c22_dl3f.yaml
+my_agents/_sweep/r4/c22_dn25c0.yaml
+my_agents/_sweep/r4/c14_s45fb10.yaml
+lab/archetypes/mx2/mx_03.yaml
+lab/archetypes/mx2/mx_04.yaml
+lab/archetypes/mx2/mx_08.yaml
+lab/archetypes/mx2/mx_12.yaml
+lab/archetypes/mx3/mx_12.yaml
+lab/archetypes/mx3/mx_09.yaml
+lab/archetypes/mx3/mx_03.yaml
+my_agents/_sweep/r4/c24_c3nd.yaml
+my_agents/_sweep/r4/c24_dl1lo.yaml
+my_agents/_sweep/r4/c25_jkdn.yaml
+my_agents/_sweep/r4/c26_hyy.yaml
+my_agents/_sweep/r4/c27_slc.yaml
+my_agents/_sweep/r4/c28_rfx.yaml

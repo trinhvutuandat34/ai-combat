@@ -1,0 +1,9 @@
+# gap family vreact (mk_bfgap.py --seed 26112615); group = FAM_STYLE_BASE
+lab/archetypes/fin9_vreact/vreact_01.yaml  # VREACT_FOLLOW_ADV
+lab/archetypes/fin9_vreact/vreact_02.yaml  # VREACT_OPPOSITE_RF
+lab/archetypes/fin9_vreact/vreact_03.yaml  # VREACT_FOLLOW_ADV
+lab/archetypes/fin9_vreact/vreact_04.yaml  # VREACT_FOLLOW_ADV
+lab/archetypes/fin9_vreact/vreact_05.yaml  # VREACT_FOLLOW_RF
+lab/archetypes/fin9_vreact/vreact_06.yaml  # VREACT_OPPOSITE_ADV
+lab/archetypes/fin9_vreact/vreact_07.yaml  # VREACT_FOLLOW_RF
+lab/archetypes/fin9_vreact/vreact_08.yaml  # VREACT_FOLLOW_RF

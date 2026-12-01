@@ -1,0 +1,25 @@
+# hardest 24 of lab/archetypes/mix5.txt for my_agents/_sweep/r4/c7_r4nlf8.yaml (pick_hard.py, mean points then HP diff)
+my_agents/_sweep/r4/bb_tilead.yaml  # R4_TURNIN
+my_agents/_sweep/r4/bb_hobl.yaml  # R4_HEADON
+my_agents/_sweep/r4/c7_r4nlf8.yaml  # SELF_C7NLF8
+my_agents/_sweep/r4/c2_mix.yaml  # R4_CELLMIX
+my_agents/_sweep/r4/bb_horeg.yaml  # R4_HEADON
+lab/archetypes/b2b_evo1/bb_37.yaml  # BB_DIRECT_NONE_TRADE_PHASED
+my_agents/_sweep/r4/c6_r4.yaml  # SELF_C6R4
+lab/archetypes/tt_evo5/tt_24.yaml  # TT_PURE_RAISED_LEVEL_TIGHT_HIGH
+lab/archetypes/tt_evo5/tt_02.yaml  # TT_PURE_NONE_LEVEL_DEFAULT_HIGH
+lab/archetypes/b2b_evo1/bb_22.yaml  # BB_UP_CELL_TRADE_PHASED
+lab/archetypes/b2b_evo1/bb_36.yaml  # BB_UP_CELL_TRADE_NONE
+lab/archetypes/b2b_evo1/bb_42.yaml  # BB_LEAD_NONE_TRADE_PHASED
+lab/archetypes/b2b_evo1/bb_18.yaml  # BB_UP_CELL_DENY_NONE
+lab/archetypes/b2b_evo1/bb_16.yaml  # BB_DOWN_CELL_TRADE_PHASED
+lab/archetypes/b2b_evo1/bb_47.yaml  # BB_UP_CELL_PRECISE_NONE
+my_agents/SUBMIT_apex_v20.yaml  # CKPT_V20
+lab/archetypes/b2b_evo1/bb_44.yaml  # BB_DIRECT_CELL_TRADE_NONE
+lab/archetypes/tt_evo5/tt_47.yaml  # TT_PURE_RAISED_LEVEL_DEFAULT_DEFAULT
+lab/archetypes/b2b_evo1/bb_27.yaml  # BB_SUSTAIN_CELL_PRECISE_PHASED
+lab/archetypes/tt_evo5/tt_30.yaml  # TT_PURE_RAISED_LEVEL_TIGHT_HIGH
+lab/archetypes/tt_evo5/tt_32.yaml  # TT_LEAD_NONE_LEVEL_DEFAULT_DEFAULT
+lab/archetypes/tt_evo5/tt_42.yaml  # TT_PURE_RAISED_LEVEL_DEFAULT_HIGH
+lab/archetypes/b2b_evo1/bb_43.yaml  # BB_SUSTAIN_NONE_TRADE_PHASED
+lab/archetypes/tt_evo5/tt_22.yaml  # TT_LEAD_RAISED_LEVEL_DEFAULT_DEFAULT

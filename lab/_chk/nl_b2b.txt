@@ -1,0 +1,8 @@
+# neutral-latch identity check (11-17), one seed per energy cell
+3812345600
+# neutral-latch identity check (11-17), one seed per energy cell
+3812345601
+# neutral-latch identity check (11-17), one seed per energy cell
+3812345602
+# neutral-latch identity check (11-17), one seed per energy cell
+3812345603

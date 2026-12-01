@@ -20,16 +20,22 @@ import os
 import subprocess
 import sys
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, _ROOT)
 # agents/champion128 등 custom_module 트리를 로스터에 편입할 수 있는 리서치/디버깅 러너 —
 # custom 은 기본 봉인이므로 여기서 명시 허용(명시 =0 은 setdefault 라 우선).
-os.environ.setdefault("AICOMBAT_ALLOW_CUSTOM", "1")
+# 배포 SDK(빌드가 쓰는 metadata.json 이 있음)는 허용하지 않는다 — 서버와 같은 봉인이라야
+# 로컬에서 돈 트리가 제출에서 거부되는 일이 없고, import 때마다 경고가 찍히지 않는다.
+if not os.path.isfile(os.path.join(_ROOT, "metadata.json")):
+    os.environ.setdefault("AICOMBAT_ALLOW_CUSTOM", "1")
 from aircombat.engine.factory import load_policy, make_pilot
 from aircombat.engine.opponents.scripted import ScriptedOpponent
 from aircombat.engine.match import Match, OVERTIME_S
-from aircombat.engine.scenarios import SCENARIOS, initial_conditions
+from aircombat.engine.scenarios import SCENARIOS, initial_conditions, wez_profile
 
 KST = datetime.timezone(datetime.timedelta(hours=9))   # V1 replays 파일명 규약과 동일
+# --view 가 여는 웹 리플레이 뷰어 — 고른 파일은 업로드되지 않고 브라우저 안에서만 읽힌다.
+REPLAY_VIEWER_URL = "https://ai-pilot.boramae.club/replay"
 
 SCRIPTED_MANEUVERS = ("turn", "straight", "extend", "break")
 
@@ -57,6 +63,12 @@ class _Tee:
     def flush(self):
         for st in self.streams:
             st.flush()
+
+
+def _acmi_comments(args) -> str:
+    """ACMI 헤더 Comments — 서버 리플레이(bridge)와 같은 키. 웹 리플레이 뷰어가 wez= 로
+    버터플라이의 원뿔 개방 시각을 그린다."""
+    return f"scenario={args.scenario};seed={args.seed};wez={wez_profile(args.scenario)}"
 
 
 def _make_pilot(color: str, yaml_path: str, ic_side: dict):
@@ -96,7 +108,8 @@ def run_roster(args) -> int:
         if acmi:
             os.makedirs(args.acmi_dir, exist_ok=True)
         m = Match(blue, red, duration_s=args.duration, acmi_path=acmi,
-                  log_hz=120.0, wall_limit_s=3600.0)
+                  log_hz=120.0, wall_limit_s=3600.0, wez=wez_profile(args.scenario),
+                  acmi_comments=_acmi_comments(args))
         res = m.run()
         hp_me = res.hp_blue if side == "blue" else res.hp_red
         hp_op = res.hp_red if side == "blue" else res.hp_blue
@@ -118,9 +131,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--duration", type=float, default=300.0)   # 룰북 교전 시간 (D1)
     ap.add_argument("--overtime", action="store_true",
-                    help="오버타임 연습 모드 — 정규 시간에 승자가 없으면 120초 연장. "
-                         "OT 에서는 WEZ 가 완화되고(6,000ft/45°) 조건 in_overtime 이 참이 된다. "
-                         "대회에서는 현장 단판(준결승·결승)에만 적용된다.")
+                    help="오버타임 실험(연구용) — 대회에서는 2026-10 폐지되어 어떤 경기에도 "
+                         "적용되지 않는다(룰북 §5). 켜면 정규 시간에 승자가 없을 때 120초를 "
+                         "연장하고, OT 에서는 WEZ 가 완화되며(6,000ft/45°) 조건 in_overtime 이 참이 된다.")
     ap.add_argument("--blue", default="config/tactics.yaml",
                     help="Blue 전술 트리 YAML")
     ap.add_argument("--red", default="scripted:turn",
@@ -140,9 +153,7 @@ def main() -> int:
     ap.add_argument("--analyze", action="store_true",
                     help="매치 후 analyze_wez.py 자동 실행 (WEZ·에너지 그래프)")
     ap.add_argument("--view", action="store_true",
-                    help="매치 후 브라우저 뷰어로 녹화 자동 재생 (필요하면 뷰어 서버도 기동)")
-    ap.add_argument("--view-port", type=int, default=7900,
-                    help="뷰어 서버 포트 (기본 7900)")
+                    help=f"매치 후 웹 리플레이 뷰어({REPLAY_VIEWER_URL})를 연다 — 로그인 후 녹화 파일을 고른다")
     ap.add_argument("--live", action="store_true",
                     help="실시간 중계 켜기 — Tacview 에서 Record→Real-time Telemetry 로 "
                          "127.0.0.1:42674 접속해 경기를 생중계로 본다 (시뮬 속도로 진행)")
@@ -201,8 +212,9 @@ def main() -> int:
 
     match = Match(blue, red, duration_s=args.duration, acmi_path=args.acmi, log_hz=120.0,
                   progress=sys.stderr.isatty(),   # 리다이렉트 시 \r 스팸 방지
-                  live=live,
-                  overtime_s=OVERTIME_S if args.overtime else 0.0)
+                  live=live, acmi_comments=_acmi_comments(args),
+                  overtime_s=OVERTIME_S if args.overtime else 0.0,
+                  wez=wez_profile(args.scenario))
     
     print(f"\n매치 시작: {args.scenario}  {args.blue} vs {args.red}  ({args.duration:.0f}s)")
     try:
@@ -218,9 +230,12 @@ def main() -> int:
     print(f"  condition : {res.condition}")
     print(f"  time      : {res.time_s:.1f}s")
     print(f"  HP        : blue={res.hp_blue:.1f}  red={res.hp_red:.1f}")
-    if res.overtime:
+    if res.overtime or res.tiebreak:
         wez, ata = res.wez_time or {}, res.ata_mean or {}
-        print(f"  overtime  : 진입 (연장 {OVERTIME_S:.0f}s)")
+        if res.overtime:
+            print(f"  overtime  : 진입 (연장 {OVERTIME_S:.0f}s)")
+        if res.tiebreak:
+            print("  tiebreak  : HP 동률 -> 아래 1·2 로 판정 (둘 다 같으면 3 상위 시드)")
         print(f"  조준시간  : blue={wez.get('blue', 0.0):.1f}s  red={wez.get('red', 0.0):.1f}s"
               "   <- 타이브레이크 1")
         print(f"  평균 ATA  : blue={ata.get('blue', 0.0):.1f}deg  red={ata.get('red', 0.0):.1f}deg"
@@ -235,11 +250,10 @@ def main() -> int:
     except Exception as e:
         print(f"  [debrief 경고] {type(e).__name__}: {e}")
     if args.view:
-        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
-        from acmi_viewer.launch import open_replay
-        url = open_replay(args.acmi, port=args.view_port)
-        if url:
-            print(f"  뷰어      : {url}")
+        # 브라우저는 로컬 경로를 받아 열 수 없다 — 페이지만 띄우고 고를 파일을 찍어 준다.
+        import webbrowser
+        webbrowser.open(REPLAY_VIEWER_URL)
+        print(f"  뷰어      : {REPLAY_VIEWER_URL} → 파일 선택: {os.path.abspath(args.acmi)}")
     if args.analyze:
         # ponytail: subprocess 로 위임 — analyze_wez 내부 리팩토링 없이 재사용.
         # capture 후 print 로 흘려 로그 txt 에도 남긴다.

@@ -1,0 +1,71 @@
+(ignoring 1660 stale rows - YAML, engine, config or scanner changed since - and 0 legacy rows without provenance)
+1136 games to run (0 of 1136 already in D:\ai-combat-sdk2\lab\results\evo.jsonl)
+  25/1136  79s
+  50/1136  217s
+  75/1136  357s
+  100/1136  483s
+  125/1136  555s
+  150/1136  721s
+  175/1136  790s
+  200/1136  891s
+  225/1136  1017s
+  250/1136  1117s
+  275/1136  1175s
+  300/1136  1259s
+  325/1136  1383s
+  350/1136  1545s
+  375/1136  1725s
+  400/1136  1835s
+  425/1136  1994s
+  450/1136  2075s
+  475/1136  2194s
+  500/1136  2327s
+  525/1136  2467s
+  550/1136  2524s
+  575/1136  2696s
+  600/1136  2790s
+  625/1136  2909s
+  650/1136  3066s
+  675/1136  3190s
+  700/1136  3272s
+  725/1136  3374s
+  750/1136  3473s
+  775/1136  3588s
+  800/1136  3715s
+  825/1136  3772s
+  850/1136  3876s
+  875/1136  3932s
+  900/1136  4004s
+  925/1136  4084s
+  950/1136  4177s
+  975/1136  4279s
+  1000/1136  4377s
+  1025/1136  4439s
+  1050/1136  4545s
+  1075/1136  4702s
+  1100/1136  4791s
+  1125/1136  4844s
+champ_basev20_ti_aimm1500_ti_r   345 pts  115-0-27  HP +39.91  K 108  viol 0
+  [BASE      ] 106-14  HP  +51.2 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]   9-13  HP  -21.5 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+champ_basev20_ti_aimm1500_ti_r   351 pts  117-0-25  HP +46.78  K 114  viol 0  vs base: dHP/game +6.87  wins gained 15  wins lost 13  on 142
+  [BASE      ] 109-11  HP  +59.6 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]   8-14  HP  -22.9 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g023_m0                          322 pts  106-4-32  HP +33.48  K 92  viol 0  vs base: dHP/game -6.43  wins gained 17  wins lost 26  on 142
+  [BASE      ]  95-25  HP  +41.3 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]  11-11  HP   -9.2 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g023_m1                          335 pts  111-2-29  HP +42.13  K 102  viol 0  vs base: dHP/game +2.21  wins gained 4  wins lost 8  on 142
+  [BASE      ] 105-15  HP  +53.8 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]   6-16  HP  -21.5 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g023_m2                          297 pts  99-0-43  HP +27.80  K 91  viol 0  vs base: dHP/game -12.11  wins gained 13  wins lost 29  on 142
+  [BASE      ]  91-29  HP  +37.5 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]   8-14  HP  -25.0 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g023_m3                          324 pts  108-0-34  HP +34.35  K 99  viol 0  vs base: dHP/game -5.57  wins gained 5  wins lost 12  on 142
+  [BASE      ] 104-16  HP  +46.2 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]   4-18  HP  -30.1 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g023_m4                          304 pts  101-1-40  HP +31.04  K 97  viol 0  vs base: dHP/game -8.88  wins gained 12  wins lost 26  on 142
+  [BASE      ]  95-25  HP  +42.1 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]   6-16  HP  -29.1 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+g023_m5                          348 pts  116-0-26  HP +43.59  K 107  viol 0  vs base: dHP/game +3.67  wins gained 10  wins lost 9  on 142
+  [BASE      ] 108-12  HP  +55.6 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0
+  [EXPL      ]   8-14  HP  -21.7 | entry   nan/  nan ( +nan)  min   nan/  nan  won   0%  p1  +nan p2  +nan  defK 0

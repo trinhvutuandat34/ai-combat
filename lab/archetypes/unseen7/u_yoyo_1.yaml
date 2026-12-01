@@ -1,0 +1,105 @@
+# UNSEEN opponent (lab/unseen.py, seed 20261060, family yoyo) - FINAL evaluation only, never tune on it.
+agent_name: UnseenYoyo1
+selector:
+- sequence:
+  - condition:
+      name: low_altitude
+      floor_ft: 4700
+      lookahead_s: 2.0
+  - action:
+      pursuit: pure
+      g_burst: 0.98
+      aim_above_ft: 3100
+      name: recover_deck
+- sequence:
+  - condition:
+      name: below_fighting_speed
+      kcas: 254
+  - action:
+      pursuit: lag
+      g_burst: 0.0
+      aim_above_ft: -1200
+      name: regain_speed
+- sequence:
+  - condition:
+      name: in_gun_envelope
+      range_ft: 3000
+      ata_deg: 45
+  - action:
+      pursuit: lead
+      g_burst: 0.86
+      g_full_ata_deg: 22
+      aim_above_ft: 150
+      track_rng_ft: 3000
+      track_ata_deg: 20
+      name: gun
+      lead_time_s: 0.3
+- sequence:
+  - condition:
+      name: is_head_on
+      hca_deg: 160
+  - action:
+      pursuit: lead
+      g_burst: 0.85
+      name: headon
+      mode: stable
+      lead_time_s: 0.4
+      aim_above_ft: 150
+- sequence:
+  - condition:
+      name: is_defensive
+      aspect_deg: 125
+  - condition:
+      name: merged
+      range_ft: 8000
+  - action:
+      pursuit: lag
+      g_burst: 1.0
+      g_full_ata_deg: 45
+      aim_above_ft: 500
+      name: defend
+      lag_dist_ft: 1400
+- sequence:
+  - condition:
+      name: foe_below
+      min_ft: 514
+  - condition:
+      name: closing
+      min_fps: 157
+  - action:
+      pursuit: lead
+      aim_above_ft: -500
+      g_burst: 0.68
+      name: yoyo_low
+- sequence:
+  - condition:
+      name: overshoot_risk
+      closure_fps: 186
+      range_ft: 1900
+  - action:
+      pursuit: lag
+      aim_above_ft: 1200
+      lag_dist_ft: 1600
+      name: yoyo_high
+- sequence:
+  - condition:
+      name: foe_extending
+      closure_fps: 0
+      range_ft: 6700
+  - action:
+      pursuit: lead
+      g_burst: 0.67
+      name: rundown
+- sequence:
+  - condition:
+      name: two_circle
+  - action:
+      pursuit: pure
+      g_burst: 0.69
+      g_full_ata_deg: 45
+      name: circle
+- action:
+    name: chase
+    pursuit: pure
+    g_burst: 0.85
+    g_full_ata_deg: 45

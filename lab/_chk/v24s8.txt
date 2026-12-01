@@ -1,0 +1,9 @@
+# cycle 24 fresh validation seeds for mx1t / tt_evo3; random 20261108, 2 per cell, not in any lab/_chk or lab/seeds file
+1784798406
+4123557569
+1023772464
+3466123421
+288216451
+101024708
+1483917719
+424312070
